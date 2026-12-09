@@ -1,0 +1,109 @@
+import 'package:flutter/material.dart';
+
+import '../data/settings.dart';
+import 'destinations.dart';
+import 'pages/placeholder_page.dart';
+import 'strings.dart';
+
+/// The frame of the app: a drawer with the seven places, and a bottom bar for the three
+/// that are used on every visit. Pages that arrive in later cards stay honest placeholders.
+class AppShell extends StatefulWidget {
+  const AppShell({super.key, required this.settings});
+
+  final AppSettings settings;
+
+  @override
+  State<AppShell> createState() => _AppShellState();
+}
+
+class _AppShellState extends State<AppShell> {
+  /// The three fast destinations; the bottom bar is shown only while one of them is open.
+  static const List<AppDestination> _fast = [
+    AppDestination.inbox,
+    AppDestination.tasks,
+    AppDestination.ci,
+  ];
+
+  AppDestination _current = AppDestination.inbox;
+
+  void _open(AppDestination destination, {bool fromDrawer = false}) {
+    if (fromDrawer) {
+      Navigator.of(context).pop();
+    }
+    if (destination == _current) {
+      return;
+    }
+    setState(() => _current = destination);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final bottomIndex = _fast.indexOf(_current);
+    return Scaffold(
+      appBar: AppBar(title: Text(_current.label)),
+      drawer: NavigationDrawer(
+        selectedIndex: AppDestination.values.indexOf(_current),
+        onDestinationSelected: (index) =>
+            _open(AppDestination.values[index], fromDrawer: true),
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(28, 16, 16, 4),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(S.appName, style: Theme.of(context).textTheme.titleMedium),
+                const SizedBox(height: 2),
+                Text(S.drawerSubtitle, style: Theme.of(context).textTheme.bodySmall),
+              ],
+            ),
+          ),
+          for (final destination in AppDestination.values)
+            NavigationDrawerDestination(
+              icon: Icon(destination.icon),
+              selectedIcon: Icon(destination.selectedIcon),
+              label: Text(destination.label),
+            ),
+          const Padding(
+            padding: EdgeInsets.fromLTRB(28, 8, 28, 8),
+            child: Divider(height: 1),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(28, 4, 24, 20),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(S.language, style: Theme.of(context).textTheme.labelLarge),
+                const SizedBox(height: 8),
+                SegmentedButton<String>(
+                  showSelectedIcon: false,
+                  segments: [
+                    ButtonSegment(value: 'ar', label: Text(S.arabic)),
+                    ButtonSegment(value: 'en', label: Text(S.english)),
+                  ],
+                  selected: {widget.settings.language},
+                  onSelectionChanged: (selection) =>
+                      widget.settings.setLanguage(selection.first),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+      body: PlaceholderPage(destination: _current),
+      bottomNavigationBar: bottomIndex < 0
+          ? null
+          : NavigationBar(
+              selectedIndex: bottomIndex,
+              onDestinationSelected: (index) => _open(_fast[index]),
+              destinations: [
+                for (final destination in _fast)
+                  NavigationDestination(
+                    icon: Icon(destination.icon),
+                    selectedIcon: Icon(destination.selectedIcon),
+                    label: destination.label,
+                  ),
+              ],
+            ),
+    );
+  }
+}
