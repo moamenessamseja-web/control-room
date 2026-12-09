@@ -4,13 +4,13 @@ Statuses: **Verified complete** · **Implemented, not yet verified** · **Partia
 
 | Area | Status | Evidence / limits |
 |---|---|---|
-| App identity and shell (T-00/T-01) | Implemented, not yet verified | CI green per ops ledger; owner device confirmation not recorded. |
-| Secure GitHub token storage (T-02) | Verified complete (CI) | Secure storage adapter; physical Android Keystore behavior still needs owner-device confirmation. |
-| GitHub GraphQL and REST client (T-02) | Verified complete (CI) | API host pinned; read-only REST GET and GraphQL query; 28 tests pass. |
-| GitHub settings screen (T-02) | Verified complete (CI) | Bilingual save/test/delete flow and AppShell route; live PAT/device verification pending. |
-| Android release INTERNET permission (T-09) | Implemented, not yet verified | Injection and self-test added; awaiting CI and live device confirmation. |
-| APK release build (T-02) | Verified complete (CI) | Earlier `app-release.apk` built and uploaded; artifact not independently inspected or device-installed. |
-| Task cards and ledger (T-03) | Not started | T-02 merged; paused until T-09 device confirmation. |
+| App identity and shell (T-00/T-01) | Implemented, not yet verified | CI green; full shell/device navigation not separately confirmed. |
+| Secure GitHub token storage (T-02) | Verified complete | Existing saved token survived APK update and connected successfully on owner's Android device. |
+| GitHub GraphQL and REST client (T-02) | Verified complete | Live connection test succeeded on device; 28 tests passed in CI. |
+| GitHub settings screen (T-02) | Verified complete | Owner reached settings and successfully tested GitHub connection on device. |
+| Android release INTERNET permission (T-09) | Verified complete | PR #4; Script check #18, Ops #22, Build APK #23 green; owner confirmed live connection. |
+| APK release build | Verified complete (CI) | PR #4 APK built and installed over prior app; signer continuity allowed update. |
+| Task cards and ledger (T-03) | Partially implemented | Task claimed on `agent/seatA/T-03`; code implementation not yet started. |
 | Seats and handoff (T-04) | Not started | Depends on T-03. |
 | CI and APK browser (T-05) | Not started | Depends on T-02. |
 | Inbox and notifications (T-06) | Not started | Depends on T-03 and T-05. |
@@ -18,4 +18,5 @@ Statuses: **Verified complete** · **Implemented, not yet verified** · **Partia
 
 ## Verification log
 - 2026-12-09 — T-02 CI run 48312716121: analyzer green, 28/28 tests green, APK build/upload green, Ops and Script check green, agent memory audit green.
-- T-09 code has been read back from GitHub; CI and device verification are pending.
+- 2026-12-09 — T-09 PR #4 head `cbda05e7a61227fa0c91925bf3e1e952825e02d8`: Script check #18, Ops #22, Build APK #23 all green; owner device-confirmed GitHub connection.
+- 2026-12-09 — PR #4 squash-merged to main as `a1c26e29fb2c92b12a12e435f4716f48539235cd`.
