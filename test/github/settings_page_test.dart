@@ -15,10 +15,14 @@ class _MemoryTokenStore implements GitHubTokenStore {
   Future<String?> readToken() async => value;
 
   @override
-  Future<void> saveToken(String token) async {\n    value = token;\n  }
+  Future<void> saveToken(String token) async {
+    value = token;
+  }
 
   @override
-  Future<void> deleteToken() async {\n    value = null;\n  }
+  Future<void> deleteToken() async {
+    value = null;
+  }
 }
 
 class _ReplyTransport implements GitHubTransport {
