@@ -20,6 +20,6 @@ Statuses: **Verified complete** · **Implemented, not yet verified** · **Partia
 - 2026-12-09 — T-02 CI run 48312716121: analyzer green, 28/28 tests green, APK build/upload green, Ops and Script check green, agent memory audit green.
 - 2026-12-09 — T-09 PR #4 head `cbda05e7a61227fa0c91925bf3e1e952825e02d8`: Script check #18, Ops #22, Build APK #23 all green; owner device-confirmed GitHub connection.
 - 2026-12-09 — PR #4 squash-merged to main as `a1c26e29fb2c92b12a12e435f4716f48539235cd`.
-- 2026-12-09 — PR #5 T-03 implementation submitted; Script check passed, Ops and Build APK workflows running on head `f9e5a02892c06d6b5f46ac896265890bb0039f86`.
+- 2026-12-09 — PR #5 T-03 head `2c033f5fdd840d6204898ff360dfe2ab60b8181f`: Build APK, Ops and Script check all SUCCESS (48334839613 / 48334839784 / 48334838965); owner manually downloaded the APK successfully.
 
-- 2026-12-09 — T-04 implementation branch started from T-03's successful commit `2c033f5`; no T-04 CI result yet.
+- 2026-12-09 — T-04 PR #6 opened against `agent/seatA/T-03`, head `ecb4109ae71d269ab56b6fd90c88de7516473fae`; no T-04 CI runs/statuses visible yet.
