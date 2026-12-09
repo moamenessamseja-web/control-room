@@ -104,7 +104,18 @@ class TaskCard {
       case TaskCardState.blocked:
         return const TaskStatusResolution(status: TaskStatus.blocked, isInferred: false, source: 'card');
       case TaskCardState.todo:
-        return const TaskStatusResolution(status: TaskStatus.ready, isInferred: false, source: 'card');
+        if (ledgerStatus != null) {
+          return TaskStatusResolution(status: ledgerStatus, isInferred: false, source: 'ledger');
+        }
+        if (!fields.containsKey('depends_on')) {
+          return const TaskStatusResolution(status: TaskStatus.needsReview, isInferred: false, source: 'card');
+        }
+        final ready = dependsOn.every(doneTaskIds.contains);
+        return TaskStatusResolution(
+          status: ready ? TaskStatus.ready : TaskStatus.waiting,
+          isInferred: true,
+          source: 'dependencies',
+        );
       case TaskCardState.unknown:
         if (ledgerStatus != null) {
           return TaskStatusResolution(
