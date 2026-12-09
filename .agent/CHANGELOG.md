@@ -1,9 +1,11 @@
 # CHANGELOG.md — implemented changes and evidence
 
 ## 2026-12-09
-- T-04 corrective PR #8 merged as `3158bb6b06181820eb684d3a41c2e6f53fb1ccbe`. On head `e79305856f5e960ea5d13004b346b755ccbb9543`, Ops `48385643415`, Script `48385643049` and Build APK `48385643570` all passed, including Analyze, tests, APK build and artifact upload. No owner-device verification claimed.
-- T-05 CI & Build Center implemented on `agent/seatC/T-05` (PR #9): real Actions runs/jobs/artifacts; exact-run association; read-only GitHub integration; secure redirect-aware ZIP download; explicit no-follow HTTP requests; archive URL/ZIP signature/size checks; no Authorization forwarded to external storage; verified local write; native FileProvider share sheet; cache hydration and 30-second refresh throttle; explicit no-token/offline/API-error states; Arabic/English UI.
-- T-05 native sharing is injected into generated Android scaffolding by `tool/ci_android.sh` and covered by `tool/ci_android_selftest.sh`. No new pubspec dependency; `pubspec.lock` untouched.
-- Latest T-05 code head before this documentation checkpoint: `e5cbcc90a889d4f5e4655f8f8275580241d11191`. Build APK run `48386442998` was in progress; Ops `48386443911` and Script check `48386442719` were pending. No T-05 APK/device verification claimed.
+- T-04 corrective PR #8 merged as `3158bb6b06181820eb684d3a41c2e6f53fb1ccbe`. On head `e79305856f5e960ea5d13004b346b755ccbb9543`, Ops `48385643415`, Script `48385643049` and Build APK `48385643570` all passed, including Analyze, tests, APK build and artifact upload.
+- T-05 PR #9 code commit `d2cde88f786806f46c38f424582f2b38a225aa7d`: Ops `48387178081`, Script `48387177001`, Build APK `48387178167` all SUCCESS. Analyze, tests, APK build/upload and Agent memory audit passed.
+- T-05 CI & Build Center reads real Actions runs/jobs/artifacts; preserves status/conclusion; uses the existing GitHub client/token; validates archive URL, redirects, ZIP signature and size; never forwards Authorization to external storage; verifies local file writes; and offers an Android FileProvider share sheet.
+- T-05 refresh hydrates cache inside the 30-second window, supports manual refresh, distinguishes missing token from network failure, and only uses cached fallback for actual network failures. No background polling or GitHub writes.
+- T-05 Android native bridge is injected into generated scaffold through `tool/ci_android.sh` and guarded by `tool/ci_android_selftest.sh`. No pubspec dependency was added and `pubspec.lock` remains untouched.
+- T-05 APK: artifact `android-apk` ID `16324804981`; file `app-release.apk`, 52M; applicationId `com.moamen.control_room`; APK SHA-256 `28bb5d8122bbd48ae95af4b070eb3f2e51f59e7d7ff8aad9482fdb4f334a8a86`. Device verification remains outstanding.
 - T-03 PR #5 merged; head `2c033f5fdd840d6204898ff360dfe2ab60b8181f` passed Build APK/Ops/Script and owner manually downloaded its APK.
 - T-09 Android INTERNET permission fix merged in PR #4; CI passed and owner confirmed GitHub connectivity on device.
