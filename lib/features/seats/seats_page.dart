@@ -107,7 +107,7 @@ class _SeatsPageState extends State<SeatsPage> {
     final result = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: Text('\${S.editSeat}: \${seat.id}'),
+        title: Text('${S.editSeat}: ${seat.id}'),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -213,7 +213,7 @@ class _SeatsPageState extends State<SeatsPage> {
     final path = task.id.replaceAll('/', '');
     final uri = Uri.https(
       'github.com',
-      '/\${ownerAndName[0]}/\${ownerAndName[1]}/blob/\$_defaultBranch/.ops/tasks/$path.md',
+      '/${ownerAndName[0]}/${ownerAndName[1]}/blob/\$_defaultBranch/.ops/tasks/$path.md',
     );
     try {
       final opened = await launchUrl(uri, mode: LaunchMode.externalApplication);
@@ -285,7 +285,7 @@ class _SeatsPageState extends State<SeatsPage> {
             items: snapshot.cards
                 .map((task) => DropdownMenuItem<TaskCard>(
                       value: task,
-                      child: Text('\${task.id} · \${task.title}', overflow: TextOverflow.ellipsis),
+                      child: Text('${task.id} · ${task.title}', overflow: TextOverflow.ellipsis),
                     ))
                 .toList(),
             onChanged: (task) => setState(() {
@@ -305,7 +305,7 @@ class _SeatsPageState extends State<SeatsPage> {
                 leading: const Icon(Icons.event_seat_outlined),
                 title: Text(seat.id),
                 subtitle: Text(
-                  seat.hasLaunchTarget ? '\${seat.label} · \${seat.launchUri}' : seat.label,
+                  seat.hasLaunchTarget ? '${seat.label} · ${seat.launchUri}' : seat.label,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   textDirection: TextDirection.ltr,
@@ -329,7 +329,7 @@ class _SeatsPageState extends State<SeatsPage> {
             items: (registry?.seats ?? const <SeatConfig>[])
                 .map((seat) => DropdownMenuItem<String>(
                       value: seat.id,
-                      child: Text('\${seat.id} · \${seat.label}'),
+                      child: Text('${seat.id} · ${seat.label}'),
                     ))
                 .toList(),
             onChanged: (value) => setState(() {
