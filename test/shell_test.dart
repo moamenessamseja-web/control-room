@@ -2,6 +2,7 @@ import 'package:control_room/app.dart';
 import 'package:control_room/data/settings.dart';
 import 'package:control_room/data/storage.dart';
 import 'package:control_room/domain/language.dart';
+import 'package:control_room/ui/strings.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -31,7 +32,7 @@ void main() {
     await tester.tap(find.text('المقاعد').last);
     await tester.pumpAndSettle();
     expect(find.widgetWithText(AppBar, 'المقاعد'), findsOneWidget);
-    expect(find.widgetWithText(ListTile, 'seatA'), findsOneWidget);
+    expect(find.text(S.seatsIntro), findsOneWidget);
     expect(find.textContaining('المقاعد مجهولة الهوية'), findsOneWidget);
   });
 
