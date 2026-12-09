@@ -12,3 +12,5 @@
 
 10. T-03 was already implemented and merged in PR #5, but its task card had stale `in_progress` state and no evidence. PR #10 corrects the task card to `done` and records the original verified CI evidence: Ops `48334839784`, Script `48334838965`, Build APK `48334839613` all SUCCESS on head `2c033f5fdd840d6204898ff360dfe2ab60b8181f`; PR #5 merge commit `0ad9fab75028db6eb916fe70cfaae6652ef05784`.
 11. PR #10 also updates IMPLEMENTATION_STATE and CHANGELOG as required by the gateway memory audit. No application code changes are included.
+
+12. T-05 is merged in PR #9. Its task card's old evidence incorrectly described the first failed Analyze attempt as the final state. The reconciliation branch updates it to the final green evidence: PR head `6ec98b3e4c774bc0ba41a5590b76f4bb3e699f31`; Ops `48388266843`, Script check `48388266379`, Agent memory audit `48388266813`, Build APK `48388266813` all SUCCESS. Main post-merge Ops `48390236769` and Build APK `48390236998` also SUCCESS.
