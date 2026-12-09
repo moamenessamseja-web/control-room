@@ -154,7 +154,7 @@ class GitHubClient {
                   response.headers.containsKey('retry-after')));
       throw GitHubApiException(
         statusCode: response.statusCode,
-        message: _errorMessage(response.statusCode, rateLimit, isRateLimit),
+        message: _errorMessage(response.statusCode, isRateLimit),
         isRateLimit: isRateLimit,
         rateLimitRemaining: rateLimit.remaining,
         rateLimitReset: rateLimit.resetAt,
@@ -196,7 +196,7 @@ class GitHubClient {
     return null;
   }
 
-  String _errorMessage(int status, GitHubRateLimit rateLimit, bool isRateLimit) {
+  String _errorMessage(int status, bool isRateLimit) {
     if (status == 401) return 'The GitHub token is invalid or expired.';
     if (status == 403 && isRateLimit) {
       return 'GitHub API rate limit reached. Try again after it resets.';
