@@ -188,17 +188,23 @@ class _SeatsPageState extends State<SeatsPage> {
     }
   }
 
+  Future<void> _copyDraftForManualHandoff() async {
+    final draft = _draft;
+    if (draft == null || !draft.canCopy) return;
+    await Clipboard.setData(ClipboardData(text: draft.text));
+    if (mounted) setState(() => _copied = true);
+  }
+
   Future<void> _openSeat() async {
     final seat = _nextSeatConfig;
     final result = await _seatLaunch.open(seat?.launchUri ?? '');
     if (result.status == SeatLaunchStatus.noLink) {
+      await _copyDraftForManualHandoff();
       if (mounted) _message(S.noSeatLink);
       return;
     }
     if (result.status == SeatLaunchStatus.failed) {
-      if (seat != null && seat.hasLaunchTarget) {
-        await Clipboard.setData(ClipboardData(text: seat.launchUri));
-      }
+      await _copyDraftForManualHandoff();
       if (mounted) _message(S.seatOpenFailed);
       return;
     }
