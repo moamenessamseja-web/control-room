@@ -1,9 +1,11 @@
-# Changelog — verified implementation
+# CHANGELOG.md — implemented changes and evidence
 
 ## 2026-12-09
-- T-02 GitHub client and secure token storage merged and device connection confirmed after T-09.
-- T-09 Android INTERNET permission fix merged; Script, Ops and APK CI passed.
-- T-03 merged; commit `2c033f5fdd840d6204898ff360dfe2ab60b8181f` passed Build APK/Ops/Script and owner downloaded its APK.
-- T-04 PR #7 merged as `fc851ac8cd99df57237b17263cb63b20e38545dd`; Ops passed but Build APK failed due unused default-branch field and escaped URL interpolation.
-- T-04 corrective PR #8 adds a pure URL helper, regression tests, and removes the unused local. CI pending; no device verification claimed.
-- T-05 PR #9 implements CI runs/jobs/artifacts and secure download. Its CI build awaits the T-04 correction and branch synchronization.
+- T-04 corrective PR #8 merged as `3158bb6b06181820eb684d3a41c2e6f53fb1ccbe`. On head `e79305856f5e960ea5d13004b346b755ccbb9543`, Ops `48385643415`, Script `48385643049` and Build APK `48385643570` all passed, including Analyze, tests, APK build and artifact upload.
+- T-05 PR #9 code commit `d2cde88f786806f46c38f424582f2b38a225aa7d`: Ops `48387178081`, Script `48387177001`, Build APK `48387178167` all SUCCESS. Analyze, tests, APK build/upload and Agent memory audit passed.
+- T-05 CI & Build Center reads real Actions runs/jobs/artifacts; preserves status/conclusion; uses the existing GitHub client/token; validates archive URL, redirects, ZIP signature and size; never forwards Authorization to external storage; verifies local file writes; and offers an Android FileProvider share sheet.
+- T-05 refresh hydrates cache inside the 30-second window, supports manual refresh, distinguishes missing token from network failure, and only uses cached fallback for actual network failures. No background polling or GitHub writes.
+- T-05 Android native bridge is injected into generated scaffold through `tool/ci_android.sh` and guarded by `tool/ci_android_selftest.sh`. No pubspec dependency was added and `pubspec.lock` remains untouched.
+- T-05 APK: artifact `android-apk` ID `16324804981`; file `app-release.apk`, 52M; applicationId `com.moamen.control_room`; APK SHA-256 `28bb5d8122bbd48ae95af4b070eb3f2e51f59e7d7ff8aad9482fdb4f334a8a86`. Device verification remains outstanding.
+- T-03 PR #5 merged; head `2c033f5fdd840d6204898ff360dfe2ab60b8181f` passed Build APK/Ops/Script and owner manually downloaded its APK.
+- T-09 Android INTERNET permission fix merged in PR #4; CI passed and owner confirmed GitHub connectivity on device.

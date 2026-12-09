@@ -118,6 +118,68 @@ class S {
   static String get rateLimitReset => _t('rateLimitReset');
   static String get notAvailable => _t('notAvailable');
 
+  // CI & builds
+  static String get ciIntro => _t('ciIntro');
+  static String get ciRunsEmpty => _t('ciRunsEmpty');
+  static String get ciNoRepository => _t('ciNoRepository');
+  static String get ciNoToken => _t('ciNoToken');
+  static String get ciLoadingRuns => _t('ciLoadingRuns');
+  static String get ciRefresh => _t('ciRefresh');
+  static String get ciOpenOnGithub => _t('ciOpenOnGithub');
+  static String get ciWorkflowRun => _t('ciWorkflowRun');
+  static String get ciBranch => _t('ciBranch');
+  static String get ciEvent => _t('ciEvent');
+  static String get ciRunNumber => _t('ciRunNumber');
+  static String get ciJobs => _t('ciJobs');
+  static String get ciSteps => _t('ciSteps');
+  static String get ciArtifacts => _t('ciArtifacts');
+  static String get ciNoJobs => _t('ciNoJobs');
+  static String get ciNoArtifacts => _t('ciNoArtifacts');
+  static String get ciLogs => _t('ciLogs');
+  static String get ciSize => _t('ciSize');
+  static String get ciCreatedAt => _t('ciCreatedAt');
+  static String get ciExpiresAt => _t('ciExpiresAt');
+  static String get ciStatusQueued => _t('ciStatusQueued');
+  static String get ciStatusInProgress => _t('ciStatusInProgress');
+  static String get ciStatusCompleted => _t('ciStatusCompleted');
+  static String get ciStatusWaiting => _t('ciStatusWaiting');
+  static String get ciStatusRequested => _t('ciStatusRequested');
+  static String get ciStatusUnknown => _t('ciStatusUnknown');
+  static String get ciConclusionSuccess => _t('ciConclusionSuccess');
+  static String get ciConclusionFailure => _t('ciConclusionFailure');
+  static String get ciConclusionNeutral => _t('ciConclusionNeutral');
+  static String get ciConclusionCancelled => _t('ciConclusionCancelled');
+  static String get ciConclusionSkipped => _t('ciConclusionSkipped');
+  static String get ciConclusionTimedOut => _t('ciConclusionTimedOut');
+  static String get ciConclusionActionRequired => _t('ciConclusionActionRequired');
+  static String get ciConclusionStale => _t('ciConclusionStale');
+  static String get ciConclusionUnknown => _t('ciConclusionUnknown');
+  static String get ciArtifactExpired => _t('ciArtifactExpired');
+  static String get ciDownload => _t('ciDownload');
+  static String get ciDownloading => _t('ciDownloading');
+  static String get ciDownloadSucceeded => _t('ciDownloadSucceeded');
+  static String get ciShareDownloaded => _t('ciShareDownloaded');
+  static String get ciShareFailed => _t('ciShareFailed');
+  static String get ciDownloadFailed => _t('ciDownloadFailed');
+  static String get ciDownloadManualHint => _t('ciDownloadManualHint');
+  static String get ciDownloadExpired => _t('ciDownloadExpired');
+  static String get ciDownloadUnsafeRedirect => _t('ciDownloadUnsafeRedirect');
+  static String get ciDownloadWriteFailed => _t('ciDownloadWriteFailed');
+  static String get ciDownloadNoToken => _t('ciDownloadNoToken');
+  static String get ciDownloadNetwork => _t('ciDownloadNetwork');
+  static String get ciDownloadHttpError => _t('ciDownloadHttpError');
+  static String get ciDownloadInvalidUrl => _t('ciDownloadInvalidUrl');
+  static String get ciDownloadEmptyFile => _t('ciDownloadEmptyFile');
+  static String get ciDetailsFailed => _t('ciDetailsFailed');
+  static String get ciBadResponse => _t('ciBadResponse');
+  static String get ciCachedWarning => _t('ciCachedWarning');
+  static String ciDownloadSucceededText(String path, String size) =>
+      _t('ciDownloadSucceeded')
+          .replaceAll('{path}', path)
+          .replaceAll('{size}', size);
+  static String ciCachedWarningText(String time) =>
+      _t('ciCachedWarning').replaceAll('{time}', time);
+
   /// key -> [Arabic, English]
   static const Map<String, List<String>> table = {
     'appName': ['غرفة العمليات', 'Control Room'],
@@ -202,8 +264,8 @@ class S {
       'Repositories, branches and pull requests. Added in task T-07.',
     ],
     'hintCi': [
-      'تشغيلات الـworkflow والـAPK. تُضاف في المهمة T-05.',
-      'Workflow runs and the APK artifact. Added in task T-05.',
+      'تشغيلات البناء الفعلية والمخرجات وتنزيل حزمة الـAPK.',
+      'The real build runs, their artifacts and the APK download.',
     ],
     'hintActivity': [
       'الدفتر وسجل التسليمات. يُضاف في المهمة T-07.',
@@ -242,5 +304,83 @@ class S {
     'rateLimitLimit': ['الحد الأقصى', 'Rate limit'],
     'rateLimitReset': ['إعادة الضبط', 'Reset at'],
     'notAvailable': ['غير متاح', 'Not available'],
+    'ciIntro': [
+      'تشغيلات الـCI الحقيقية لهذا المستودع: الحالة والـcommit والوظائف والـartifacts.',
+      'The real CI runs of this repository: status, commit, jobs and artifacts.',
+    ],
+    'ciRunsEmpty': ['لا توجد تشغيلات لهذا المستودع بعد.', 'There are no runs for this repository yet.'],
+    'ciNoRepository': [
+      'لم تختر مستودعًا بعد. اختره من الإعدادات أولًا.',
+      'No repository selected yet. Choose one in the settings first.',
+    ],
+    'ciNoToken': [
+      'لا يوجد توكن GitHub محفوظ. أضفه من الإعدادات لقراءة التشغيلات وتنزيل المخرجات.',
+      'No GitHub token is saved. Add one in Settings to read workflow runs and download artifacts.',
+    ],
+    'ciLoadingRuns': ['جارٍ قراءة التشغيلات…', 'Reading the runs…'],
+    'ciRefresh': ['تحديث', 'Refresh'],
+    'ciOpenOnGithub': ['فتح على GitHub', 'Open on GitHub'],
+    'ciWorkflowRun': ['تشغيل', 'Run'],
+    'ciBranch': ['الفرع', 'Branch'],
+    'ciEvent': ['الحدث', 'Event'],
+    'ciRunNumber': ['رقم التشغيل', 'Run number'],
+    'ciJobs': ['الوظائف', 'Jobs'],
+    'ciSteps': ['الخطوات', 'Steps'],
+    'ciArtifacts': ['المخرجات', 'Artifacts'],
+    'ciNoJobs': ['لا توجد وظائف لهذا التشغيل.', 'This run has no jobs.'],
+    'ciNoArtifacts': ['لا توجد مخرجات لهذا التشغيل.', 'This run has no artifacts.'],
+    'ciLogs': ['السجل', 'Logs'],
+    'ciSize': ['الحجم', 'Size'],
+    'ciCreatedAt': ['أُنشئ', 'Created'],
+    'ciExpiresAt': ['ينتهي', 'Expires'],
+    'ciStatusQueued': ['في الانتظار', 'Queued'],
+    'ciStatusInProgress': ['يعمل الآن', 'In progress'],
+    'ciStatusCompleted': ['انتهى', 'Completed'],
+    'ciStatusWaiting': ['معلّق', 'Waiting'],
+    'ciStatusRequested': ['مطلوب', 'Requested'],
+    'ciStatusUnknown': ['غير معروف', 'Unknown'],
+    'ciConclusionSuccess': ['نجح', 'Success'],
+    'ciConclusionFailure': ['فشل', 'Failure'],
+    'ciConclusionNeutral': ['محايد', 'Neutral'],
+    'ciConclusionCancelled': ['أُلغي', 'Cancelled'],
+    'ciConclusionSkipped': ['تم التخطي', 'Skipped'],
+    'ciConclusionTimedOut': ['انتهت المهلة', 'Timed out'],
+    'ciConclusionActionRequired': ['يحتاج إجراء', 'Action required'],
+    'ciConclusionStale': ['قديم', 'Stale'],
+    'ciConclusionUnknown': ['نتيجة غير معروفة', 'Unknown result'],
+    'ciArtifactExpired': ['انتهت صلاحيته', 'Expired'],
+    'ciDownload': ['تنزيل', 'Download'],
+    'ciDownloading': ['جارٍ التنزيل…', 'Downloading…'],
+    'ciDownloadSucceeded': ['تم التنزيل: {path} ({size})', 'Downloaded: {path} ({size})'],
+    'ciShareDownloaded': ['فتح خيارات مشاركة الملف', 'Open sharing options'],
+    'ciShareFailed': ['تعذر فتح الملف للمشاركة. ما زال رابط GitHub الرسمي متاحًا.', 'Could not open the file for sharing. The official GitHub link is still available.'],
+    'ciDownloadFailed': ['فشل التنزيل.', 'The download failed.'],
+    'ciDownloadManualHint': [
+      'افتح رابط GitHub الرسمي لتنزيل الملف يدويًا ثم ثبّته على الجهاز.',
+      'Open the official GitHub link to download the file by hand and install it.',
+    ],
+    'ciDownloadExpired': [
+      'انتهت صلاحية هذا الـartifact، وGitHub حذف الملفات المنتهية.',
+      'This artifact expired; GitHub deletes expired files.',
+    ],
+    'ciDownloadUnsafeRedirect': [
+      'رُفضت وجهة التنزيل لأنها ليست مضيف تخزين معروفًا لـGitHub.',
+      'The download destination was refused: it is not a known GitHub storage host.',
+    ],
+    'ciDownloadWriteFailed': ['تعذر حفظ الملف على الجهاز.', 'The file could not be saved on this device.'],
+    'ciDownloadNoToken': ['لا يوجد توكن محفوظ يمكن به التنزيل.', 'There is no saved token to download with.'],
+    'ciDownloadNetwork': ['تعذر الوصول إلى GitHub أثناء التنزيل.', 'Could not reach GitHub during the download.'],
+    'ciDownloadHttpError': ['رفض GitHub طلب التنزيل.', 'GitHub refused the download request.'],
+    'ciDownloadInvalidUrl': ['رابط التنزيل غير صالح.', 'The download link is not valid.'],
+    'ciDownloadEmptyFile': ['الملف المنزَّل فارغ.', 'The downloaded file is empty.'],
+    'ciDetailsFailed': ['تعذر قراءة تفاصيل هذا التشغيل.', 'Could not read the details of this run.'],
+    'ciBadResponse': [
+      'استجابة غير متوقعة من GitHub؛ لم تُعرض بيانات مفترضة.',
+      'Unexpected response from GitHub; no default data was shown.',
+    ],
+    'ciCachedWarning': [
+      'تعرض بيانات محفوظة؛ آخر تحديث {time}.',
+      'Showing cached data; last update {time}.',
+    ],
   };
 }

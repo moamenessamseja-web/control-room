@@ -12,7 +12,12 @@ must() { local d="$1"; shift; if "$@" >/dev/null 2>&1; then ok "$d"; else echo "
 must_fail() { local d="$1"; shift; if "$@" >/dev/null 2>&1; then echo "FAIL: $d (unexpected success)"; exit 1; else ok "$d"; fi; }
 
 # ---------- ci_android.sh ----------
-A="$WORK/android-case"; mkdir -p "$A/android/app/src/main" "$A/tool"
+A="$WORK/android-case"; mkdir -p "$A/android/app/src/main/kotlin/com/moamen/control_room" "$A/tool"
+cat > "$A/android/app/src/main/kotlin/com/moamen/control_room/MainActivity.kt" <<'KOTLIN'
+package com.moamen.control_room
+import io.flutter.embedding.android.FlutterActivity
+class MainActivity : FlutterActivity()
+KOTLIN
 cp "$HERE/ci_android.sh" "$A/tool/"
 cat > "$A/android/app/src/main/AndroidManifest.xml" <<'XML'
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
@@ -36,6 +41,11 @@ M="$A/android/app/src/main/AndroidManifest.xml"; G="$A/android/app/build.gradle.
 (cd "$A" && bash tool/ci_android.sh)
 must "label injected"            grep -qF 'android:label="تطبيق الاختبار"' "$M"
 must "INTERNET permission added" grep -qF 'android:name="android.permission.INTERNET"' "$M"
+must "FileProvider added"          grep -q 'androidx.core.content.FileProvider' "$M"
+must "FileProvider paths XML exists" test -f "$A/android/app/src/main/res/xml/control_room_file_paths.xml"
+must "native artifact share channel injected" grep -q 'control_room/artifact_files' "$A/android/app/src/main/kotlin/com/moamen/control_room/MainActivity.kt"
+must "native cache path method injected" grep -q 'getCacheDirectory' "$A/android/app/src/main/kotlin/com/moamen/control_room/MainActivity.kt"
+must "FileProvider dependency added" grep -q 'androidx.core:core:' "$G"
 must "generated manifest is valid XML" python3 -c 'import sys,xml.etree.ElementTree as ET; ET.parse(sys.argv[1])' "$M"
 must "POST_NOTIFICATIONS added"  grep -q 'POST_NOTIFICATIONS' "$M"
 must "boot receiver added"       grep -q 'ScheduledNotificationBootReceiver' "$M"
@@ -46,8 +56,10 @@ must "broad Gson keep removed"   bash -c '! grep -q "keep class com.google.gson.
 (cd "$A" && bash tool/ci_android.sh)
 [ "$(grep -c 'POST_NOTIFICATIONS' "$M")" = "1" ] || { echo "FAIL: permission duplicated"; exit 1; }
 [ "$(grep -c 'android.permission.INTERNET' "$M")" = "1" ] || { echo "FAIL: INTERNET permission duplicated"; exit 1; }
+[ "$(grep -c 'androidx.core.content.FileProvider' "$M")" = "1" ] || { echo "FAIL: FileProvider duplicated"; exit 1; }
 [ "$(grep -c 'android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationReceiver"' "$M")" = "1" ] || { echo "FAIL: receiver duplicated"; exit 1; }
 [ "$(grep -c 'desugar_jdk_libs' "$G")" = "1" ] || { echo "FAIL: desugaring duplicated"; exit 1; }
+[ "$(grep -c 'androidx.core:core:' "$G")" = "1" ] || { echo "FAIL: FileProvider dependency duplicated"; exit 1; }
 ok "second run is idempotent"
 printf '%s\n' 'تطبيق "اختبار" & <أ>' > "$A/tool/android_label.txt"
 (cd "$A" && bash tool/ci_android.sh)

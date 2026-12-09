@@ -1,23 +1,50 @@
 # IMPLEMENTATION_STATE.md — checkpoint 2026-12-09
 
 ## Current baseline
-- T-03 PR #5 merged.
-- T-04 integration PR #7 merged as `fc851ac8cd99df57237b17263cb63b20e38545dd`.
-- T-04 merge CI: Ops passed; Build APK failed at Analyze due the task-card URL's escaped `\$_defaultBranch` interpolation and unused field.
-- T-04 corrective PR #8: `agent/seatD/T-04`. Fixes task-card URL using the actual repository default branch via a pure helper, removes the obsolete `ownerAndName` local, and adds regression tests. Awaiting CI; no device verification claimed.
-- T-05 PR #9 is open on `agent/seatC/T-05`; its CI build inherits the T-04 failure from main. T-05 implementation is separate and should be synchronized after PR #8 merges.
-- Owner manually downloaded the APK from T-03 commit `2c033f5fdd840d6204898ff360dfe2ab60b8181f`; this is not a T-04/T-05 device verification.
+- Main includes the T-04 corrective PR #8, squash-merged as `3158bb6b06181820eb684d3a41c2e6f53fb1ccbe`.
+- T-04 PR #8 head `e79305856f5e960ea5d13004b346b755ccbb9543`: Ops `48385643415`, Script check `48385643049`, Build APK `48385643570` all SUCCESS. Analyze, tests and APK build/upload passed.
+- T-04 correction uses `taskCardUri`, removes the unused local, and includes URL regression tests. The duplicate-ancestor shell test was corrected.
+- T-04 task card is marked done with CI evidence. Device verification remains with the owner.
+- Active T-05 PR #9: `agent/seatC/T-05`; implementation code commit `d2cde88f786806f46c38f424582f2b38a225aa7d`.
+- T-05 CI on that code commit: Ops `48387178081` SUCCESS; Script check `48387177001` SUCCESS; Build APK `48387178167` SUCCESS. Analyze and all tests passed, APK build and artifact upload passed, and Agent memory audit passed.
+- APK artifact: `android-apk`, artifact ID `16324804981`, archive size 25,148,824 bytes. Built file: `app-release.apk`, 52M. applicationId `com.moamen.control_room`.
+- APK SHA-256: `28bb5d8122bbd48ae95af4b070eb3f2e51f59e7d7ff8aad9482fdb4f334a8a86`.
+- Signing certificate SHA-256: `136966601854d1bd1397841d7d5ef10f1145bd8ac71c49f8ac6812857f136233` (matches the fixed signing key used by the existing installation pipeline).
+- No T-05 device verification is claimed. The owner must install the APK, verify live Actions runs, download an artifact, and open the Android share sheet.
 
-## T-04 correction details
-- `lib/domain/handoff/task_card_uri.dart` builds the canonical GitHub task-card URL and validates repository, default branch, and task ID.
-- `SeatsPage` now uses `taskCardUri(repository, defaultBranch, taskId)`; the branch value is interpolated rather than escaped.
-- `test/handoff/task_card_uri_test.dart` covers slash-containing branch names and invalid arguments.
-- Removed unused `ownerAndName` local.
-- CI is the authority; do not claim completion until analyzer, tests, Ops, Script and APK build pass.
+## T-02 and T-09
+- Secure token storage, GitHub client, settings UI and tests merged in PR #3.
+- GitHub client pins authenticated requests to `api.github.com`, uses read-only REST/GraphQL and distinguishes auth, permission, rate-limit and network failures.
+- PR #4 injects Android INTERNET permission into the generated release manifest. Script/Ops/APK CI passed; owner confirmed GitHub connectivity on device using the already-saved token.
+- Token remains in `flutter_secure_storage` only. Never log or expose it.
+
+## T-03 — merged
+- PR #5 merged. Head `2c033f5fdd840d6204898ff360dfe2ab60b8181f`: Build APK, Ops and Script check all SUCCESS. Owner manually downloaded that APK.
+- Added task-card/front-matter parser, ops-ledger parser, GitHub task reads, SharedPreferences cache/offline fallback, grouped task list/detail UI, Arabic/English strings and navigation.
+
+## T-04 — merged and CI verified
+- PR #7 introduced seats and evidence-only handoff but its integration build failed.
+- PR #8 corrected the default-branch URL interpolation with a pure helper, removed the unused local, and added URL regression tests.
+- PR #8 also corrected the brittle shell test that counted the same seat tile twice through an ancestor finder.
+- PR #8 merged as `3158bb6b06181820eb684d3a41c2e6f53fb1ccbe`; Ops, Script, Analyze, tests, APK build and artifact upload all passed on PR head `e79305856f5e960ea5d13004b346b755ccbb9543`.
+- T-04 is CI-verified; device verification remains outstanding.
+
+## T-05 — CI & Build Center: implemented and CI verified
+- Real GitHub Actions runs are read from the repository selected in `AppSettings.repository`. Jobs and artifacts are read only when a run is opened; artifacts are scoped to that run.
+- Reuses the existing `GitHubClient` and secure token store. No second token store, hardcoded repository, or GitHub write operations.
+- Status and conclusion remain separate facts. Malformed entries are skipped rather than invented.
+- Artifact download validates the exact GitHub archive endpoint, explicitly disables automatic HTTP redirects, validates the redirect destination, and never forwards Authorization to the storage host.
+- Download validates ZIP signature and GitHub-reported byte size, writes into the exact Android app cache path obtained through the generated native bridge, then verifies the saved file length before reporting success.
+- A real Android FileProvider/share-sheet action exposes the saved ZIP to the user. Generated Android scaffold changes are injected by `tool/ci_android.sh`; idempotence and channel/provider wiring are checked by `tool/ci_android_selftest.sh`.
+- Missing-token errors are distinct from network errors. Only an actual network failure can fall back to cached runs; malformed API responses and 401/403/404/rate-limit answers remain visible errors.
+- A newly created screen/controller hydrates from recent cache inside the 30-second refresh window. Manual refresh always requests the network. No background polling.
+- Arabic RTL and English LTR states are wired into the real CI & Builds destination.
+- PR #9 code commit `d2cde88f786806f46c38f424582f2b38a225aa7d`: Ops `48387178081`, Script `48387177001`, Build APK `48387178167` all SUCCESS. Analyze, tests, APK build/upload and Agent memory audit passed.
+- APK metadata and artifact details are recorded above. Device behavior is not verified until the owner tests the APK on Android.
 
 ## Fixed constraints
 - Flutter 3.47.9; applicationId `com.moamen.control_room`.
-- `pubspec.lock` frozen.
-- Reuse ChangeNotifier + InheritedNotifier, GitHubClient and secure token store.
-- No backend, FCM, AI website automation, background polling or GitHub write operations in this wave.
-- Never claim CI green, artifact download or device verification without direct evidence.
+- `pubspec.lock` is frozen and untouched.
+- Preserve ChangeNotifier + InheritedNotifier, existing GitHubClient/token store, Arabic/English strings and RTL/LTR.
+- No backend, FCM, AI website automation, background polling, or GitHub write operations in this wave.
+- Never claim device verification without direct owner evidence.
