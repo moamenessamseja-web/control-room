@@ -22,7 +22,7 @@
 | T-02 | الوصول إلى GitHub: التوكن الآمن، الناقل، GraphQL/REST | T-01 | lib/data/github/**, lib/data/secure_token.dart, lib/domain/github/**, lib/features/settings/**, lib/ui/strings.dart, lib/ui/shell.dart, lib/data/settings.dart, pubspec.yaml, test/github/**, test/shell_test.dart, test/strings_test.dart | 2 |
 | T-03 | المهام: قراءة البطاقات والدفتر، الحالات المؤكدة والمستنتجة | T-02 | lib/features/tasks/**, lib/domain/ops/**, test/ops/**, lib/ui/shell.dart, lib/ui/strings.dart, test/shell_test.dart, test/strings_test.dart | 2 |
 | T-04 | المقاعد والـhandoff: خريطة المقعد، نص الاستئناف، النسخ والفتح | T-03 | lib/features/seats/**, lib/domain/handoff/**, test/handoff/**, lib/ui/shell.dart, lib/ui/strings.dart, test/shell_test.dart, test/strings_test.dart, pubspec.yaml | 2 |
-| T-05 | الـCI والبناءات: التشغيلات والسجلات والـartifacts والتنزيل | T-02 | lib/features/ci/**, lib/data/actions/**, lib/ui/shell.dart, lib/ui/strings.dart, pubspec.yaml, test/ci/**, test/ci_*.dart, test/shell_test.dart, test/strings_test.dart | 2 |
+| T-05 | الـCI والبناءات: التشغيلات والسجلات والـartifacts والتنزيل والمشاركة المحلية | T-02 | lib/features/ci/**, lib/data/actions/**, lib/ui/shell.dart, lib/ui/strings.dart, pubspec.yaml, test/ci/**, test/ci_*.dart, test/shell_test.dart, test/strings_test.dart, tool/ci_android.sh, tool/ci_android_selftest.sh | 2 |
 | T-06 | الصندوق والتنبيهات: تجميع ما يحتاج تدخل، تنبيه محلي، مزامنة صادقة | T-03, T-05 | lib/features/inbox/**, lib/data/sync/**, test/inbox_*.dart | 2 |
 | T-07 | المستودعات وPRs والنشاط + الصقل النهائي | T-02, T-03 | lib/features/repos/**, lib/features/activity/**, test/repos_*.dart | 2 |
 | T-08 | إصدار: نسخة، بناء APK، تثبيت وتجربة على الجهاز | T-04..T-07 | pubspec.yaml, docs/RELEASE.md | 1 |
