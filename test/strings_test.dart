@@ -18,9 +18,9 @@ void main() {
 
   test('the getters follow the active language', () {
     AppLanguage.code = 'en';
-    expect(S.hello, equals('Hello'));
+    expect(S.tasks, equals('Tasks'));
     AppLanguage.code = 'ar';
-    expect(S.hello, equals('مرحبًا'));
+    expect(S.tasks, equals('المهام'));
   });
 
   test('getter keys and table keys cover each other', () {
