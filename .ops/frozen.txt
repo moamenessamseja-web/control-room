@@ -1,6 +1,5 @@
 # Frozen paths: no task PR may touch these. One glob per line.
-# For this app the spine is the entry point and the lock file the bot writes.
-# The app shell (lib/app.dart), the shared strings table (lib/ui/strings.dart) and pubspec.yaml
-# are NOT frozen, but they are shared: only one card at a time may touch them (see PLAN.md).
-lib/main.dart
+# Only the bot-written lock file is frozen. The entry point (lib/main.dart), the app shell
+# (lib/app.dart), the shared strings table (lib/ui/strings.dart) and pubspec.yaml are shared:
+# they are not frozen, but only one card at a time may touch them (see PLAN.md).
 pubspec.lock
