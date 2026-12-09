@@ -31,7 +31,7 @@ void main() {
     await tester.tap(find.text('المقاعد').last);
     await tester.pumpAndSettle();
     expect(find.widgetWithText(AppBar, 'المقاعد'), findsOneWidget);
-    expect(find.widgetWithText(ListTile, 'seatA'), findsOneWidget);
+    expect(find.text(S.seatsIntro), findsOneWidget);
     expect(find.textContaining('المقاعد مجهولة الهوية'), findsOneWidget);
   });
 
