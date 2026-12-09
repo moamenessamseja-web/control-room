@@ -87,6 +87,16 @@ void main() {
       expect(transport.closed, isTrue);
     });
 
+    test('rejects GraphQL mutations before transport', () async {
+      final transport = FakeTransport(_response(200, '{}'));
+      final client = GitHubClient(tokenStore: FakeTokenStore(), transport: transport);
+      await expectLater(
+        client.queryGraphQL('mutation { deleteRepository(input: {}) { clientMutationId } }'),
+        throwsArgumentError,
+      );
+      expect(transport.uri, isNull);
+    });
+
     test('GET REST is pinned to api.github.com and returns decoded data', () async {
       final transport = FakeTransport(_response(200, '{"login":"octocat"}'));
       final client = GitHubClient(tokenStore: FakeTokenStore(), transport: transport);
