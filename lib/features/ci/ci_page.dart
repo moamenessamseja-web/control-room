@@ -89,7 +89,8 @@ class _CiPageState extends State<CiPage> {
               if (controller.error != CiErrorKind.none &&
                   controller.error != CiErrorKind.noRepository)
                 _errorCard(context, controller.error),
-              if (controller.warning != null) _warningCard(context),
+              if (controller.warning != null || controller.snapshot?.isCached == true)
+                _warningCard(context),
               if (controller.error == CiErrorKind.noRepository)
                 _hintCard(context, S.ciNoRepository),
               if (controller.snapshot != null &&
@@ -169,7 +170,8 @@ class _CiPageState extends State<CiPage> {
               style: theme.textTheme.bodyMedium,
             ),
             const SizedBox(height: 4),
-            Text(S.refreshFailedUsingCache, style: theme.textTheme.bodySmall),
+            if (_controller.warning != null)
+              Text(S.refreshFailedUsingCache, style: theme.textTheme.bodySmall),
           ],
         ),
       ),
