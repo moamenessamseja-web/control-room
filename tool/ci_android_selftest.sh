@@ -44,6 +44,7 @@ must "INTERNET permission added" grep -qF 'android:name="android.permission.INTE
 must "FileProvider added"          grep -q 'androidx.core.content.FileProvider' "$M"
 must "FileProvider paths XML exists" test -f "$A/android/app/src/main/res/xml/control_room_file_paths.xml"
 must "native artifact share channel injected" grep -q 'control_room/artifact_files' "$A/android/app/src/main/kotlin/com/moamen/control_room/MainActivity.kt"
+must "native cache path method injected" grep -q 'getCacheDirectory' "$A/android/app/src/main/kotlin/com/moamen/control_room/MainActivity.kt"
 must "FileProvider dependency added" grep -q 'androidx.core:core:' "$G"
 must "generated manifest is valid XML" python3 -c 'import sys,xml.etree.ElementTree as ET; ET.parse(sys.argv[1])' "$M"
 must "POST_NOTIFICATIONS added"  grep -q 'POST_NOTIFICATIONS' "$M"
