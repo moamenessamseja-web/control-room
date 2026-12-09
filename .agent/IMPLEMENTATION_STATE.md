@@ -53,3 +53,8 @@
 - T-03 implementation was already merged in PR #5; its task card incorrectly remained `in_progress` with empty evidence fields. PR #10 updates the card to `done` and records the original verified evidence, without changing application code.
 - Evidence: PR #5 merged as `0ad9fab75028db6eb916fe70cfaae6652ef05784`; head `2c033f5fdd840d6204898ff360dfe2ab60b8181f`; Ops `48334839784` SUCCESS; Script check `48334838965` SUCCESS; Build APK `48334839613` SUCCESS including Analyze, tests, APK build and artifact upload.
 - PR #10 task-card correction head `9b1778c81c17d7f8b4156b63f8fce69e60d046d5`. The PR memory audit requires all three handoff documents to be touched whenever a PR updates agent memory; this reconciliation is recorded here, in HANDOFF and CHANGELOG.
+
+## T-05 task-card / ledger evidence reconciliation
+- The T-05 implementation was merged in PR #9, but its task card retained the first failed Analyze attempt even after the corrective T-04 PR #8 and final green CI cycle. The task card is corrected in `chore/reconcile-T05-ledger-evidence` using the final PR #9 evidence.
+- Final PR #9 head `6ec98b3e4c774bc0ba41a5590b76f4bb3e699f31`: Ops `48388266843` SUCCESS; Script check `48388266379` SUCCESS; Agent memory audit `48388266813` SUCCESS; Build APK `48388266813` SUCCESS including Analyze, tests, APK build and artifact upload.
+- Post-merge main: Ops `48390236769` SUCCESS; Build APK `48390236998` SUCCESS. Merge commit `7614f69435d12b6ab07ceb35f28403bb886d36cd`.
