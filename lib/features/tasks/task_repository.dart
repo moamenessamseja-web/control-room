@@ -227,6 +227,7 @@ class TaskRepository {
       }
     }
     lines.add('---');
+    if (card.body.isNotEmpty) lines.add(card.body);
     return lines.join('\n');
   }
 }
