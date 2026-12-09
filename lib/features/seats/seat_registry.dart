@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:shared_preferences/shared_preferences.dart';
+import '../../data/storage.dart';
 
 class SeatConfig {
   const SeatConfig({
@@ -14,55 +14,13 @@ class SeatConfig {
   final String launchUri;
 
   bool get hasLaunchTarget => launchUri.isNotEmpty;
-
-  SeatConfig copyWith({String? label, String? launchUri}) => SeatConfig(
-        id: id,
-        label: label ?? this.label,
-        launchUri: launchUri ?? this.launchUri,
-      );
-}
-
-abstract class SeatRegistryStore {
-  Future<String?> read();
-  Future<void> write(String value);
-}
-
-class PreferencesSeatRegistryStore implements SeatRegistryStore {
-  PreferencesSeatRegistryStore(this._preferences);
-
-  static const String storageKey = 'control_room.seat_registry.v1';
-  final SharedPreferences _preferences;
-
-  static Future<PreferencesSeatRegistryStore> open() async =>
-      PreferencesSeatRegistryStore(await SharedPreferences.getInstance());
-
-  @override
-  Future<String?> read() async => _preferences.getString(storageKey);
-
-  @override
-  Future<void> write(String value) async {
-    if (!await _preferences.setString(storageKey, value)) {
-      throw StateError('Could not save the local seat registry.');
-    }
-  }
-}
-
-class MemorySeatRegistryStore implements SeatRegistryStore {
-  String? value;
-
-  @override
-  Future<String?> read() async => value;
-
-  @override
-  Future<void> write(String value) async {
-    this.value = value;
-  }
 }
 
 /// Local-only mapping. The source registry remains anonymous and is never written to GitHub.
 class SeatRegistry {
-  SeatRegistry(this._store);
+  SeatRegistry(this._storage);
 
+  static const String storageKey = 'control_room.seat_registry.v1';
   static const List<String> seatIds = <String>[
     'seatA',
     'seatB',
@@ -79,7 +37,7 @@ class SeatRegistry {
   ];
 
   static const int _version = 1;
-  final SeatRegistryStore _store;
+  final KeyValueStorage _storage;
   final Map<String, SeatConfig> _configs = <String, SeatConfig>{};
   final Set<String> _acknowledgedTasks = <String>{};
 
@@ -96,7 +54,7 @@ class SeatRegistry {
       _configs[id] = SeatConfig(id: id, label: id, launchUri: '');
     }
 
-    final raw = await _store.read();
+    final raw = await _storage.read(storageKey);
     if (raw == null || raw.trim().isEmpty) return;
 
     try {
@@ -184,11 +142,14 @@ class SeatRegistry {
         'launchUri': config.launchUri,
       });
     }
-    await _store.write(jsonEncode(<String, Object>{
-      'version': _version,
-      'seats': configs,
-      'acknowledgedTasks': (acknowledgedOverride ?? _acknowledgedTasks).toList()..sort(),
-    }));
+    await _storage.write(
+      storageKey,
+      jsonEncode(<String, Object>{
+        'version': _version,
+        'seats': configs,
+        'acknowledgedTasks': (acknowledgedOverride ?? _acknowledgedTasks).toList()..sort(),
+      }),
+    );
   }
 
   bool _isAllowedUri(String value) {
