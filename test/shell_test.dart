@@ -4,11 +4,13 @@ import 'package:control_room/data/storage.dart';
 import 'package:control_room/domain/language.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   tearDown(() => AppLanguage.code = 'ar');
 
   Future<AppSettings> pumpApp(WidgetTester tester) async {
+    SharedPreferences.setMockInitialValues({});
     final settings = AppSettings(MemoryStorage());
     await tester.pumpWidget(App(settings: settings));
     await tester.pumpAndSettle();
@@ -30,6 +32,16 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.widgetWithText(AppBar, 'المقاعد'), findsOneWidget);
     expect(find.textContaining('T-04'), findsOneWidget);
+  });
+
+  testWidgets('Tasks opens the real task screen from the drawer', (tester) async {
+    await pumpApp(tester);
+    tester.state<ScaffoldState>(find.byType(Scaffold).first).openDrawer();
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('المهام').last);
+    await tester.pumpAndSettle();
+    expect(find.widgetWithText(AppBar, 'المهام'), findsOneWidget);
+    expect(find.text('المستودع (المالك/الاسم)'), findsOneWidget);
   });
 
   testWidgets('the bottom bar moves between the three fast pages', (tester) async {
