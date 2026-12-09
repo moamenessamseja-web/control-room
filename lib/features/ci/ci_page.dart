@@ -381,6 +381,15 @@ class _CiPageState extends State<CiPage> {
                     color: theme.colorScheme.error,
                   ),
           ),
+          if (success && outcome.localPath != null)
+            Padding(
+              padding: const EdgeInsets.only(top: 8),
+              child: FilledButton.tonalIcon(
+                onPressed: () => _shareArtifact(context),
+                icon: const Icon(Icons.share_outlined),
+                label: Text(S.ciShareDownloaded),
+              ),
+            ),
           if (!success && outcome.manualUrl != null)
             Text(S.ciDownloadManualHint, style: theme.textTheme.bodySmall),
           if (!success && outcome.manualUrl != null)
@@ -392,6 +401,16 @@ class _CiPageState extends State<CiPage> {
         ],
       ),
     );
+  }
+
+  Future<void> _shareArtifact(BuildContext context) async {
+    final shared = await _controller.shareDownloadedArtifact();
+    if (!context.mounted) return;
+    if (!shared) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(S.ciShareFailed)),
+      );
+    }
   }
 
   Widget _statusChip(BuildContext context, WorkflowRun run) {
