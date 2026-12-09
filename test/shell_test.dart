@@ -32,6 +32,8 @@ void main() {
     await tester.tap(find.text('المقاعد').last);
     await tester.pumpAndSettle();
     expect(find.widgetWithText(AppBar, 'المقاعد'), findsOneWidget);
+    // Confirm the page through its own content; ancestor finders can
+    // count the title and subtitle as duplicate matches for the same tile.
     expect(find.text(S.seatsIntro), findsOneWidget);
     expect(find.textContaining('المقاعد مجهولة الهوية'), findsOneWidget);
   });
@@ -51,7 +53,26 @@ void main() {
     await tester.tap(find.text('البناء والتشغيل').last);
     await tester.pumpAndSettle();
     expect(find.widgetWithText(AppBar, 'البناء والتشغيل'), findsOneWidget);
-    expect(find.textContaining('T-05'), findsOneWidget);
+    // The CI destination is the real screen now, not the placeholder of the task card.
+    expect(find.text(S.ciIntro), findsOneWidget);
+    expect(find.text(S.ciNoRepository), findsOneWidget);
+    expect(find.textContaining('T-05'), findsNothing);
+  });
+
+  testWidgets('the drawer opens the real CI screen', (tester) async {
+    await pumpApp(tester);
+    tester.state<ScaffoldState>(find.byType(Scaffold).first).openDrawer();
+    await tester.pumpAndSettle();
+    await tester.tap(
+      find.descendant(
+        of: find.byType(NavigationDrawer),
+        matching: find.text('البناء والتشغيل'),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.widgetWithText(AppBar, 'البناء والتشغيل'), findsOneWidget);
+    expect(find.text(S.ciIntro), findsOneWidget);
+    expect(find.text(S.ciNoRepository), findsOneWidget);
   });
 
   testWidgets('the drawer language toggle switches the whole app to English', (tester) async {

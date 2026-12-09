@@ -1,10 +1,16 @@
 import 'package:flutter/material.dart';
 
+import '../data/actions/actions_cache.dart';
+import '../data/actions/artifact_downloader.dart';
+import '../data/actions/artifact_http_client.dart';
 import '../data/github/github_client.dart';
 import '../data/secure_token.dart';
 import '../data/settings.dart';
-import '../features/settings/settings_page.dart';
+import '../domain/handoff/seat_launch.dart';
+import '../features/ci/ci_page.dart';
 import '../features/seats/seats_page.dart';
+import '../features/seats/url_launcher_adapter.dart';
+import '../features/settings/settings_page.dart';
 import '../features/tasks/task_repository.dart';
 import '../features/tasks/tasks_page.dart';
 import 'destinations.dart';
@@ -33,6 +39,16 @@ class _AppShellState extends State<AppShell> {
   late final GitHubClient _githubClient = GitHubClient(tokenStore: _tokenStore);
   late final Future<TaskCache> _taskCache = PreferencesTaskCache.open();
 
+  // The CI screen reuses the same token store and the same GitHub client: no second secret.
+  late final ArtifactHttpClient _artifactHttp = HttpArtifactHttpClient();
+  late final Future<ActionsCache> _actionsCache = PreferencesActionsCache.open();
+  late final ArtifactDownloader _artifactDownloader = ArtifactDownloader(
+    tokenStore: _tokenStore,
+    http: _artifactHttp,
+    files: DeviceFileStore(),
+  );
+  final ExternalLinkLauncher _links = UrlLauncherAdapter();
+
   AppDestination _current = AppDestination.inbox;
 
   void _open(AppDestination destination, {bool fromDrawer = false}) {
@@ -46,6 +62,7 @@ class _AppShellState extends State<AppShell> {
   @override
   void dispose() {
     _githubClient.close();
+    _artifactHttp.close();
     super.dispose();
   }
 
@@ -122,7 +139,22 @@ class _AppShellState extends State<AppShell> {
                         return SeatsPage(settings: widget.settings, client: _githubClient, cache: snapshot.data!);
                       },
                     )
-                  : PlaceholderPage(destination: _current),
+                  : _current == AppDestination.ci
+                      ? FutureBuilder<ActionsCache>(
+                          future: _actionsCache,
+                          builder: (context, snapshot) {
+                            if (snapshot.hasError) return Center(child: Text(snapshot.error.toString()));
+                            if (!snapshot.hasData) return const Center(child: CircularProgressIndicator());
+                            return CiPage(
+                              settings: widget.settings,
+                              client: _githubClient,
+                              cache: snapshot.data!,
+                              downloader: _artifactDownloader,
+                              links: _links,
+                            );
+                          },
+                        )
+                      : PlaceholderPage(destination: _current),
       bottomNavigationBar: bottomIndex < 0
           ? null
           : NavigationBar(
