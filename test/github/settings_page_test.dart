@@ -63,14 +63,16 @@ void main() {
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField), 'github_pat_example_secret');
     await tester.tap(find.text('حفظ التوكن بأمان'));
-    await tester.pumpAndSettle();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
 
     expect(store.value, 'github_pat_example_secret');
     expect(find.text('github_pat_example_secret'), findsNothing);
     expect(find.text('يوجد توكن محفوظ في التخزين الآمن على هذا الجهاز.'), findsOneWidget);
 
     await tester.tap(find.text('اختبر الاتصال'));
-    await tester.pumpAndSettle();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
 
     expect(find.text('control-room-owner'), findsOneWidget);
     expect(find.textContaining('4990'), findsOneWidget);
