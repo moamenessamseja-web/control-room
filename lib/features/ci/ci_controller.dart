@@ -205,6 +205,12 @@ class CiController extends ChangeNotifier {
     }
   }
 
+  Future<bool> shareDownloadedArtifact() async {
+    final path = _downloadOutcome?.localPath;
+    if (_downloadOutcome?.success != true || path == null) return false;
+    return _downloader.shareDownloadedFile(path);
+  }
+
   void clearDownloadOutcome() {
     _downloadOutcome = null;
     notifyListeners();
