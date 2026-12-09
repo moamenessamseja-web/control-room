@@ -1,14 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import '../../data/github/github_client.dart';
 import '../../data/settings.dart';
 import '../../domain/handoff/handoff_composer.dart';
+import '../../domain/handoff/seat_launch.dart';
 import '../../domain/ops/task_card.dart';
 import '../../ui/strings.dart';
 import '../tasks/task_repository.dart';
 import 'seat_registry.dart';
+import 'url_launcher_adapter.dart';
 
 class SeatsPage extends StatefulWidget {
   const SeatsPage({
@@ -31,6 +32,9 @@ class _SeatsPageState extends State<SeatsPage> {
       TextEditingController(text: widget.settings.repository ?? '');
   late final TaskRepository _tasks =
       TaskRepository(client: widget.client, cache: widget.cache);
+  late final UrlLauncherAdapter _urlLauncher = UrlLauncherAdapter();
+  late final SeatLaunchCoordinator _seatLaunch =
+      SeatLaunchCoordinator(_urlLauncher);
 
   SeatRegistry? _registry;
   TaskSnapshot? _snapshot;
@@ -186,23 +190,19 @@ class _SeatsPageState extends State<SeatsPage> {
 
   Future<void> _openSeat() async {
     final seat = _nextSeatConfig;
-    if (seat == null || !seat.hasLaunchTarget) {
-      _message(S.noSeatLink);
+    final result = await _seatLaunch.open(seat?.launchUri ?? '');
+    if (result.status == SeatLaunchStatus.noLink) {
+      if (mounted) _message(S.noSeatLink);
       return;
     }
-    try {
-      final opened = await launchUrl(
-        Uri.parse(seat.launchUri),
-        mode: LaunchMode.externalApplication,
-      );
-      if (!opened) {
+    if (result.status == SeatLaunchStatus.failed) {
+      if (seat != null && seat.hasLaunchTarget) {
         await Clipboard.setData(ClipboardData(text: seat.launchUri));
-        if (mounted) _message(S.seatOpenFailed);
       }
-    } catch (_) {
-      await Clipboard.setData(ClipboardData(text: seat.launchUri));
       if (mounted) _message(S.seatOpenFailed);
+      return;
     }
+    if (mounted) _message(S.seatOpened);
   }
 
   Future<void> _openTaskCard() async {
@@ -216,7 +216,7 @@ class _SeatsPageState extends State<SeatsPage> {
       '/${ownerAndName[0]}/${ownerAndName[1]}/blob/\$_defaultBranch/.ops/tasks/$path.md',
     );
     try {
-      final opened = await launchUrl(uri, mode: LaunchMode.externalApplication);
+      final opened = await _urlLauncher.launch(uri);
       if (!opened && mounted) _message(S.seatOpenFailed);
     } catch (_) {
       if (mounted) _message(S.seatOpenFailed);
