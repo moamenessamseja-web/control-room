@@ -16,10 +16,14 @@ class FakeTokenStore implements GitHubTokenStore {
   Future<String?> readToken() async => token;
 
   @override
-  Future<void> saveToken(String value) async {\n    token = value;\n  }
+  Future<void> saveToken(String value) async {
+    token = value;
+  }
 
   @override
-  Future<void> deleteToken() async {\n    token = null;\n  }
+  Future<void> deleteToken() async {
+    token = null;
+  }
 }
 
 class FakeTransport implements GitHubTransport {
