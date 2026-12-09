@@ -221,7 +221,7 @@ class _TasksPageState extends State<TasksPage> {
             Text(label, style: const TextStyle(fontWeight: FontWeight.bold)),
             const SizedBox(height: 3),
             SelectableText(value.isEmpty ? '—' : value,
-                textDirection: TextDirection.auto),
+                textDirection: Directionality.of(context)),
           ],
         ),
       );
