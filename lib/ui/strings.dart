@@ -122,6 +122,7 @@ class S {
   static String get ciIntro => _t('ciIntro');
   static String get ciRunsEmpty => _t('ciRunsEmpty');
   static String get ciNoRepository => _t('ciNoRepository');
+  static String get ciNoToken => _t('ciNoToken');
   static String get ciLoadingRuns => _t('ciLoadingRuns');
   static String get ciRefresh => _t('ciRefresh');
   static String get ciOpenOnGithub => _t('ciOpenOnGithub');
@@ -311,6 +312,10 @@ class S {
     'ciNoRepository': [
       'لم تختر مستودعًا بعد. اختره من الإعدادات أولًا.',
       'No repository selected yet. Choose one in the settings first.',
+    ],
+    'ciNoToken': [
+      'لا يوجد توكن GitHub محفوظ. أضفه من الإعدادات لقراءة التشغيلات وتنزيل المخرجات.',
+      'No GitHub token is saved. Add one in Settings to read workflow runs and download artifacts.',
     ],
     'ciLoadingRuns': ['جارٍ قراءة التشغيلات…', 'Reading the runs…'],
     'ciRefresh': ['تحديث', 'Refresh'],
