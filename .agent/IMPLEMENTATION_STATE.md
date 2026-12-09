@@ -1,26 +1,38 @@
 # IMPLEMENTATION_STATE.md — checkpoint 2026-12-09
 
-## Baselines and branches
-- Main includes T-02 merge commit: `e2694657665e2391c8e83d7940e4bbd6ca057048` (PR #3 merged).
-- T-02 implementation commit: `601abda01d53931888a8db58977a71cba7300199`; CI run 48312716121 passed.
-- Owner installed APKs from both `601abda` and `e269465`; both produced the same GitHub connection failure while the phone had internet access.
-- Active branch: `agent/seatA/T-09-android-internet-permission`.
+## Baseline
+- Main after PR #4 squash merge: `a1c26e29fb2c92b12a12e435f4716f48539235cd`.
+- PR #4 head built: `cbda05e7a61227fa0c91925bf3e1e952825e02d8`.
+- T-02 merge: `e2694657665e2391c8e83d7940e4bbd6ca057048`.
+- Current work branch: `agent/seatA/T-03`.
+- Current review: PR #5.
 
-## T-09 diagnosis and implementation
-- Confirmed platform fact: this repository does not commit `android/`; CI generates it with `flutter create`, then runs `tool/ci_android.sh`.
-- Inspected the Flutter Android app template at the pinned workflow family: its generated main manifest contains no INTERNET permission. The existing injection script added notification permissions only.
-- Implemented: `tool/ci_android.sh` now idempotently injects `android.permission.INTERNET` into the generated main manifest and fails loudly if it is absent.
-- Implemented: `tool/ci_android_selftest.sh` checks the permission, validates the generated XML, and checks that a second script run does not duplicate the permission.
-- Added task T-09 and registered it in `.ops/PLAN.md`.
-- Diagnosis status: confirmed missing permission in the unmodified Flutter template + missing injection in project script; this is the leading root cause of the release APK failure. Still requires CI and live-device confirmation.
+## Verified T-09 root cause and resolution
+- The repository does not commit `android/`; CI generates it using Flutter 3.47.9 and then runs `tool/ci_android.sh`.
+- Flutter 3.47.9's generated main manifest did not declare `android.permission.INTERNET`; the previous injection script added notification entries only.
+- PR #4 injects INTERNET idempotently into the generated main manifest and adds regression checks for presence, XML validity and no duplication.
+- CI for PR #4: Script check #18 (48324980820), Ops #22 (48324981819), Build APK #23 (48324982428) all SUCCESS on PR head `cbda05e7a61227fa0c91925bf3e1e952825e02d8`.
+- Owner installed that APK over the prior installation and confirmed GitHub connection succeeded using the previously saved token. This is device-confirmed.
+- PR #4 merged to main as squash commit `a1c26e29fb2c92b12a12e435f4716f48539235cd`.
 
-## Earlier T-02 evidence
-- Analyzer and 28 tests passed; APK built/uploaded; Ops and Script check passed on code commit `601abda`.
-- APK package: `com.moamen.control_room`; previous APK SHA-256: `6ee7c30feff8ae5939fd66c50058e61d6de4301768b31143de68e2124c770d8e`.
-- T-02 still has NOT been verified against a real fine-grained PAT on the owner's phone.
+## T-02
+- Secure token storage, GitHub client, settings UI and tests merged in PR #3.
+- The earlier APKs from `601abda` and `e269465` failed because the generated release manifest lacked INTERNET, not because the saved token was invalid.
+- The same previously saved token now connects successfully in the T-09 APK.
 
-## Open items / next
-1. Finish T-09 CI; inspect the exact run SHA and Build APK result.
-2. Owner installs the T-09 APK and tests the existing saved token; do not ask for a new token unless a 401 is shown.
-3. If connection succeeds, mark T-09 device-confirmed and proceed to T-03. If not, collect a safe diagnostic that exposes only exception category/status and never token/header/body secrets.
-4. Do not start T-03 until T-09 is green and the owner confirms live GitHub connection.
+## Active task: T-03
+- Ledger READY listed T-03 after T-02; claimed by seatA on `agent/seatA/T-03`.
+- Added pure-Dart front-matter parser, TaskCard model, and ops-ledger section parser.
+- Added GitHub-backed task repository: reads task Markdown from the selected repository's default branch and `.ops/LEDGER.md` from `ops-ledger`; caches public card text/statuses in SharedPreferences, never credentials.
+- Added task list grouped into READY / IN PROGRESS / WAITING / BLOCKED / DONE / NEEDS REVIEW / UNKNOWN, with details for lane, frozen paths, acceptance text, resume hint, PR, CI, evidence and update date.
+- Explicit card state takes precedence over potentially stale generated ledger state. Todo may use explicit ledger status; dependency-only classification is visibly marked inferred; absent state/evidence stays Unknown or Needs Review.
+- Expanded T-03 lane to include `lib/ui/shell.dart`, `lib/ui/strings.dart`, `test/shell_test.dart`, and `test/strings_test.dart` so the screen is reachable and bilingual.
+- Tests added for real Control Room card shapes, ledger parsing, state precedence, GitHub task fetch, offline cache fallback, drawer navigation and bilingual strings.
+- Flutter-App-Template has no task-card samples on main; do not invent template fixtures.
+- PR #5 opened; Ops and Script check are green. Build APK is pending at last inspection. Do not mark T-03 complete until every required CI job passes.
+
+## Outstanding
+- T-03 has not yet been device-verified.
+- Keep GitHub reads read-only. Do not add dispatch/merge/write API capability.
+- Do not touch `pubspec.lock` or change applicationId.
+- Never print or log the GitHub token.

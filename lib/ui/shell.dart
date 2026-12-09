@@ -4,6 +4,8 @@ import '../data/github/github_client.dart';
 import '../data/secure_token.dart';
 import '../data/settings.dart';
 import '../features/settings/settings_page.dart';
+import '../features/tasks/task_repository.dart';
+import '../features/tasks/tasks_page.dart';
 import 'destinations.dart';
 import 'pages/placeholder_page.dart';
 import 'strings.dart';
@@ -28,6 +30,7 @@ class _AppShellState extends State<AppShell> {
 
   final SecureTokenStore _tokenStore = SecureTokenStore();
   late final GitHubClient _githubClient = GitHubClient(tokenStore: _tokenStore);
+  late final Future<TaskCache> _taskCache = PreferencesTaskCache.open();
 
   AppDestination _current = AppDestination.inbox;
 
@@ -100,7 +103,16 @@ class _AppShellState extends State<AppShell> {
       ),
       body: _current == AppDestination.settings
           ? SettingsPage(tokenStore: _tokenStore, client: _githubClient)
-          : PlaceholderPage(destination: _current),
+          : _current == AppDestination.tasks
+              ? FutureBuilder<TaskCache>(
+                  future: _taskCache,
+                  builder: (context, snapshot) {
+                    if (snapshot.hasError) return Center(child: Text(snapshot.error.toString()));
+                    if (!snapshot.hasData) return const Center(child: CircularProgressIndicator());
+                    return TasksPage(settings: widget.settings, client: _githubClient, cache: snapshot.data!);
+                  },
+                )
+              : PlaceholderPage(destination: _current),
       bottomNavigationBar: bottomIndex < 0
           ? null
           : NavigationBar(
