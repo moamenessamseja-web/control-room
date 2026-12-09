@@ -34,7 +34,11 @@ class DeviceFileStore implements LocalFileStore {
 
   @override
   Future<String> save(String fileName, List<int> bytes) async {
-    final directory = _directory ?? Directory.systemTemp;
+    final directory = _directory ??
+        Directory(
+          await _channel.invokeMethod<String>('getCacheDirectory') ??
+              Directory.systemTemp.path,
+        );
     if (!directory.existsSync()) {
       directory.createSync(recursive: true);
     }
@@ -249,7 +253,16 @@ class ArtifactDownloader {
         manualUrl: manualUrl,
       );
     }
-    final written = await _files.lengthOf(path);
+    int? written;
+    try {
+      written = await _files.lengthOf(path);
+    } catch (_) {
+      return ArtifactDownloadOutcome(
+        success: false,
+        failure: 'write_failed',
+        manualUrl: manualUrl,
+      );
+    }
     if (written == null || written != bytes.length) {
       return ArtifactDownloadOutcome(
         success: false,
