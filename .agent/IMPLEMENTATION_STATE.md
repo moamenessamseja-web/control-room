@@ -37,7 +37,7 @@
 - Implemented local anonymous-seat mappings and local acknowledgements by reusing the existing `KeyValueStorage` / `PrefsStorage` abstraction.
 - Implemented evidence-only handoff composition from `TaskCard`: task id, manually selected next seat, original `resume_hint`, and the acceptance section copied from the card. Missing required evidence disables copy and displays warnings.
 - Added an injectable launch coordinator; the UI only reports success when the platform launcher returns true. Missing/failed links copy the ready prompt for manual continuation. Task-card opening uses the repository's actual default branch.
-- Added domain and persistence/launch tests. PR #6 is open as a stacked PR against `agent/seatA/T-03`; the GitHub Actions API currently returns no runs/statuses for its head `ecb4109ae71d269ab56b6fd90c88de7516473fae`. T-04 has not yet been compiled or tested by CI.
+- Added domain and persistence/launch tests. PR #6 is open as a stacked PR against `agent/seatA/T-03`; the GitHub Actions API currently returns no runs/statuses for PR #6. T-04 has not yet been compiled or tested by CI.
 
 ## Outstanding
 - PR #5 / T-03 is still open; T-04 is stacked on it and must not be retargeted to main until T-03 is merged by the owner.
