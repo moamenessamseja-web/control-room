@@ -21,14 +21,14 @@ class HandoffComposer {
     required String nextSeat,
   }) {
     final warnings = <String>[];
-    final resumeHint = task.resumeHint.trim();
+    final resumeHint = task.resumeHint;
     final selectedSeat = nextSeat.trim();
     final acceptance = _acceptanceSection(task.body);
 
     if (selectedSeat.isEmpty) {
       warnings.add('لم يُحدَّد المقعد التالي.');
     }
-    if (resumeHint.isEmpty) {
+    if (resumeHint.trim().isEmpty) {
       warnings.add('البطاقة لا تحتوي على resume_hint؛ لا يمكن إنشاء تسليم مكتمل.');
     }
     if (acceptance.isEmpty) {
