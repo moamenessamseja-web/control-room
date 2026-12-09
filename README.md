@@ -1,26 +1,35 @@
-# Flutter App Template
+# Control Room
 
-[العربية](README.ar.md) · A template for new Flutter/Android apps, built entirely through CI — no local SDK needed.
-Everything reusable (build workflow, agent rules, skills, scripts) lives in the gateway: [Flutter-Android-Build](https://github.com/moamenessamseja-web/Flutter-Android-Build).
+[العربية](README.ar.md) · A personal Android operations console for AI-assisted GitHub work: it reads the `.ops` task cards,
+the generated ledger and the Actions runs of a repository, and tells the owner what needs a decision right now — which task,
+which seat continues it, and the exact handoff prompt to paste — then leads to the APK the CI built.
 
-## What you get
-- A minimal layered app: `lib/domain`, `lib/data`, `lib/ui`; an Arabic/English strings table; RTL by default; tests.
-- `Build APK` on every pull request (through the gateway): analyze + tests + a release APK in the run's Artifacts.
-- The `.ops/` coordination layer: task cards, lanes, frozen paths and a CI-written ledger — several free AI seats, one repository.
-- `tool/rename_app.sh` (identity **and a fresh `.ops/`**), `tool/ci_android.sh` (launcher label, optional native features), `docs/RECIPES.md` (proven plugin versions).
+- **Application ID:** `com.moamen.control_room` (fixed after the first install on a phone)
+- **Flutter:** pinned in `.github/workflows/build-apk.yml` (3.47.9), built entirely in CI — no local SDK needed
+- **Product brief:** [`docs/BRIEF.md`](docs/BRIEF.md) · **discovery and decisions:** [`docs/DISCOVERY.md`](docs/DISCOVERY.md)
+- **Plan and task cards:** [`.ops/PLAN.md`](.ops/PLAN.md) and [`.ops/tasks/`](.ops/tasks)
 
-## New app in six steps (phone browser, desktop mode)
-1. **Use this template** → create the repository.
-2. Run the rename once (Termux or any seat with bash): `bash tool/rename_app.sh <package_name> "<Launcher label>" [--org com.example]`. It also resets `.ops/`, so the new app starts with its own plan — not the template's history.
-3. Give an agent the idea. It reads `AGENTS.md`, and `LANGUAGE_POLICY.md` (human-facing files are written in Arabic).
-4. The agent works on `agent/<seat>/<task>` and opens a PR naming its card (`Ops-Task: T-xx`).
-5. CI is the judge: `Build APK` + `Ops` + `Script check` must be green.
-6. Run page → **Artifacts → android-apk** → unzip → install. The applicationId is fixed after the first install.
+## What it does (release 1)
 
-## Rules that matter
-- `android/` is not committed: CI generates it, then `tool/ci_android.sh` customises it (verified, idempotent injections).
-- Pins move separately on purpose: `build-apk.yml` follows the gateway's template copy (drift-checked byte by byte); `ops.yml` follows the released ops tag. Do not "unify" them.
-- Seats are anonymous (`seatA`, `seatB`, ...): the owner keeps the seat→model mapping outside the repository.
-- Human-facing files are Arabic (`LANGUAGE_POLICY.md`); `README.md` stays the English canonical copy.
+1. Connects to a repository with a fine-grained GitHub token, stored in Android secure storage and never logged.
+2. Shows every task card with its real coordination state; anything the app inferred is labelled **inferred**.
+3. Surfaces explicit handoffs: next anonymous seat, a continuation prompt built from the card's `resume_hint`, copy, and open.
+4. Browses the repository, its pull requests and recent commits.
+5. Shows workflow runs, failures and the APK artifact, with a download path and install guidance.
+6. Stays honest about what it cannot know — CI cannot see a seat die or a free tier run out.
 
-License: MIT (`LICENSE`).
+Out of scope for release 1: any backend or FCM push, automated interaction with AI websites, graph visualisation, and any write to GitHub.
+
+## Install from CI
+
+`Actions` → `Build APK` → the latest green run → `Artifacts` → `android-apk` → unzip → install the `arm64-v8a` APK.
+The first install fixes the application ID; changing it later requires uninstalling.
+
+## Working in this repository
+
+Read [`AGENTS.md`](AGENTS.md) first. Every task is a card in `.ops/tasks/`, the branch is `agent/<seat>/<task>`, the PR names
+its card (`Ops-Task: T-xx`), and CI is the judge: `Ops` contract gate, `Build APK`, `Script check`.
+Human-facing files are written in Arabic ([`LANGUAGE_POLICY.md`](LANGUAGE_POLICY.md)); code, configs and this README stay English.
+
+Built from [Flutter-App-Template](https://github.com/moamenessamseja-web/Flutter-App-Template) on top of the
+[Flutter-Android-Build](https://github.com/moamenessamseja-web/Flutter-Android-Build) gateway (`v1.3.1`).

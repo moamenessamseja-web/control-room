@@ -1,5 +1,5 @@
-name: app_template
-description: Flutter app (generated from Flutter-App-Template).
+name: control_room
+description: Control Room (built from Flutter-App-Template).
 publish_to: none
 version: 1.0.0+1
 
