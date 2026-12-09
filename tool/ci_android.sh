@@ -210,7 +210,7 @@ class MainActivity : FlutterActivity() {
                         }
                         val uri = FileProvider.getUriForFile(
                             this,
-                            "${packageName}.fileprovider",
+                            "\${packageName}.fileprovider",
                             file
                         )
                         val shareIntent = Intent(Intent.ACTION_SEND).apply {
