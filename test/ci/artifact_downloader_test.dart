@@ -107,7 +107,7 @@ void main() {
         _redirect(
           'https://objects.githubusercontent.com/github-production-release-asset/abc?token=xyz',
         ),
-        _bytes(<int>[1, 2, 3, 4]),
+        _bytes(<int>[0x50, 0x4b, 0x03, 0x04]),
       ]);
       final files = _FakeFileStore();
       final downloader = ArtifactDownloader(
@@ -123,10 +123,10 @@ void main() {
       );
 
       expect(outcome.success, isTrue);
-      expect(outcome.localPath, '/tmp/app-release.apk.zip');
+      expect(outcome.localPath, '/tmp/app-release.apk-99.zip');
       expect(outcome.byteCount, 4);
       expect(outcome.failure, isNull);
-      expect(files.savedNames, <String>['app-release.apk.zip']);
+      expect(files.savedNames, <String>['app-release.apk-99.zip']);
       expect(outcome.manualUrl.toString(),
           'https://github.com/example/control-room/actions/runs/4242');
     });
@@ -134,7 +134,7 @@ void main() {
     test('never sends the Authorization header to the storage host', () async {
       final http = _FakeArtifactHttp(<ArtifactHttpResponse>[
         _redirect('https://objects.githubusercontent.com/github-production-release-asset/abc'),
-        _bytes(<int>[1, 2, 3, 4]),
+        _bytes(<int>[0x50, 0x4b, 0x03, 0x04]),
       ]);
       final downloader = ArtifactDownloader(
         tokenStore: _TokenStore(),
@@ -158,7 +158,7 @@ void main() {
     test('accepts the Azure storage host GitHub uses for artifacts', () async {
       final http = _FakeArtifactHttp(<ArtifactHttpResponse>[
         _redirect('https://pipelines.actions.githubusercontent.com/abc'),
-        _bytes(<int>[1, 2, 3, 4]),
+        _bytes(<int>[0x50, 0x4b, 0x03, 0x04]),
       ]);
       final downloader = ArtifactDownloader(
         tokenStore: _TokenStore(),
@@ -280,6 +280,71 @@ void main() {
       expect(http.requests, isEmpty);
     });
 
+    test('rejects an API URL that is not this artifact archive endpoint', () async {
+      final http = _FakeArtifactHttp(<ArtifactHttpResponse>[]);
+      final downloader = ArtifactDownloader(
+        tokenStore: _TokenStore(),
+        http: http,
+        files: _FakeFileStore(),
+      );
+
+      final outcome = await downloader.download(
+        _artifact(archive: 'https://api.github.com/repos/other/repo/actions/artifacts/99/zip'),
+        repository: 'example/control-room',
+        runId: 4242,
+      );
+
+      expect(outcome.success, isFalse);
+      expect(outcome.failure, 'invalid_url');
+      expect(http.requests, isEmpty);
+    });
+
+    test('rejects a non-ZIP body even when HTTP returned 200', () async {
+      final http = _FakeArtifactHttp(<ArtifactHttpResponse>[
+        _redirect('https://objects.githubusercontent.com/abc'),
+        _bytes(<int>[1, 2, 3, 4]),
+      ]);
+      final files = _FakeFileStore();
+      final downloader = ArtifactDownloader(
+        tokenStore: _TokenStore(),
+        http: http,
+        files: files,
+      );
+
+      final outcome = await downloader.download(
+        _artifact(),
+        repository: 'example/control-room',
+        runId: 4242,
+      );
+
+      expect(outcome.success, isFalse);
+      expect(outcome.failure, 'invalid_archive');
+      expect(files.savedNames, isEmpty);
+    });
+
+    test('rejects a ZIP whose size differs from the GitHub artifact metadata', () async {
+      final http = _FakeArtifactHttp(<ArtifactHttpResponse>[
+        _redirect('https://objects.githubusercontent.com/abc'),
+        _bytes(<int>[0x50, 0x4b, 0x03, 0x04, 0x00]),
+      ]);
+      final files = _FakeFileStore();
+      final downloader = ArtifactDownloader(
+        tokenStore: _TokenStore(),
+        http: http,
+        files: files,
+      );
+
+      final outcome = await downloader.download(
+        _artifact(),
+        repository: 'example/control-room',
+        runId: 4242,
+      );
+
+      expect(outcome.success, isFalse);
+      expect(outcome.failure, 'size_mismatch');
+      expect(files.savedNames, isEmpty);
+    });
+
     test('without a token nothing is downloaded', () async {
       final http = _FakeArtifactHttp(<ArtifactHttpResponse>[]);
       final downloader = ArtifactDownloader(
@@ -369,7 +434,7 @@ void main() {
     test('a file that cannot be written is not reported as a success', () async {
       final http = _FakeArtifactHttp(<ArtifactHttpResponse>[
         _redirect('https://objects.githubusercontent.com/abc'),
-        _bytes(<int>[1, 2, 3, 4]),
+        _bytes(<int>[0x50, 0x4b, 0x03, 0x04]),
       ]);
       final downloader = ArtifactDownloader(
         tokenStore: _TokenStore(),
@@ -391,7 +456,7 @@ void main() {
     test('a file whose size does not match is not reported as a success', () async {
       final http = _FakeArtifactHttp(<ArtifactHttpResponse>[
         _redirect('https://objects.githubusercontent.com/abc'),
-        _bytes(<int>[1, 2, 3, 4]),
+        _bytes(<int>[0x50, 0x4b, 0x03, 0x04]),
       ]);
       final downloader = ArtifactDownloader(
         tokenStore: _TokenStore(),
