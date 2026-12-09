@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../data/github/github_client.dart';
+import '../../data/prefs_storage.dart';
 import '../../data/settings.dart';
 import '../../domain/handoff/handoff_composer.dart';
 import '../../domain/handoff/seat_launch.dart';
@@ -62,7 +63,10 @@ class _SeatsPageState extends State<SeatsPage> {
 
   Future<void> _loadRegistry() async {
     try {
-      final store = await PreferencesSeatRegistryStore.open();
+      final store = await PrefsStorage.open();
+      if (store == null) {
+        throw StateError('Local preferences are unavailable on this device.');
+      }
       final registry = SeatRegistry(store);
       await registry.load();
       if (mounted) setState(() => _registry = registry);
