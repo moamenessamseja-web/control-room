@@ -141,11 +141,16 @@ class GitHubClient {
     }
 
     if (response.statusCode < 200 || response.statusCode >= 300) {
+      final lowerBody = response.body.toLowerCase();
+      final isRateLimit = response.statusCode == 429 ||
+          (response.statusCode == 403 &&
+              (rateLimit.remaining == 0 ||
+                  lowerBody.contains('rate limit') ||
+                  response.headers.containsKey('retry-after')));
       throw GitHubApiException(
         statusCode: response.statusCode,
-        message: _errorMessage(response.statusCode, rateLimit),
-        isRateLimit: response.statusCode == 429 ||
-            (response.statusCode == 403 && rateLimit.remaining == 0),
+        message: _errorMessage(response.statusCode, rateLimit, isRateLimit),
+        isRateLimit: isRateLimit,
         rateLimitRemaining: rateLimit.remaining,
         rateLimitReset: rateLimit.resetAt,
       );
@@ -186,9 +191,9 @@ class GitHubClient {
     return null;
   }
 
-  String _errorMessage(int status, GitHubRateLimit rateLimit) {
+  String _errorMessage(int status, GitHubRateLimit rateLimit, bool isRateLimit) {
     if (status == 401) return 'The GitHub token is invalid or expired.';
-    if (status == 403 && rateLimit.remaining == 0) {
+    if (status == 403 && isRateLimit) {
       return 'GitHub API rate limit reached. Try again after it resets.';
     }
     if (status == 403) return 'GitHub denied access. Check the token permissions.';
