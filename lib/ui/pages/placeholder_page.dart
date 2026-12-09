@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import 'destinations.dart';
-import 'strings.dart';
+import '../destinations.dart';
+import '../strings.dart';
 
 /// An honest empty state: says what the page will hold and which card brings it.
 /// A blank screen would look like a bug; a fake dashboard would be a lie.
