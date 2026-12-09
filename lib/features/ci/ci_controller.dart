@@ -18,6 +18,7 @@ import '../../domain/github/github_errors.dart';
 enum CiErrorKind {
   none,
   noRepository,
+  noToken,
   unauthorized,
   forbidden,
   rateLimited,
@@ -29,7 +30,11 @@ enum CiErrorKind {
   /// Maps a thrown error to the kind the screen shows. The token is never part of the message.
   static CiErrorKind of(Object error) {
     if (error is GitHubApiException) {
-      if (error.statusCode == 0) return CiErrorKind.network;
+      if (error.statusCode == 0) {
+        return error.message.startsWith('Add a GitHub token')
+            ? CiErrorKind.noToken
+            : CiErrorKind.network;
+      }
       if (error.statusCode == 401) return CiErrorKind.unauthorized;
       if (error.statusCode == 403) {
         return error.isRateLimit ? CiErrorKind.rateLimited : CiErrorKind.forbidden;
