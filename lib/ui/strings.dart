@@ -27,6 +27,35 @@ class S {
   static String get arabic => _t('arabic');
   static String get english => _t('english');
   static String get planned => _t('planned');
+  static String get tasksIntro => _t('tasksIntro');
+  static String get repositoryOwnerName => _t('repositoryOwnerName');
+  static String get loadTasks => _t('loadTasks');
+  static String get enterRepository => _t('enterRepository');
+  static String get cached => _t('cached');
+  static String get live => _t('live');
+  static String get refreshFailedUsingCache => _t('refreshFailedUsingCache');
+  static String get tasksCountLabel => _t('tasksCount');
+  static String tasksCount(int count) => _t('tasksCount').replaceAll('{count}', count.toString());
+  static String get noTasksLoaded => _t('noTasksLoaded');
+  static String get statusReady => _t('statusReady');
+  static String get statusInProgress => _t('statusInProgress');
+  static String get statusWaiting => _t('statusWaiting');
+  static String get statusBlocked => _t('statusBlocked');
+  static String get statusDone => _t('statusDone');
+  static String get statusNeedsReview => _t('statusNeedsReview');
+  static String get statusUnknown => _t('statusUnknown');
+  static String get inferred => _t('inferred');
+  static String get phase => _t('phase');
+  static String get seat => _t('seat');
+  static String get dependencies => _t('dependencies');
+  static String get lane => _t('lane');
+  static String get frozenPaths => _t('frozenPaths');
+  static String get pullRequest => _t('pullRequest');
+  static String get commit => _t('commit');
+  static String get ciEvidence => _t('ciEvidence');
+  static String get evidence => _t('evidence');
+  static String get resumeHint => _t('resumeHint');
+  static String get updated => _t('updated');
 
   // honest hints for the pages that arrive in later cards
   static String get hintInbox => _t('hintInbox');
@@ -80,6 +109,34 @@ class S {
     'arabic': ['العربية', 'Arabic'],
     'english': ['الإنجليزية', 'English'],
     'planned': ['قيد التنفيذ', 'Planned'],
+    'tasksIntro': ['أدخل المستودع بصيغة owner/name لقراءة بطاقات .ops. اسحب لأسفل للتحديث.', 'Enter a repository as owner/name to read its .ops task cards. Pull down to refresh.'],
+    'repositoryOwnerName': ['المستودع (المالك/الاسم)', 'Repository (owner/name)'],
+    'loadTasks': ['تحميل المهام', 'Load tasks'],
+    'enterRepository': ['أدخل اسم المستودع بصيغة owner/name.', 'Enter a repository as owner/name.'],
+    'cached': ['نسخة محفوظة', 'Cached'],
+    'live': ['مباشر', 'Live'],
+    'refreshFailedUsingCache': ['تعذر التحديث؛ المعروض آخر محتوى محفوظ دون اتصال.', 'Refresh failed; showing the last cached snapshot.'],
+    'tasksCount': ['عدد المهام: {count}', 'Tasks: {count}'],
+    'noTasksLoaded': ['لا توجد بطاقات مهام محمّلة بعد.', 'No task cards loaded yet.'],
+    'statusReady': ['جاهزة', 'READY'],
+    'statusInProgress': ['قيد التنفيذ', 'IN PROGRESS'],
+    'statusWaiting': ['بانتظار متطلب', 'WAITING'],
+    'statusBlocked': ['متوقفة', 'BLOCKED'],
+    'statusDone': ['منجزة', 'DONE'],
+    'statusNeedsReview': ['تحتاج مراجعة', 'NEEDS REVIEW'],
+    'statusUnknown': ['غير معروفة', 'UNKNOWN'],
+    'inferred': ['مستنتجة', 'Inferred'],
+    'phase': ['المرحلة', 'Phase'],
+    'seat': ['المقعد', 'Seat'],
+    'dependencies': ['المتطلبات السابقة', 'Dependencies'],
+    'lane': ['نطاق الملفات', 'File lane'],
+    'frozenPaths': ['المسارات المجمّدة', 'Frozen paths'],
+    'pullRequest': ['طلب الدمج', 'Pull request'],
+    'commit': ['Commit', 'Commit'],
+    'ciEvidence': ['حالة CI', 'CI status'],
+    'evidence': ['الدليل', 'Evidence'],
+    'resumeHint': ['نقطة الاستكمال', 'Resume hint'],
+    'updated': ['آخر تحديث', 'Updated'],
     'hintInbox': [
       'هنا يظهر ما يحتاج قرارك: تسليم مطلوب، بناء فاشل، أو مهمة بلا مقعد.',
       'Whatever needs your decision lands here: a handoff, a failed build, a card without a seat.',
