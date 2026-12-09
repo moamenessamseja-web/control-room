@@ -48,8 +48,6 @@ class HandoffComposer {
       '',
       'معايير القبول (مقتبسة من البطاقة كما هي):',
       acceptance,
-      '',
-      'أعد بناء الحالة من البطاقة والفرع الحالي. لا تعِد تنفيذ الأجزاء المنجزة.',
     ].join('\n');
 
     return HandoffDraft(text: text, warnings: const <String>[]);
