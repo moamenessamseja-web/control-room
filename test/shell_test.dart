@@ -31,7 +31,8 @@ void main() {
     await tester.tap(find.text('المقاعد').last);
     await tester.pumpAndSettle();
     expect(find.widgetWithText(AppBar, 'المقاعد'), findsOneWidget);
-    expect(find.textContaining('T-04'), findsOneWidget);
+    expect(find.text('seatA'), findsOneWidget);
+    expect(find.textContaining('المقاعد مجهولة الهوية'), findsOneWidget);
   });
 
   testWidgets('Tasks opens the real task screen from the drawer', (tester) async {
