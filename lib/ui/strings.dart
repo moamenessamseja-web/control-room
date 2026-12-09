@@ -37,6 +37,34 @@ class S {
   static String get hintActivity => _t('hintActivity');
   static String get hintSettings => _t('hintSettings');
 
+  // GitHub settings
+  static String get githubAccess => _t('githubAccess');
+  static String get githubTokenExplanation => _t('githubTokenExplanation');
+  static String get githubTokenLabel => _t('githubTokenLabel');
+  static String get saveToken => _t('saveToken');
+  static String get testConnection => _t('testConnection');
+  static String get deleteToken => _t('deleteToken');
+  static String get showToken => _t('showToken');
+  static String get hideToken => _t('hideToken');
+  static String get tokenStoredSecurely => _t('tokenStoredSecurely');
+  static String get tokenSaved => _t('tokenSaved');
+  static String get tokenSaveFailed => _t('tokenSaveFailed');
+  static String get tokenDeleted => _t('tokenDeleted');
+  static String get tokenDeleteFailed => _t('tokenDeleteFailed');
+  static String get secureStorageUnavailable => _t('secureStorageUnavailable');
+  static String get connectionSucceeded => _t('connectionSucceeded');
+  static String get connectionFailed => _t('connectionFailed');
+  static String get githubUnauthorized => _t('githubUnauthorized');
+  static String get githubForbidden => _t('githubForbidden');
+  static String get githubNotFound => _t('githubNotFound');
+  static String get githubRateLimited => _t('githubRateLimited');
+  static String get githubNetworkError => _t('githubNetworkError');
+  static String get connectedAccount => _t('connectedAccount');
+  static String get rateLimitRemaining => _t('rateLimitRemaining');
+  static String get rateLimitLimit => _t('rateLimitLimit');
+  static String get rateLimitReset => _t('rateLimitReset');
+  static String get notAvailable => _t('notAvailable');
+
   /// key -> [Arabic, English]
   static const Map<String, List<String>> table = {
     'appName': ['غرفة العمليات', 'Control Room'],
@@ -77,8 +105,37 @@ class S {
       'The ledger and the handoff history. Added in task T-07.',
     ],
     'hintSettings': [
-      'التوكن والمستودع المختار. يُضاف في المهمة T-02.',
-      'The token and the selected repository. Added in task T-02.',
+      'توكن GitHub والاتصال الآمن. أُضيف في المهمة T-02.',
+      'GitHub token and secure connection. Added in task T-02.',
     ],
+    'githubAccess': ['الوصول إلى GitHub', 'GitHub access'],
+    'githubTokenExplanation': [
+      'أدخل Fine-grained Personal Access Token. يُحفظ في التخزين الآمن على الجهاز ولا يُرسل إلا إلى api.github.com.',
+      'Enter a fine-grained personal access token. It is stored securely on this device and sent only to api.github.com.',
+    ],
+    'githubTokenLabel': ['توكن GitHub', 'GitHub token'],
+    'saveToken': ['حفظ التوكن بأمان', 'Save token securely'],
+    'testConnection': ['اختبر الاتصال', 'Test connection'],
+    'deleteToken': ['مسح التوكن المحفوظ', 'Delete saved token'],
+    'showToken': ['إظهار التوكن', 'Show token'],
+    'hideToken': ['إخفاء التوكن', 'Hide token'],
+    'tokenStoredSecurely': ['يوجد توكن محفوظ في التخزين الآمن على هذا الجهاز.', 'A token is stored securely on this device.'],
+    'tokenSaved': ['تم حفظ التوكن في التخزين الآمن.', 'Token saved to secure storage.'],
+    'tokenSaveFailed': ['تعذر حفظ التوكن. تحقق من أمان الجهاز وحاول مجددًا.', 'Could not save the token. Check device security and try again.'],
+    'tokenDeleted': ['تم مسح التوكن المحفوظ.', 'Saved token deleted.'],
+    'tokenDeleteFailed': ['تعذر مسح التوكن. حاول مجددًا.', 'Could not delete the token. Try again.'],
+    'secureStorageUnavailable': ['التخزين الآمن غير متاح حاليًا على هذا الجهاز.', 'Secure storage is currently unavailable on this device.'],
+    'connectionSucceeded': ['تم الاتصال بنجاح بحساب GitHub.', 'Successfully connected to GitHub.'],
+    'connectionFailed': ['فشل الاتصال بـGitHub. حاول مجددًا.', 'GitHub connection failed. Try again.'],
+    'githubUnauthorized': ['التوكن غير صحيح أو انتهت صلاحيته (401).', 'The token is invalid or expired (401).'],
+    'githubForbidden': ['GitHub رفض الوصول (403). راجع صلاحيات التوكن.', 'GitHub denied access (403). Check token permissions.'],
+    'githubNotFound': ['المورد غير متاح أو لا يملك التوكن صلاحية الوصول إليه (404).', 'The resource is unavailable or the token cannot access it (404).'],
+    'githubRateLimited': ['تم بلوغ حد طلبات GitHub. انتظر حتى إعادة ضبط الحد.', 'GitHub API rate limit reached. Wait for the reset.'],
+    'githubNetworkError': ['تعذر الوصول إلى GitHub. تحقق من اتصال الإنترنت.', 'Could not reach GitHub. Check your internet connection.'],
+    'connectedAccount': ['الحساب المتصل', 'Connected account'],
+    'rateLimitRemaining': ['الطلبات المتبقية', 'Requests remaining'],
+    'rateLimitLimit': ['الحد الأقصى', 'Rate limit'],
+    'rateLimitReset': ['إعادة الضبط', 'Reset at'],
+    'notAvailable': ['غير متاح', 'Not available'],
   };
 }
