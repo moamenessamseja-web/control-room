@@ -170,6 +170,41 @@ void main() {
       expect(transport.paths, hasLength(1));
     });
 
+    test('a new screen hydrates the recent cached snapshot without a network request', () async {
+      final transport = _PathTransport(<String, http.Response>{
+        '/actions/runs': _json(<String, dynamic>{
+          'workflow_runs': <dynamic>[_runJson(1)],
+        }),
+      });
+      final cache = _MemoryCache();
+      var now = DateTime.utc(2026, 12, 9, 10);
+      final first = _controller(
+        repository: ActionsRepository(
+          client: GitHubClient(tokenStore: _TokenStore(), transport: transport),
+          cache: cache,
+        ),
+        cache: cache,
+        clock: () => now,
+      );
+      await first.load();
+
+      now = now.add(const Duration(seconds: 10));
+      final reopened = _controller(
+        repository: ActionsRepository(
+          client: GitHubClient(tokenStore: _TokenStore(), transport: transport),
+          cache: cache,
+        ),
+        cache: cache,
+        clock: () => now,
+      );
+      await reopened.load();
+
+      expect(transport.paths, hasLength(1));
+      expect(reopened.hasRuns, isTrue);
+      expect(reopened.snapshot!.runs.single.id, 1);
+      expect(reopened.snapshot!.isCached, isTrue);
+    });
+
     test('reads the list again once the window has passed', () async {
       final transport = _PathTransport(<String, http.Response>{
         '/actions/runs': _json(<String, dynamic>{
