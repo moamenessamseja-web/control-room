@@ -87,6 +87,15 @@ state: todo
     expect(inferred.source, 'dependencies');
   });
 
+  test('explicit card state takes precedence over a stale ledger row', () {
+    const source = '---\nid: T-09\ntitle: Completed\nstate: done\n---';
+    final card = parser.parseTaskCard(source);
+    final result = card.resolveStatus(ledgerStatus: TaskStatus.inProgress);
+    expect(result.status, TaskStatus.done);
+    expect(result.source, 'card');
+    expect(result.isInferred, isFalse);
+  });
+
   test('missing or unrecognized state is never guessed', () {
     const missing = '---\nid: T-20\ntitle: Missing state\n---';
     const invalid = '---\nid: T-21\ntitle: Invalid state\nstate: started\n---';
