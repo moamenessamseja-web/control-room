@@ -84,6 +84,9 @@ class _FakeFileStore implements LocalFileStore {
   Future<String> save(String fileName, List<int> bytes) async => '/tmp/$fileName';
 
   @override
+  Future<bool> share(String path) async => false;
+
+  @override
   Future<int?> lengthOf(String path) async => 0;
 }
 

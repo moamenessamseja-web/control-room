@@ -67,6 +67,9 @@ class _FakeFileStore implements LocalFileStore {
   }
 
   @override
+  Future<bool> share(String path) async => false;
+
+  @override
   Future<int?> lengthOf(String path) async {
     if (wrongSize) return 3;
     return 4;
