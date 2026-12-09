@@ -6,6 +6,7 @@ enum TaskCardState {
     switch ((value ?? '').toString().trim().toLowerCase()) {
       case 'todo':
       case 'to-do':
+      case 'ready':
         return TaskCardState.todo;
       case 'in_progress':
       case 'in-progress':
@@ -92,13 +93,7 @@ class TaskCard {
     TaskStatus? ledgerStatus,
     Set<String> doneTaskIds = const <String>{},
   }) {
-    if (ledgerStatus != null) {
-      return TaskStatusResolution(
-        status: ledgerStatus,
-        isInferred: false,
-        source: 'ledger',
-      );
-    }
+    // Explicit task-card state wins over a generated ledger that may be one workflow cycle behind.
     switch (state) {
       case TaskCardState.done:
         return const TaskStatusResolution(status: TaskStatus.done, isInferred: false, source: 'card');
@@ -109,16 +104,15 @@ class TaskCard {
       case TaskCardState.blocked:
         return const TaskStatusResolution(status: TaskStatus.blocked, isInferred: false, source: 'card');
       case TaskCardState.todo:
-        if (!fields.containsKey('depends_on')) {
-          return const TaskStatusResolution(status: TaskStatus.needsReview, isInferred: false, source: 'card');
-        }
-        final ready = dependsOn.every(doneTaskIds.contains);
-        return TaskStatusResolution(
-          status: ready ? TaskStatus.ready : TaskStatus.waiting,
-          isInferred: true,
-          source: 'dependencies',
-        );
+        return const TaskStatusResolution(status: TaskStatus.ready, isInferred: false, source: 'card');
       case TaskCardState.unknown:
+        if (ledgerStatus != null) {
+          return TaskStatusResolution(
+            status: ledgerStatus,
+            isInferred: false,
+            source: 'ledger',
+          );
+        }
         return const TaskStatusResolution(status: TaskStatus.unknown, isInferred: false, source: 'none');
     }
   }
