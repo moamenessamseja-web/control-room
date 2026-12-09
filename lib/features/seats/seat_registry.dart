@@ -122,7 +122,7 @@ class SeatRegistry {
       final acknowledged = decoded['acknowledgedTasks'];
       if (acknowledged is List) {
         for (final value in acknowledged.whereType<String>()) {
-          if (RegExp(r'^T-\\d{2}$').hasMatch(value)) {
+          if (RegExp(r'^T-[0-9]{2}$').hasMatch(value)) {
             _acknowledgedTasks.add(value);
           }
         }
@@ -159,7 +159,7 @@ class SeatRegistry {
   }
 
   Future<void> acknowledge(String taskId) async {
-    if (!RegExp(r'^T-\\d{2}$').hasMatch(taskId)) {
+    if (!RegExp(r'^T-[0-9]{2}$').hasMatch(taskId)) {
       throw ArgumentError.value(taskId, 'taskId', 'Expected a task id such as T-04.');
     }
     final next = <String>{..._acknowledgedTasks, taskId};
