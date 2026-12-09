@@ -2,9 +2,10 @@
 
 1. Read gateway `.agent/README.md`, Engineering in Charge skill, Flutter CI skill, then target `AGENTS.md` and `.agent/README.md`.
 2. Main baseline: `a1c26e29fb2c92b12a12e435f4716f48539235cd` (PR #4 squash merge).
-3. T-09 is DONE and device-confirmed: PR #4 fixed INTERNET in the generated manifest; owner installed APK and confirmed GitHub connectivity using the already-saved token.
-4. T-02 is device-confirmed through that live connection; old APKs from `601abda` / `e269465` are superseded.
-5. Active task T-03 branch: `agent/seatA/T-03`. Scope now includes `lib/domain/ops`, `lib/features/tasks`, `test/ops`, `lib/ui/shell.dart`, `lib/ui/strings.dart`, `test/shell_test.dart`, and `test/strings_test.dart`.
-6. T-03 implements GitHub task-card and `ops-ledger` reads, local cached fallback, task list/details and bilingual navigation. Explicit card state beats stale ledger; inferred dependency state is labelled.
-7. Verify the PR CI before marking T-03 done. Do not modify `pubspec.lock`, change applicationId, add GitHub write/mutation methods, or expose the token.
-8. Flutter-App-Template has no task-card samples on main; use real Control Room cards as fixtures, do not fabricate template cards.
+3. T-09 is merged and device-confirmed for GitHub connectivity: PR #4 fixed INTERNET in the generated manifest; owner used the already-saved token successfully.
+4. T-03 branch `agent/seatA/T-03`, PR #5, head `2c033f5fdd840d6204898ff360dfe2ab60b8181f`: Build APK, Ops and Script check all SUCCESS (runs 48334839613 / 48334839784 / 48334838965). Owner manually downloaded this APK successfully. PR #5 is still open and must NOT be merged by an agent.
+5. Active T-04 branch: `agent/seatB/T-04`, stacked directly on T-03 head `2c033f5fdd840d6204898ff360dfe2ab60b8181f`. Do not rebase it onto main while PR #5 remains open.
+6. T-04 adds local seat mapping, evidence-only handoff composition, copy/open/manual fallback, task-card opening and local acknowledgement. It reuses `KeyValueStorage`; `url_launcher: 6.3.2` is the only new dependency.
+7. T-04 lane includes `lib/features/seats`, `lib/domain/handoff`, `test/handoff`, `lib/ui/shell.dart`, `lib/ui/strings.dart`, `test/shell_test.dart`, `test/strings_test.dart`, and `pubspec.yaml`. Never touch `pubspec.lock`.
+8. T-04 CI has not run yet. Open its PR against `agent/seatA/T-03`, include `Ops-Task: T-04`, then inspect all checks. Do not merge.
+9. GitHub app access remains read-only; no remote mutation, dispatch or merge methods. Never expose the token.
