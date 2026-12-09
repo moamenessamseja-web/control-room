@@ -269,6 +269,30 @@ void main() {
       expect(fallback.warning, isNotNull);
     });
 
+    test('a malformed API response is not disguised as an offline cached success', () async {
+      final cache = _MemoryCache();
+      final online = _PathTransport(<String, http.Response>{
+        '/actions/runs': _runsResponse(<Map<String, dynamic>>[_run(1)]),
+      });
+      await ActionsRepository(
+        client: GitHubClient(tokenStore: _TokenStore(), transport: online),
+        cache: cache,
+      ).loadRuns('example/control-room');
+
+      final malformed = _PathTransport(<String, http.Response>{
+        '/actions/runs': _json(<String, dynamic>{'unexpected': true}),
+      });
+      final repository = ActionsRepository(
+        client: GitHubClient(tokenStore: _TokenStore(), transport: malformed),
+        cache: cache,
+      );
+
+      await expectLater(
+        repository.loadRuns('example/control-room', forceRefresh: true),
+        throwsFormatException,
+      );
+    });
+
     test('a 401 is never hidden behind an old copy', () async {
       final cache = _MemoryCache();
       final online = _PathTransport(<String, http.Response>{
