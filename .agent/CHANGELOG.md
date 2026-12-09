@@ -11,3 +11,5 @@
 - T-09 Android INTERNET permission fix merged in PR #4; CI passed and owner confirmed GitHub connectivity on device.
 
 - T-03 ledger-state reconciliation prepared in PR #10: corrected the stale task card from `in_progress` to `done`, populated PR/head/CI/evidence from PR #5 and its successful original CI. This is documentation-only; no application code changed. PR #10 head `9b1778c81c17d7f8b4156b63f8fce69e60d046d5`.
+
+- T-05 task-card ledger evidence corrected in `chore/reconcile-T05-ledger-evidence`: final PR #9 CI was green across Ops, Script check, Agent memory audit, Analyze, tests, APK build and artifact upload; post-merge main Ops and Build APK also passed. This removes stale text claiming the final build remained broken.
