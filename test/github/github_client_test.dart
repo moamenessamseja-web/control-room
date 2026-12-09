@@ -82,7 +82,7 @@ void main() {
       expect(transport.uri!.path, '/graphql');
       expect(transport.headers!['Authorization'], 'Bearer test-token');
       expect(transport.headers!['X-GitHub-Api-Version'], '2022-11-28');
-      expect(transport.body, contains('ControlRoomViewer'));
+      expect((transport.body as Map<String, dynamic>)['query'], contains('ControlRoomViewer'));
       client.close();
       expect(transport.closed, isTrue);
     });
@@ -154,6 +154,23 @@ void main() {
             .having((e) => e.isRateLimit, 'rate limit', isTrue)
             .having((e) => e.rateLimitRemaining, 'remaining', 0)
             .having((e) => e.rateLimitReset, 'reset', isNotNull)),
+      );
+    });
+
+    test('recognizes secondary 403 rate limits from the response message', () async {
+      final client = GitHubClient(
+        tokenStore: FakeTokenStore(),
+        transport: FakeTransport(_response(
+          403,
+          '{"message":"You have exceeded a secondary rate limit."}',
+        )),
+      );
+      await expectLater(
+        client.getRest('/user'),
+        throwsA(isA<GitHubApiException>()
+            .having((e) => e.statusCode, 'status', 403)
+            .having((e) => e.isRateLimit, 'rate limit', isTrue)
+            .having((e) => e.message, 'message', contains('rate limit'))),
       );
     });
 
