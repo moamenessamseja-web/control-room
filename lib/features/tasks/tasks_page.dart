@@ -205,6 +205,7 @@ class _TasksPageState extends State<TasksPage> {
               _detail(S.evidence, card.evidence),
               _detail(S.resumeHint, card.resumeHint),
               _detail(S.updated, card.updated),
+              _detail(S.taskDescription, card.body),
             ],
           ),
         ),
