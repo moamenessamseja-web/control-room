@@ -8,6 +8,8 @@ library;
 
 import 'dart:io';
 
+import 'package:flutter/services.dart';
+
 import '../secure_token.dart';
 import 'actions_models.dart';
 import 'artifact_http_client.dart';
@@ -19,6 +21,9 @@ abstract class LocalFileStore {
 
   /// The size of the file at [path], or null when it is not there.
   Future<int?> lengthOf(String path);
+
+  /// Opens the platform share sheet for a previously saved file.
+  Future<bool> share(String path) async => false;
 }
 
 /// Writes into the app cache directory of the device.
@@ -43,6 +48,23 @@ class DeviceFileStore implements LocalFileStore {
     final file = File(path);
     if (!file.existsSync()) return null;
     return file.lengthSync();
+  }
+
+  static const MethodChannel _channel = MethodChannel('control_room/artifact_files');
+
+  @override
+  Future<bool> share(String path) async {
+    try {
+      return await _channel.invokeMethod<bool>(
+            'shareArtifact',
+            <String, Object>{'path': path},
+          ) ??
+          false;
+    } on PlatformException {
+      return false;
+    } on MissingPluginException {
+      return false;
+    }
   }
 }
 
@@ -249,6 +271,9 @@ class ArtifactDownloader {
         (bytes[2] == 0x05 && bytes[3] == 0x06) ||
         (bytes[2] == 0x07 && bytes[3] == 0x08);
   }
+
+  /// Opens the system share sheet for a successfully downloaded artifact.
+  Future<bool> shareDownloadedFile(String path) => _files.share(path);
 
   /// Only an https URL on a known GitHub storage host is followed.
   bool _isAllowedStorageHost(Uri? target) {
