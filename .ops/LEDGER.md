@@ -18,7 +18,7 @@ Read the READY table, paste one task to a seat, merge the PR, and the next row a
 | Task | Seat | CI | PR | Resume hint |
 |---|---|---|---|---|
 | T-03 | seatA | - | - | تم تأكيد T-02 على الجهاز ودمج إصلاح INTERNET في PR #4. أضيفت طبقة تحليل البطاقات والدفتر واختباراتها؛ يجري الآن ربط شاشة المهام والتنقل والترجمة ضمن الـlane الموسع. |
-| T-04 | seatB | PR #6 build not verified on main; PR #7 integration CI required | 6 | التنفيذ موجود في PR #6 على agent/seatB/T-04 فوق T-03 commit 2c033f5. أُضيفت خريطة محلية ومؤلف تسليم قائم على أدلة البطاقة واختبارات؛ الخطوة التالية قراءة CI وإصلاح أي فشل قبل اعتبار المهمة منجزة. |
+| T-04 | seatD | PR #6 build not verified on main; PR #7 integration CI required | 6 | إصلاح T-04 بعد دمج PR #7: أُصلح استخدام default_branch في رابط فتح بطاقة المهمة وأضيف اختبار pure-Dart. تحقق من Analyze والاختبارات وAPK قبل اعتبار المهمة منجزة. |
 
 ## WAITING - dependencies not done
 

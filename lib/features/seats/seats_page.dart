@@ -6,6 +6,7 @@ import '../../data/prefs_storage.dart';
 import '../../data/settings.dart';
 import '../../domain/handoff/handoff_composer.dart';
 import '../../domain/handoff/seat_launch.dart';
+import '../../domain/handoff/task_card_uri.dart';
 import '../../domain/ops/task_card.dart';
 import '../../ui/strings.dart';
 import '../tasks/task_repository.dart';
@@ -223,11 +224,11 @@ class _SeatsPageState extends State<SeatsPage> {
     final task = _selectedTask;
     final repository = _snapshot?.repository;
     if (task == null || repository == null) return;
-    final ownerAndName = repository.split('/');
     final path = task.id.replaceAll('/', '');
-    final uri = Uri.https(
-      'github.com',
-      '/${ownerAndName[0]}/${ownerAndName[1]}/blob/\$_defaultBranch/.ops/tasks/$path.md',
+    final uri = taskCardUri(
+      repository: repository,
+      defaultBranch: _defaultBranch,
+      taskId: path,
     );
     try {
       final opened = await _urlLauncher.launch(uri);
