@@ -43,6 +43,7 @@ class _SeatsPageState extends State<SeatsPage> {
   String _nextSeat = '';
   String _defaultBranch = 'main';
   bool _loading = false;
+  bool _registryLoading = true;
   bool _copied = false;
   String? _error;
 
@@ -72,6 +73,8 @@ class _SeatsPageState extends State<SeatsPage> {
       if (mounted) setState(() => _registry = registry);
     } catch (error) {
       if (mounted) setState(() => _error = error.toString());
+    } finally {
+      if (mounted) setState(() => _registryLoading = false);
     }
   }
 
@@ -313,7 +316,9 @@ class _SeatsPageState extends State<SeatsPage> {
         const Divider(height: 32),
         Text(S.seats, style: Theme.of(context).textTheme.titleLarge),
         if (registry == null)
-          const Center(child: CircularProgressIndicator())
+          _registryLoading
+              ? const Center(child: CircularProgressIndicator())
+              : Text(_error ?? 'Local seat storage is unavailable.')
         else
           for (final seat in registry.seats)
             Card(
