@@ -22,7 +22,7 @@
 | T-02 | الوصول إلى GitHub: التوكن الآمن، الناقل، GraphQL/REST | T-01 | lib/data/github/**, lib/data/secure_token.dart, lib/domain/github/**, lib/features/settings/**, lib/ui/strings.dart, lib/ui/shell.dart, lib/data/settings.dart, pubspec.yaml, test/github/**, test/shell_test.dart, test/strings_test.dart | 2 |
 | T-03 | المهام: قراءة البطاقات والدفتر، الحالات المؤكدة والمستنتجة | T-02 | lib/features/tasks/**, lib/domain/ops/**, test/ops/**, lib/ui/shell.dart, lib/ui/strings.dart, test/shell_test.dart, test/strings_test.dart | 2 |
 | T-04 | المقاعد والـhandoff: خريطة المقعد، نص الاستئناف، النسخ والفتح | T-03 | lib/features/seats/**, lib/domain/handoff/**, test/handoff/**, lib/ui/shell.dart, lib/ui/strings.dart, test/shell_test.dart, test/strings_test.dart, pubspec.yaml | 2 |
-| T-05 | الـCI والبناءات: التشغيلات، السجلات، الـartifacts والتثبيت | T-02 | lib/features/ci/**, lib/data/actions/**, test/ci_*.dart | 2 |
+| T-05 | الـCI والبناءات: التشغيلات والسجلات والـartifacts والتنزيل | T-02 | lib/features/ci/**, lib/data/actions/**, lib/ui/shell.dart, lib/ui/strings.dart, pubspec.yaml, test/ci/**, test/ci_*.dart, test/shell_test.dart, test/strings_test.dart | 2 |
 | T-06 | الصندوق والتنبيهات: تجميع ما يحتاج تدخل، تنبيه محلي، مزامنة صادقة | T-03, T-05 | lib/features/inbox/**, lib/data/sync/**, test/inbox_*.dart | 2 |
 | T-07 | المستودعات وPRs والنشاط + الصقل النهائي | T-02, T-03 | lib/features/repos/**, lib/features/activity/**, test/repos_*.dart | 2 |
 | T-08 | إصدار: نسخة، بناء APK، تثبيت وتجربة على الجهاز | T-04..T-07 | pubspec.yaml, docs/RELEASE.md | 1 |
@@ -38,10 +38,11 @@
 | لا backend ولا FCM في الموجة الأولى: تحديث عند الفتح + سحب يدوي + تنبيه محلي | الخلفية في Android غير مضمونة، والخادم تكلفة تشغيلية بلا داعٍ الآن | نعم |
 | كل حالة غير مؤكدة تُعرض بعلامة "مستنتجة"، وإلا صارت `Needs Review` أو `Unknown` | الـCI لا يعرف موت المقعد ولا نفاد الرصيد؛ الادعاء الكاذب أسوأ من الجهل | نعم |
 | لا رسم بياني في الموجة الأولى | ليس تنقّلًا أساسيًا وقيمته صفر بلا بيانات حقيقية | نعم |
+| تنزيل artifacts: redirect صريح، وعدم تمرير Authorization إلى مضيف التخزين الخارجي | روابط التنزيل الموقعة مؤقتة؛ تسريب التوكن خارج api.github.com غير مقبول | نعم |
 
 ## قواعد التنسيق
 - بطاقة واحدة = PR واحد = دورتا CI كحد أقصى.
 - المجمّد الوحيد: `pubspec.lock` (يكتبه البوت).
-- `lib/main.dart` و`lib/app.dart` و`lib/ui/strings.dart` و`pubspec.yaml` مشتركة وغير مجمّدة: **بطاقة واحدة فقط تلمسها في وقت واحد**، وتُذكر صراحة في الـlane.
+- `lib/main.dart` و`lib/app.dart` و`lib/ui/strings.dart` و`lib/ui/shell.dart` و`pubspec.yaml` مشتركة وغير مجمّدة: **بطاقة واحدة فقط تلمسها في وقت واحد**، وتُذكر صراحة في الـlane.
 - كل بطاقة تضيف نصوصها في `lib/ui/strings.dart` (القسم الخاص بها) وتحدّث `test/strings_test.dart` عند الحاجة.
 - الـlane لا يتقاطع بين مهمتين متوازيتين؛ التوازي الأقصى كتابتان.
