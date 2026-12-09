@@ -1,18 +1,41 @@
 # LESSONS.md — evidence-based findings
 
-## L1. Settings widget tests fail with "No Material widget found"
-- Cause: the feature page was mounted directly under `MaterialApp` in isolated widget tests, but production mounts it inside the app's `Scaffold`.
-- Evidence: CI run 48312169978 — analyzer passed; two settings widget tests failed during TextField construction with the missing Material ancestor.
-- Fix: wrap the tested page in `Scaffold(body: SettingsPage(...))`, matching the production host. Existing AppShell navigation test already passed.
-- Regression guard: both success and unauthorized widget tests use the same Scaffold host.
+## L1. Settings widget tests need the production Material host
+- Symptom: settings widget tests failed with "No Material widget found".
+- Cause: the feature page was mounted directly under MaterialApp, unlike production's Scaffold host.
+- Fix/guard: wrap the test page in Scaffold; keep success and unauthorized tests on the same host.
 
-## L2. Generated Android scaffold can omit INTERNET from release manifest
-- Symptom: Android release APK installs and renders, but authenticated HTTP requests fail with the generic network message even while the device has internet.
-- Cause: `android/` is generated in CI, so local/native edits are not retained. Flutter's generated main manifest does not declare `android.permission.INTERNET`; debug-only manifest permissions can mask this during development.
-- Evidence: inspected Flutter's generated app manifest template and this repository's `tool/ci_android.sh`; the latter previously injected notification permissions only.
-- Fix: inject INTERNET idempotently into the generated main manifest before Gradle builds.
-- Regression guard: `tool/ci_android_selftest.sh` checks presence, valid XML and no duplicate after a second run.
+## L2. Generated Android scaffold can omit INTERNET from the release manifest
+- Symptom: Android release APK installs, but authenticated HTTP requests fail despite device connectivity.
+- Cause: android/ is generated in CI and Flutter's generated main manifest omitted android.permission.INTERNET.
+- Fix/guard: inject INTERNET idempotently through tool/ci_android.sh; self-test presence, valid XML and no duplication.
 
-## Review notes
-- `pubspec.lock` is explicitly frozen by `.ops/frozen.txt`; direct dependencies are pinned in `pubspec.yaml`, and CI resolves them with `flutter pub get`.
-- Do not treat source review or analyzer success as passing widget tests or a successful APK build.
+## L3. Escaped Dart interpolation can break a URL and hide an unused-field warning
+- Symptom: T-04 Analyze failed because _defaultBranch was unused, while the URL contained the literal variable name.
+- Cause: the dollar interpolation was escaped inside the Dart string.
+- Fix/guard: isolate URL construction in pure taskCardUri(), use the actual default branch and test a branch containing '/' plus invalid inputs.
+
+## L4. Ancestor finders can count one widget more than once
+- Symptom: the seats navigation test expected one ListTile but found two matches for seatA.
+- Cause: the same tile exposes the seat id in both title and subtitle; an ancestor finder can return the same ancestor for both text matches.
+- Fix/guard: assert page-owned content (S.seatsIntro) instead of counting ancestors by repeated child text.
+
+## L5. HTTP clients may follow redirects unless explicitly disabled
+- Symptom: a downloader's redirect allowlist can be bypassed if the HTTP layer follows the redirect before returning the response.
+- Cause: http.Request.followRedirects defaults to true.
+- Fix/guard: set followRedirects=false and test that the original 302 is returned; only then validate the destination and issue a second request without Authorization.
+
+## L6. A refresh throttle must not produce a blank newly-created screen
+- Symptom: a new controller sees a recent refresh timestamp and skips the request, but has no in-memory snapshot to render.
+- Cause: the throttle was checked before hydrating the controller from persistent cache.
+- Fix/guard: read the cached snapshot inside the throttle window and test reopening with a new controller.
+
+## L7. Missing credentials are not an offline network failure
+- Symptom: a missing token could be treated as a network outage and silently show stale cached Actions data.
+- Cause: both cases used statusCode 0.
+- Fix/guard: only the explicit network error message permits cache fallback; missing-token state has its own error kind and localized message.
+
+## L8. Native Android edits vanish when android/ is generated in CI
+- Symptom: local native edits are absent from the APK build.
+- Cause: the workflow creates android/ from scratch.
+- Fix/guard: inject FileProvider, Kotlin channel and app-cache path through tool/ci_android.sh; test idempotence and generated files in tool/ci_android_selftest.sh.

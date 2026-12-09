@@ -1,15 +1,12 @@
-# HANDOFF.md — 60-second start
+# HANDOFF.md — current start point
 
-1. Read gateway `.agent/README.md`, Engineering in Charge skill, Flutter CI skill, then target `AGENTS.md` and `.agent/README.md`.
-2. Current main baseline: T-04 integration PR #7 merged as `fc851ac8cd99df57237b17263cb63b20e38545dd`.
-3. **Main is not currently Build-APK green:** Ops run `48371546877` passed; Build APK run `48371546410` failed in Analyze.
-4. Root cause: `lib/features/seats/seats_page.dart:44` declares `_defaultBranch`, but its intended use in the task-card URL is escaped as `\$_defaultBranch`. PR #8 is open on `agent/seatD/T-04` (head `e5ec84acde83a6d064bf9c058e3c866f985b701c`) with a pure-Dart URL helper and regression test; on that head it still fails Analyze with an unused local at `lib/features/seats/seats_page.dart:227` and the Agent memory audit wants the three `.agent/` handoff docs in that PR. Do not mix this repair into T-05.
-5. T-03 PR #5 is merged; its head `2c033f5fdd840d6204898ff360dfe2ab60b8181f` passed Build APK/Ops/Script. Owner manually downloaded that APK; it is not the T-04 build.
-6. T-09 INTERNET permission fix is device-confirmed for GitHub connectivity using the previously saved token.
-7. T-05 is IMPLEMENTED on `agent/seatC/T-05`: real Actions runs, jobs, artifacts, a redirect-aware artifact download that verifies the local write, a 30-second refresh throttle, cached data with an honest banner, and Arabic/English states. The CI & Builds destination in the shell now opens the real screen instead of the placeholder.
-8. T-05 lane: `lib/features/ci/**`, `lib/data/actions/**`, `lib/ui/shell.dart`, `lib/ui/strings.dart`, `pubspec.yaml`, `test/ci/**`, `test/ci_*.dart`, `test/shell_test.dart`, `test/strings_test.dart`. Never touch `pubspec.lock`.
-9. T-05 reads actual Actions runs/jobs/artifacts, follows artifact redirects without forwarding Authorization to external storage, gives a real local-download result or an honest manual fallback with the official GitHub link, and throttles the automatic list refresh to one fetch per 30 seconds per repository. A 401/403/404/rate-limit answer is shown as an error, never hidden behind the cached copy.
-10. Local verification with the CI Flutter version (3.47.9): analyzer clean in the T-05 lane, `flutter test` passes 121 tests; main + PR #8 + T-05 passes 123 tests and analyzes without warnings.
-11. PR #9 (head `4a68c2817d49e65993c64c92fa3e5a3242b00b49`): Ops gate run `48380989316` SUCCESS, Script check run `48380988129` SUCCESS, Agent memory audit run `48380989397` SUCCESS, Build APK run `48380989397` FAILURE on the inherited T-04 warning at `lib/features/seats/seats_page.dart:44`. CI analyze reports nothing from the T-05 lane; the test step did not run because analyze failed first.
-12. Keep GitHub access read-only. No workflow dispatch, rerun, cancel, merge, or repository writes. Never expose the token.
-13. Remaining for the owner: fix PR #8 (unused local at `lib/features/seats/seats_page.dart:227` plus the three `.agent/` handoff docs missing from that PR), merge it, then synchronize main into the T-05 branch and re-read CI; install the resulting APK on the Android phone and confirm that a real run list appears and that an artifact download really lands on the device. Until then T-05 is implemented and locally tested, not APK-verified.
+1. Read gateway `.agent/README.md`, Engineering in Charge and Flutter CI skills, then target `AGENTS.md`, project `.agent/README.md`, engineering rules and task card.
+2. Main baseline includes T-04 correction PR #8, squash merge `3158bb6b06181820eb684d3a41c2e6f53fb1ccbe`.
+3. PR #8 head `e79305856f5e960ea5d13004b346b755ccbb9543`: Ops `48385643415`, Script `48385643049`, Build APK `48385643570` all SUCCESS. T-04 is CI-verified, not device-verified.
+4. T-05 PR #9 is open on `agent/seatC/T-05`. Code head before this documentation checkpoint: `e5cbcc90a889d4f5e4655f8f8275580241d11191`.
+5. Latest T-05 CI for that head: Build APK `48386442998` IN_PROGRESS; Ops `48386443911` PENDING; Script check `48386442719` PENDING. Re-check PR #9 head and all runs before any merge.
+6. T-05 now includes explicit no-follow redirect handling, strict GitHub archive URL validation, ZIP signature/size checks, no Authorization on external storage, cache hydration, no-token distinction, and an Android FileProvider share sheet for the saved ZIP.
+7. Native Android files are generated on every CI run. The FileProvider, Kotlin method channel and cache-path bridge are injected by `tool/ci_android.sh`; self-tested in `tool/ci_android_selftest.sh`.
+8. T-05 lane includes `lib/features/ci/**`, `lib/data/actions/**`, shell/localization integration, `test/ci/**`, shell/string tests, `tool/ci_android.sh` and `tool/ci_android_selftest.sh`. Never edit `pubspec.lock`.
+9. After T-05 CI is green, inspect the APK artifact and then owner must install it and test live workflow listing plus a real artifact ZIP download/share on Android. CI alone does not verify device behavior.
+10. GitHub access in the app remains read-only. No dispatch, rerun, cancel or mutation methods. Never expose the token.
