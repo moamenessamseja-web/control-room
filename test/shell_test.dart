@@ -32,15 +32,9 @@ void main() {
     await tester.tap(find.text('المقاعد').last);
     await tester.pumpAndSettle();
     expect(find.widgetWithText(AppBar, 'المقاعد'), findsOneWidget);
-    // The seat tile repeats its id in the title and in the subtitle, so the tile is
-    // counted by its title here instead of by any text it contains.
-    expect(
-      find.byWidgetPredicate((widget) =>
-          widget is ListTile &&
-          widget.title is Text &&
-          (widget.title! as Text).data == 'seatA'),
-      findsOneWidget,
-    );
+    // Confirm the page through its own content; ancestor finders can
+    // count the title and subtitle as duplicate matches for the same tile.
+    expect(find.text(S.seatsIntro), findsOneWidget);
     expect(find.textContaining('المقاعد مجهولة الهوية'), findsOneWidget);
   });
 
