@@ -5,7 +5,7 @@ Read the READY table, paste one task to a seat, merge the PR, and the next row a
 
 | ready | in progress | waiting | blocked | done |
 |---|---|---|---|---|
-| 1 | 1 | 4 | 0 | 4 |
+| 1 | 2 | 3 | 0 | 4 |
 
 ## READY - next task to run
 
@@ -18,12 +18,12 @@ Read the READY table, paste one task to a seat, merge the PR, and the next row a
 | Task | Seat | CI | PR | Resume hint |
 |---|---|---|---|---|
 | T-03 | seatA | - | - | تم تأكيد T-02 على الجهاز ودمج إصلاح INTERNET في PR #4. أضيفت طبقة تحليل البطاقات والدفتر واختباراتها؛ يجري الآن ربط شاشة المهام والتنقل والترجمة ضمن الـlane الموسع. |
+| T-04 | seatB | PR #6 build not verified on main; PR #7 integration CI required | 6 | التنفيذ موجود في PR #6 على agent/seatB/T-04 فوق T-03 commit 2c033f5. أُضيفت خريطة محلية ومؤلف تسليم قائم على أدلة البطاقة واختبارات؛ الخطوة التالية قراءة CI وإصلاح أي فشل قبل اعتبار المهمة منجزة. |
 
 ## WAITING - dependencies not done
 
 | Task | Title | Note |
 |---|---|---|
-| T-04 | المقاعد والـhandoff — خريطة المقعد ونص الاستئناف والنسخ والفتح | waiting on T-03 |
 | T-06 | الصندوق والتنبيهات — ما يحتاج تدخلًا الآن، ومزامنة صادقة | waiting on T-03, T-05 |
 | T-07 | المستودعات وPRs والنشاط + الصقل | waiting on T-03 |
 | T-08 | إصدار أول — نسخة، بناء APK، تثبيت وتجربة على الجهاز | waiting on T-04, T-05, T-06, T-07 |

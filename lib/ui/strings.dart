@@ -57,6 +57,29 @@ class S {
   static String get resumeHint => _t('resumeHint');
   static String get updated => _t('updated');
   static String get taskDescription => _t('taskDescription');
+  static String get seatsIntro => _t('seatsIntro');
+  static String get seatsRepository => _t('seatsRepository');
+  static String get loadSeatTasks => _t('loadSeatTasks');
+  static String get selectTask => _t('selectTask');
+  static String get nextSeat => _t('nextSeat');
+  static String get handoffPreview => _t('handoffPreview');
+  static String get copyHandoff => _t('copyHandoff');
+  static String get copied => _t('copied');
+  static String get openSeat => _t('openSeat');
+  static String get noSeatLink => _t('noSeatLink');
+  static String get seatOpenFailed => _t('seatOpenFailed');
+  static String get seatOpened => _t('seatOpened');
+  static String get openTaskCard => _t('openTaskCard');
+  static String get acknowledgeHandoff => _t('acknowledgeHandoff');
+  static String get handoffAcknowledged => _t('handoffAcknowledged');
+  static String get editSeat => _t('editSeat');
+  static String get seatLabel => _t('seatLabel');
+  static String get seatLaunchUri => _t('seatLaunchUri');
+  static String get seatLaunchUriHelp => _t('seatLaunchUriHelp');
+  static String get seatStorageUnavailable => _t('seatStorageUnavailable');
+  static String get save => _t('save');
+  static String get cancel => _t('cancel');
+  static String get seatSaved => _t('seatSaved');
 
   // honest hints for the pages that arrive in later cards
   static String get hintInbox => _t('hintInbox');
@@ -139,6 +162,29 @@ class S {
     'resumeHint': ['نقطة الاستكمال', 'Resume hint'],
     'updated': ['آخر تحديث', 'Updated'],
     'taskDescription': ['وصف المهمة ومعايير القبول', 'Task description and acceptance criteria'],
+    'seatsIntro': ['المقاعد مجهولة الهوية. عيّن لكل مقعد اسمًا محليًا ورابط فتح اختياريًا؛ لا تُرفع هذه البيانات إلى GitHub.', 'Seats are anonymous. Assign each a local label and optional launch link; this data is never uploaded to GitHub.'],
+    'seatsRepository': ['المستودع لقراءة بطاقات المهام (owner/name)', 'Repository for task cards (owner/name)'],
+    'loadSeatTasks': ['تحميل بطاقات المهام', 'Load task cards'],
+    'selectTask': ['اختر المهمة', 'Select a task'],
+    'nextSeat': ['المقعد التالي — اختره يدويًا', 'Next seat — choose manually'],
+    'handoffPreview': ['نص الاستئناف', 'Handoff prompt'],
+    'copyHandoff': ['نسخ نص الاستئناف', 'Copy handoff prompt'],
+    'copied': ['تم النسخ', 'Copied'],
+    'openSeat': ['فتح المقعد', 'Open seat'],
+    'noSeatLink': ['لا يوجد رابط مسجل لهذا المقعد. انسخ النص ثم افتح التطبيق يدويًا.', 'No launch link is registered for this seat. Copy the prompt, then open the app manually.'],
+    'seatOpenFailed': ['تعذر فتح وجهة المقعد. نُسخ نص الاستئناف إن كان جاهزًا؛ افتح التطبيق يدويًا.', 'The seat destination could not be opened. The prompt was copied if ready; open the app manually.'],
+    'seatOpened': ['تم فتح وجهة المقعد بواسطة النظام.', 'The system opened the seat destination.'],
+    'openTaskCard': ['فتح بطاقة المهمة', 'Open task card'],
+    'acknowledgeHandoff': ['تم', 'Done'],
+    'handoffAcknowledged': ['تم تأكيد التسليم محليًا على هذا الجهاز.', 'Handoff acknowledged locally on this device.'],
+    'editSeat': ['إعداد المقعد', 'Configure seat'],
+    'seatLabel': ['اسم عرض محلي', 'Local display label'],
+    'seatLaunchUri': ['رابط التطبيق أو الـdeep link', 'App link or deep link'],
+    'seatLaunchUriHelp': ['رابط https أو رابط فتح خاص بالتطبيق مثل app-name://…', 'An https URL or an app-specific link such as app-name://…'],
+    'seatStorageUnavailable': ['التخزين المحلي للمقاعد غير متاح على هذا الجهاز.', 'Local seat storage is unavailable on this device.'],
+    'save': ['حفظ', 'Save'],
+    'cancel': ['إلغاء', 'Cancel'],
+    'seatSaved': ['تم حفظ إعداد المقعد على هذا الجهاز.', 'Seat settings saved on this device.'],
     'hintInbox': [
       'هنا يظهر ما يحتاج قرارك: تسليم مطلوب، بناء فاشل، أو مهمة بلا مقعد.',
       'Whatever needs your decision lands here: a handoff, a failed build, a card without a seat.',
