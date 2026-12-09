@@ -9,3 +9,5 @@
 - T-05 APK: artifact `android-apk` ID `16324804981`; file `app-release.apk`, 52M; applicationId `com.moamen.control_room`; APK SHA-256 `28bb5d8122bbd48ae95af4b070eb3f2e51f59e7d7ff8aad9482fdb4f334a8a86`. Device verification remains outstanding.
 - T-03 PR #5 merged; head `2c033f5fdd840d6204898ff360dfe2ab60b8181f` passed Build APK/Ops/Script and owner manually downloaded its APK.
 - T-09 Android INTERNET permission fix merged in PR #4; CI passed and owner confirmed GitHub connectivity on device.
+
+- T-03 ledger-state reconciliation prepared in PR #10: corrected the stale task card from `in_progress` to `done`, populated PR/head/CI/evidence from PR #5 and its successful original CI. This is documentation-only; no application code changed. PR #10 head `9b1778c81c17d7f8b4156b63f8fce69e60d046d5`.

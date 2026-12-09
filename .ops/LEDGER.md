@@ -5,24 +5,23 @@ Read the READY table, paste one task to a seat, merge the PR, and the next row a
 
 | ready | in progress | waiting | blocked | done |
 |---|---|---|---|---|
-| 0 | 1 | 3 | 0 | 6 |
+| 2 | 0 | 1 | 0 | 7 |
 
 ## READY - next task to run
 
-_No task is ready. Every remaining task waits on another one._
+| Task | Title | Seat | Lane | Depends on |
+|---|---|---|---|---|
+| T-06 | الصندوق والتنبيهات — ما يحتاج تدخلًا الآن، ومزامنة صادقة | any | lib/features/inbox, lib/data/sync, test/inbox | T-03, T-05 |
+| T-07 | المستودعات وPRs والنشاط + الصقل | any | lib/features/repos, lib/features/activity, test/repos | T-02, T-03 |
 
 ## IN PROGRESS - a seat is on it (resume hint = where it stopped)
 
-| Task | Seat | CI | PR | Resume hint |
-|---|---|---|---|---|
-| T-03 | seatA | - | - | تم تأكيد T-02 على الجهاز ودمج إصلاح INTERNET في PR #4. أضيفت طبقة تحليل البطاقات والدفتر واختباراتها؛ يجري الآن ربط شاشة المهام والتنقل والترجمة ضمن الـlane الموسع. |
+_Nothing in progress._
 
 ## WAITING - dependencies not done
 
 | Task | Title | Note |
 |---|---|---|
-| T-06 | الصندوق والتنبيهات — ما يحتاج تدخلًا الآن، ومزامنة صادقة | waiting on T-03 |
-| T-07 | المستودعات وPRs والنشاط + الصقل | waiting on T-03 |
 | T-08 | إصدار أول — نسخة، بناء APK، تثبيت وتجربة على الجهاز | waiting on T-06, T-07 |
 
 ## BLOCKED
@@ -36,6 +35,7 @@ _None._
 | T-00 | تهيئة تطبيق Control Room (الاسم، الـbrief، الخطة، البطاقات) | 1 | green | Ops 48294272268, Build APK 48294272200, Script check 48294271595 — كلها success على e17010d؛ tool self-test 32/32 محليًا؛ نسبة العربية ≥64% في كل ملف نصي |
 | T-01 | الهيكل — الدرج الجانبي، الثيم، RTL، الإعدادات والتخزين | 2 | green | Build APK 48296262909, Ops 48296262210, Script check 48296261591 — كلها success على 88a372b؛ أول محاولة سقطت من مسار استيراد نسبي أُصلح في نفس الـPR؛ الفحوصات المحلية: tool self-test 32/32 |
 | T-02 | الوصول إلى GitHub — التوكن الآمن، الناقل، GraphQL وREST | 3 | 48312716121 (success) | Analyzer + 28 tests + release APK build/upload + Ops + Script check + agent audit passed. app-release.apk 50 MB; SHA-256 6ee7c30feff8ae5939fd66c50058e61d6de4301768b31143de68e2124c770d8e. |
+| T-03 | المهام — قراءة البطاقات والدفتر وحالات مؤكدة ومستنتجة | 5 | Ops 48334839784 SUCCESS; Script check 48334838965 SUCCESS; Build APK 48334839613 SUCCESS (Analyze, Test, APK build and artifact upload passed) | PR #5 merged as 0ad9fab75028db6eb916fe70cfaae6652ef05784; all CI workflows passed on head 2c033f5fdd840d6204898ff360dfe2ab60b8181f. Build APK run includes successful Analyze, Test, release APK build and artifact upload. Owner manually downloaded the APK. |
 | T-04 | المقاعد والـhandoff — خريطة المقعد ونص الاستئناف والنسخ والفتح | 8 | Ops 48385643415 SUCCESS; Script check 48385643049 SUCCESS; Build APK 48385643570 SUCCESS | PR #8 merged as 3158bb6b06181820eb684d3a41c2e6f53fb1ccbe; all CI gates and APK build/upload passed on head e79305856f5e960ea5d13004b346b755ccbb9543. |
 | T-05 | الـCI والبناءات — التشغيلات والسجلات والـAPK والتثبيت | 9 | PR #9: Ops gate 48380989316 SUCCESS، Script check 48380988129 SUCCESS، Agent memory audit 48380989397 SUCCESS، Build APK 48380989397 FAILURE عند analyzer بسبب عيب T-04 الموروث في lib/features/seats/seats_page.dart:44، وهو خارج نطاق T-05 ولا يظهر أي تحذير من ملفات T-05. | محليًا بـFlutter 3.47.9 (نفس إصدار CI): analyzer بلا مشاكل في نطاق T-05، و121 اختبارًا ناجحًا. وفي شجرة محلية: main + إصلاح PR #8 + T-05 يساوي 123 اختبارًا ناجحًا وanalyzer بلا تحذيرات. البناء على CI يبقى معطّلًا حتى يُدمج PR #8 وتُزامن main. |
 | T-09 | إصلاح صلاحية الإنترنت في APK Android | 4 | 48324980820 / 48324981819 / 48324982428 — success | Owner installed the APK built from the PR and confirmed GitHub connection succeeded using the token already saved on the older APK. |
