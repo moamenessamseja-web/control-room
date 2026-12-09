@@ -35,6 +35,8 @@ printf '%s\n' 'notifications' > "$A/tool/android_features.txt"
 M="$A/android/app/src/main/AndroidManifest.xml"; G="$A/android/app/build.gradle.kts"
 (cd "$A" && bash tool/ci_android.sh)
 must "label injected"            grep -qF 'android:label="تطبيق الاختبار"' "$M"
+must "INTERNET permission added" grep -qF 'android:name="android.permission.INTERNET"' "$M"
+must "generated manifest is valid XML" python3 -c 'import sys,xml.etree.ElementTree as ET; ET.parse(sys.argv[1])' "$M"
 must "POST_NOTIFICATIONS added"  grep -q 'POST_NOTIFICATIONS' "$M"
 must "boot receiver added"       grep -q 'ScheduledNotificationBootReceiver' "$M"
 must "desugaring added"          grep -q 'desugar_jdk_libs' "$G"
@@ -43,6 +45,7 @@ must "TypeToken keep present"    grep -q 'com.google.gson.reflect.TypeToken' "$A
 must "broad Gson keep removed"   bash -c '! grep -q "keep class com.google.gson.\*\*" "$1"' _ "$A/android/app/proguard-rules.pro"
 (cd "$A" && bash tool/ci_android.sh)
 [ "$(grep -c 'POST_NOTIFICATIONS' "$M")" = "1" ] || { echo "FAIL: permission duplicated"; exit 1; }
+[ "$(grep -c 'android.permission.INTERNET' "$M")" = "1" ] || { echo "FAIL: INTERNET permission duplicated"; exit 1; }
 [ "$(grep -c 'android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationReceiver"' "$M")" = "1" ] || { echo "FAIL: receiver duplicated"; exit 1; }
 [ "$(grep -c 'desugar_jdk_libs' "$G")" = "1" ] || { echo "FAIL: desugaring duplicated"; exit 1; }
 ok "second run is idempotent"
