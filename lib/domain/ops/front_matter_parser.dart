@@ -22,6 +22,9 @@ class FrontMatterParser {
     if (id.isEmpty || title.isEmpty) {
       throw const FormatException('Task card requires non-empty id and title.');
     }
+    final lines = const LineSplitter().convert(document);
+    final closing = lines.indexWhere((line) => line.trim() == '---', 1);
+    final body = closing < 0 ? '' : lines.skip(closing + 1).join('\n').trim();
     return TaskCard(
       id: id,
       title: title,
@@ -37,6 +40,7 @@ class FrontMatterParser {
       evidence: text('evidence'),
       resumeHint: text('resume_hint'),
       updated: text('updated'),
+      body: body,
       fields: Map.unmodifiable(fields),
     );
   }
