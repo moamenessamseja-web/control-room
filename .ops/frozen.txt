@@ -1,8 +1,6 @@
 # Frozen paths: no task PR may touch these. One glob per line.
-# The spine of the template (the app shell, the entry point, the shared strings table and
-# the dependency list) is frozen: a feature is written against it, never inside it.
-# Changing one of them is a separate card that owns the path.
-lib/app.dart
+# For this app the spine is the entry point and the lock file the bot writes.
+# The app shell (lib/app.dart), the shared strings table (lib/ui/strings.dart) and pubspec.yaml
+# are NOT frozen, but they are shared: only one card at a time may touch them (see PLAN.md).
 lib/main.dart
-lib/ui/strings.dart
-pubspec.yaml
+pubspec.lock
