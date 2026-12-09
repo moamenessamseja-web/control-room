@@ -37,6 +37,7 @@ updated: 2026-12-09
     expect(card.state, TaskCardState.done);
     expect(card.pr, '2');
     expect(card.headSha, '88a372b');
+    expect(card.body, contains('# الهيكل'));
     expect(card.resolveStatus().status, TaskStatus.done);
     expect(card.resolveStatus().isInferred, isFalse);
   });
@@ -66,7 +67,7 @@ updated: 2026-12-09
     expect(card.resumeHint, '');
   });
 
-  test('uses ledger status first and labels dependency-derived status as inferred', () {
+  test('uses ledger status for todo and labels dependency-derived status as inferred', () {
     const source = '''
 ---
 id: T-03
