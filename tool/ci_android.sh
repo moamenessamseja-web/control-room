@@ -195,6 +195,7 @@ class MainActivity : FlutterActivity() {
             "control_room/artifact_files"
         ).setMethodCallHandler { call, result ->
             when (call.method) {
+                "getCacheDirectory" -> result.success(cacheDir.absolutePath)
                 "shareArtifact" -> {
                     val rawPath = call.argument<String>("path")
                     if (rawPath.isNullOrBlank()) {
