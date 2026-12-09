@@ -106,6 +106,18 @@ class CiController extends ChangeNotifier {
     }
     final repository = name.trim();
     if (!manual && await _withinRefreshWindow(repository)) {
+      // A new page/controller instance may inherit a recent refresh timestamp but have no
+      // in-memory snapshot. Hydrate it from the last successful cache instead of rendering blank.
+      try {
+        final cached = await _repository.loadRuns(repository);
+        _snapshot = cached;
+        _warning = cached.warning;
+        _error = CiErrorKind.none;
+      } catch (error) {
+        _error = CiErrorKind.of(error);
+        _warning = _snapshot == null ? null : 'refresh_failed';
+      }
+      notifyListeners();
       return;
     }
     _loading = true;
