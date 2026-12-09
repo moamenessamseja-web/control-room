@@ -1,48 +1,46 @@
 # IMPLEMENTATION_STATE.md — checkpoint 2026-12-09
 
-## Baseline
-- Main after PR #4 squash merge: `a1c26e29fb2c92b12a12e435f4716f48539235cd`.
-- PR #4 head built: `cbda05e7a61227fa0c91925bf3e1e952825e02d8`.
-- T-02 merge: `e2694657665e2391c8e83d7940e4bbd6ca057048`.
-- Current work branch: `agent/seatB/T-04`, stacked on `agent/seatA/T-03` at `2c033f5fdd840d6204898ff360dfe2ab60b8181f`.
-- Current review: PR #5 (T-03) remains open and unmerged; T-04 implementation branch is being prepared as a stacked PR.
+## Current baseline (owner-confirmed merge)
+- T-03 PR #5 is merged into main; PR #7 describes its main baseline as `0ad9fab75028db6eb916fe70cfaae6652ef05784`.
+- T-04 integration PR #7 is merged into main as `fc851ac8cd99df57237b17263cb63b20e38545dd` (owner confirmed merge).
+- T-04 CI on merge commit: Ops run `48371546877` SUCCESS; Build APK run `48371546410` FAILURE.
+- Failure is confirmed in the Build APK job: `flutter analyze` failed at `lib/features/seats/seats_page.dart:44` because `_defaultBranch` is unused. The same file escapes the interpolation in the task-card URL (`\$_defaultBranch`), so the URL would contain the literal variable text. Correct the interpolation and add a regression test in a separate T-04 follow-up; do not hide this pre-existing failure inside T-05.
+- The owner manually downloaded the APK built from T-03 commit `2c033f5fdd840d6204898ff360dfe2ab60b8181f`; this does NOT verify T-04. No successful APK build from `fc851ac` is established.
+- T-09 remains device-confirmed for live GitHub connectivity using the previously saved token.
 
 ## Verified T-09 root cause and resolution
-- The repository does not commit `android/`; CI generates it using Flutter 3.47.9 and then runs `tool/ci_android.sh`.
-- Flutter 3.47.9's generated main manifest did not declare `android.permission.INTERNET`; the previous injection script added notification entries only.
-- PR #4 injects INTERNET idempotently into the generated main manifest and adds regression checks for presence, XML validity and no duplication.
-- CI for PR #4: Script check #18 (48324980820), Ops #22 (48324981819), Build APK #23 (48324982428) all SUCCESS on PR head `cbda05e7a61227fa0c91925bf3e1e952825e02d8`.
-- Owner installed that APK over the prior installation and confirmed GitHub connection succeeded using the previously saved token. This is device-confirmed.
-- PR #4 merged to main as squash commit `a1c26e29fb2c92b12a12e435f4716f48539235cd`.
+- Android scaffold is generated in CI; Flutter 3.47.9's generated main manifest omitted `android.permission.INTERNET`.
+- PR #4 injects INTERNET idempotently and tests presence, XML validity and no duplication.
+- CI on PR #4 head `cbda05e7a61227fa0c91925bf3e1e952825e02d8`: Script check #18 (`48324980820`), Ops #22 (`48324981819`), Build APK #23 (`48324982428`) all SUCCESS.
+- Owner confirmed GitHub connection on device using the already-saved token.
 
 ## T-02
 - Secure token storage, GitHub client, settings UI and tests merged in PR #3.
-- The earlier APKs from `601abda` and `e269465` failed because the generated release manifest lacked INTERNET, not because the saved token was invalid.
-- The same previously saved token now connects successfully in the T-09 APK.
+- GitHubClient exposes read-only GraphQL queries and REST GET requests, pins authenticated requests to api.github.com, and maps auth/rate-limit/network errors.
+- Token remains in flutter_secure_storage only; never log or expose it.
 
-## Active task: T-03
-- Ledger READY listed T-03 after T-02; claimed by seatA on `agent/seatA/T-03`.
-- Added pure-Dart front-matter parser, TaskCard model, and ops-ledger section parser.
-- Added GitHub-backed task repository: reads task Markdown from the selected repository's default branch and `.ops/LEDGER.md` from `ops-ledger`; caches public card text/statuses in SharedPreferences, never credentials.
-- Added task list grouped into READY / IN PROGRESS / WAITING / BLOCKED / DONE / NEEDS REVIEW / UNKNOWN, with details for lane, frozen paths, acceptance text, resume hint, PR, CI, evidence and update date.
-- Explicit card state takes precedence over potentially stale generated ledger state. Todo may use explicit ledger status; dependency-only classification is visibly marked inferred; absent state/evidence stays Unknown or Needs Review.
-- Expanded T-03 lane to include `lib/ui/shell.dart`, `lib/ui/strings.dart`, `test/shell_test.dart`, and `test/strings_test.dart` so the screen is reachable and bilingual.
-- Tests added for real Control Room card shapes, ledger parsing, state precedence, GitHub task fetch, offline cache fallback, drawer navigation and bilingual strings.
-- Flutter-App-Template has no task-card samples on main; do not invent template fixtures.
-- PR #5 head `2c033f5fdd840d6204898ff360dfe2ab60b8181f`: Build APK run `48334839613`, Ops run `48334839784`, and Script check run `48334838965` all SUCCESS. Owner manually downloaded the APK from this commit successfully. PR #5 remains open and unmerged; no claim is made here about device behavior beyond the owner's confirmation.
+## T-03 — merged
+- PR #5 merged; main baseline referenced by PR #7: `0ad9fab75028db6eb916fe70cfaae6652ef05784`.
+- Added pure-Dart task-card/front-matter parser, TaskCard model, ops-ledger parser, GitHub task reads, SharedPreferences cache/offline fallback, grouped task list/detail screen, Arabic/English strings and navigation.
+- Explicit card state takes precedence over a potentially stale generated ledger; inferred dependency states are labelled; missing evidence remains Unknown/Needs Review.
+- PR #5 head `2c033f5fdd840d6204898ff360dfe2ab60b8181f`: Build APK `48334839613`, Ops `48334839784`, Script check `48334838965` all SUCCESS. Owner manually downloaded the APK from this commit. Do not claim device behavior beyond the owner's report.
 
-## Active task: T-04
-- Branch: `agent/seatB/T-04`, based exactly on the successful T-03 APK commit `2c033f5fdd840d6204898ff360dfe2ab60b8181f`; PR #5 is intentionally not merged.
-- Expanded the T-04 lane for the seats screen, shared shell/localization integration, tests and `pubspec.yaml`; `pubspec.lock` remains untouched and frozen.
-- Implemented local anonymous-seat mappings and local acknowledgements by reusing the existing `KeyValueStorage` / `PrefsStorage` abstraction.
-- Implemented evidence-only handoff composition from `TaskCard`: task id, manually selected next seat, original `resume_hint`, and the acceptance section copied from the card. Missing required evidence disables copy and displays warnings.
-- Added an injectable launch coordinator; the UI only reports success when the platform launcher returns true. Missing/failed links copy the ready prompt for manual continuation. Task-card opening uses the repository's actual default branch.
-- Added domain and persistence/launch tests. PR #6 is open as a stacked PR against `agent/seatA/T-03`; the GitHub Actions API currently returns no runs/statuses for PR #6. T-04 has not yet been compiled or tested by CI.
+## T-04 — merged, follow-up required
+- PR #6 implemented local anonymous seat mappings and evidence-only handoff composition, copy/open/manual fallback, task-card opening and local acknowledgement.
+- PR #7 integrated T-04 onto main as `fc851ac8cd99df57237b17263cb63b20e38545dd`.
+- Ops passed; Build APK failed during Analyze due to the unused `_defaultBranch` field. Its intended use is escaped in the task-card URL string, so the bug also affects opening the card.
+- Required next action: separate T-04 fix PR, correcting default-branch interpolation and adding a focused regression test; then require a green APK build. T-04 is not yet CI-verified on main and not device-verified.
 
-## Outstanding
-- PR #5 / T-03 is still open; T-04 is stacked on it and must not be retargeted to main until T-03 is merged by the owner.
-- T-04 requires CI analyzer, tests, Ops lane gate, Script check, and APK build. Owner-device verification remains outstanding.
-- PR #5 remains intentionally unmerged. Do not retarget PR #6 to `main` or merge either PR without the owner.
-- T-03 has not yet been device-verified beyond the owner's successful manual APK download.
-- Keep the app's GitHub access read-only; do not add dispatch/merge/write API capability.
-- Do not touch `pubspec.lock` or change applicationId. Never print or log the GitHub token.
+## Active task: T-05 — CI & Build Center
+- Branch: `agent/seatC/T-05`, created from main after T-04 merge.
+- Task-card/plan setup commits: `0d32f3eebd133eae9aa1508f2af95a03ffa8d38f` and `7d1eacae36e3ec2b66493519dffafe19b9f49617`.
+- T-05 card defines real Actions workflow runs, jobs/log links, run artifacts, secure redirect-aware ZIP download, explicit fallback, and refresh throttling. Lane includes the CI feature/data layer plus shell/localization integration and tests.
+- Implementation has NOT started. The branch inherits the known T-04 analyzer failure from main; fix that in a separate T-04 follow-up and merge main into the T-05 branch before final PR verification.
+- GitHub access stays read-only. Fine-grained token needs Actions: read for private repository Actions data. No dispatch/rerun/cancel/merge/write methods.
+
+## Fixed constraints
+- Flutter 3.47.9; applicationId `com.moamen.control_room`; do not change.
+- `pubspec.lock` is frozen; do not edit it.
+- Preserve ChangeNotifier + InheritedNotifier, existing GitHubClient/token store, Arabic/English strings and RTL/LTR.
+- No backend, FCM, AI website automation, background polling, or GitHub write operations in this wave.
+- Never claim CI green, artifact download, or device verification without direct evidence.
