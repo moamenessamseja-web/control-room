@@ -1,11 +1,9 @@
-# HANDOFF.md — 60-second start
+# HANDOFF.md — current start point
 
-1. Read gateway `.agent/README.md`, Engineering in Charge skill, Flutter CI skill, then target `AGENTS.md` and `.agent/README.md`.
-2. Main baseline: `a1c26e29fb2c92b12a12e435f4716f48539235cd` (PR #4 squash merge).
-3. T-09 is merged and device-confirmed for GitHub connectivity: PR #4 fixed INTERNET in the generated manifest; owner used the already-saved token successfully.
-4. T-03 branch `agent/seatA/T-03`, PR #5, head `2c033f5fdd840d6204898ff360dfe2ab60b8181f`: Build APK, Ops and Script check all SUCCESS (runs 48334839613 / 48334839784 / 48334838965). Owner manually downloaded this APK successfully. PR #5 is still open and must NOT be merged by an agent.
-5. Active T-04 branch: `agent/seatB/T-04`, stacked directly on T-03 head `2c033f5fdd840d6204898ff360dfe2ab60b8181f`. Do not rebase it onto main while PR #5 remains open.
-6. T-04 adds local seat mapping, evidence-only handoff composition, copy/open/manual fallback, task-card opening and local acknowledgement. It reuses `KeyValueStorage`; `url_launcher: 6.3.2` is the only new dependency.
-7. T-04 lane includes `lib/features/seats`, `lib/domain/handoff`, `test/handoff`, `lib/ui/shell.dart`, `lib/ui/strings.dart`, `test/shell_test.dart`, `test/strings_test.dart`, and `pubspec.yaml`. Never touch `pubspec.lock`.
-8. T-04 PR #6 is open and ready for review against `agent/seatA/T-03` (current branch head is shown on the PR page). No CI runs/statuses are visible yet for this head. Inspect the PR checks after GitHub starts them; do not merge.
-9. GitHub app access remains read-only; no remote mutation, dispatch or merge methods. Never expose the token.
+1. Read gateway `.agent/README.md`, Engineering in Charge and Flutter CI skills, then target `AGENTS.md`, `.agent/README.md`, engineering rules and task card.
+2. Main baseline includes T-04 PR #7 merge `fc851ac8cd99df57237b17263cb63b20e38545dd`, whose Build APK failed at Analyze.
+3. PR #8 (`agent/seatD/T-04`) corrects the default-branch URL interpolation, removes unused `ownerAndName`, and adds focused regression tests. Wait for CI green before merging.
+4. PR #9 (`agent/seatC/T-05`) implements the CI & Build Center. Its APK failure is inherited from T-04 main; keep the task lanes separate.
+5. After PR #8 is green and merged, synchronize PR #9 branch with main and rerun all checks.
+6. Never modify `pubspec.lock`; preserve app ID and existing architecture.
+7. Device verification remains outstanding: owner must install the resulting APK and test real workflow listing and artifact download.
