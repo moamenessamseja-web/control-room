@@ -196,6 +196,7 @@ class _SeatsPageState extends State<SeatsPage> {
   }
 
   Future<void> _openSeat() async {
+    await _copyDraftForManualHandoff();
     final seat = _nextSeatConfig;
     final result = await _seatLaunch.open(seat?.launchUri ?? '');
     if (result.status == SeatLaunchStatus.noLink) {
