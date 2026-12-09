@@ -4,6 +4,7 @@ import '../data/github/github_client.dart';
 import '../data/secure_token.dart';
 import '../data/settings.dart';
 import '../features/settings/settings_page.dart';
+import '../features/seats/seats_page.dart';
 import '../features/tasks/task_repository.dart';
 import '../features/tasks/tasks_page.dart';
 import 'destinations.dart';
@@ -112,7 +113,16 @@ class _AppShellState extends State<AppShell> {
                     return TasksPage(settings: widget.settings, client: _githubClient, cache: snapshot.data!);
                   },
                 )
-              : PlaceholderPage(destination: _current),
+              : _current == AppDestination.seats
+                  ? FutureBuilder<TaskCache>(
+                      future: _taskCache,
+                      builder: (context, snapshot) {
+                        if (snapshot.hasError) return Center(child: Text(snapshot.error.toString()));
+                        if (!snapshot.hasData) return const Center(child: CircularProgressIndicator());
+                        return SeatsPage(settings: widget.settings, client: _githubClient, cache: snapshot.data!);
+                      },
+                    )
+                  : PlaceholderPage(destination: _current),
       bottomNavigationBar: bottomIndex < 0
           ? null
           : NavigationBar(
