@@ -22,6 +22,11 @@ class GitHubClient {
     String query, {
     Map<String, dynamic> variables = const {},
   }) async {
+    final operation = query.replaceAll(RegExp(r'#.*'), '').trimLeft();
+    if (RegExp(r'^(mutation|subscription)\\b', caseSensitive: false)
+        .hasMatch(operation)) {
+      throw ArgumentError.value(query, 'query', 'Only read-only GraphQL queries are allowed');
+    }
     final result = await _request(
       method: 'POST',
       uri: _graphqlUri,
