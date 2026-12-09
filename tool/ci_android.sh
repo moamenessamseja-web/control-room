@@ -13,6 +13,13 @@ set -euo pipefail
 manifest="android/app/src/main/AndroidManifest.xml"
 test -f "$manifest" || { echo "missing $manifest"; exit 1; }
 
+# Flutter's generated release manifest does not include INTERNET by default.
+# Debug manifests may include it, which can hide this release-only failure.
+if ! grep -q 'android.permission.INTERNET' "$manifest"; then
+  sed -i '/^<manifest[[:space:]]/a\    <uses-permission android:name="android.permission.INTERNET"/>' "$manifest"
+fi
+grep -q 'android.permission.INTERNET' "$manifest" || { echo "manifest injection failed: INTERNET"; exit 1; }
+
 first_line() { # prints the first non-comment, non-empty line of a file ("" if none or file missing)
   [ -f "$1" ] || return 0
   grep -v '^[[:space:]]*#' "$1" | grep -v '^[[:space:]]*$' | head -n 1 | sed 's/[[:space:]]*$//' || true

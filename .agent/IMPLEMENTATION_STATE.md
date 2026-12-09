@@ -1,23 +1,26 @@
 # IMPLEMENTATION_STATE.md — checkpoint 2026-12-09
 
 ## Baselines and branches
-- Default branch base: `6875b38aa6f21b97a8c88dc12ecbdcb1e0e7fb06`.
-- Working branch: `agent/seatA/T-02`; PR #3 is open and not merged.
-- Verified code commit: `601abda01d53931888a8db58977a71cba7300199`.
-- Successful CI run: [48312716121](https://github.com/moamenessamseja-web/control-room/actions/runs/48312716121).
-- Last owner-confirmed physical-device build: none recorded.
+- Main includes T-02 merge commit: `e2694657665e2391c8e83d7940e4bbd6ca057048` (PR #3 merged).
+- T-02 implementation commit: `601abda01d53931888a8db58977a71cba7300199`; CI run 48312716121 passed.
+- Owner installed APKs from both `601abda` and `e269465`; both produced the same GitHub connection failure while the phone had internet access.
+- Active branch: `agent/seatA/T-09-android-internet-permission`.
 
-## This session
-- Implemented: Android secure token storage through `flutter_secure_storage`; injectable HTTP transport; authenticated read-only GraphQL and REST client; pinned API host; mutation/subscription guard; normalized 401/403/404/429/network errors and rate-limit metadata; bilingual settings UI; AppShell navigation; fake-transport and widget tests.
-- Owner-approved scope expansion: `lib/ui/shell.dart` and navigation/widget tests. `pubspec.lock` remained untouched.
-- Successful CI at code commit `601abda`: Flutter analyze SUCCESS; 28/28 tests SUCCESS; APK build SUCCESS; artifact upload SUCCESS; Script check SUCCESS; Ops contract gate SUCCESS; Agent memory audit SUCCESS.
-- Resolved direct dependencies: `flutter_secure_storage 9.2.4`, `http 1.5.0`.
-- APK: `app-release.apk`, package `com.moamen.control_room`, reported size 50 MB. APK SHA-256: `6ee7c30feff8ae5939fd66c50058e61d6de4301768b31143de68e2124c770d8e`. Signing certificate SHA-256: `136966601854d1bd1397841d7d5ef10f1145bd8ac71c49f8ac6812857f136233`.
-- Artifact: `android-apk` on run 48312716121 (24,289,897 bytes compressed). Artifact has been uploaded; it has not been downloaded or independently inspected.
-- First CI attempt exposed two test-host failures (missing Scaffold); fixed in the test harness. The successful run is on the corrected code commit.
-- NOT verified: physical Android Keystore behavior, real fine-grained PAT connection, APK installation/rendering on owner's device, and end-to-end GitHub account authorization.
+## T-09 diagnosis and implementation
+- Confirmed platform fact: this repository does not commit `android/`; CI generates it with `flutter create`, then runs `tool/ci_android.sh`.
+- Inspected the Flutter Android app template at the pinned workflow family: its generated main manifest contains no INTERNET permission. The existing injection script added notification permissions only.
+- Implemented: `tool/ci_android.sh` now idempotently injects `android.permission.INTERNET` into the generated main manifest and fails loudly if it is absent.
+- Implemented: `tool/ci_android_selftest.sh` checks the permission, validates the generated XML, and checks that a second script run does not duplicate the permission.
+- Added task T-09 and registered it in `.ops/PLAN.md`.
+- Diagnosis status: confirmed missing permission in the unmodified Flutter template + missing injection in project script; this is the leading root cause of the release APK failure. Still requires CI and live-device confirmation.
+
+## Earlier T-02 evidence
+- Analyzer and 28 tests passed; APK built/uploaded; Ops and Script check passed on code commit `601abda`.
+- APK package: `com.moamen.control_room`; previous APK SHA-256: `6ee7c30feff8ae5939fd66c50058e61d6de4301768b31143de68e2124c770d8e`.
+- T-02 still has NOT been verified against a real fine-grained PAT on the owner's phone.
 
 ## Open items / next
-1. Owner reviews PR #3 and installs the APK from the Actions artifact to verify secure token save, connection test, account name and token deletion on a physical Android device.
-2. Owner merges PR #3 after review. The generated ops ledger will then mark T-02 done and make dependent T-03 eligible.
-3. Do not start T-03 before the merge and the ledger's READY state.
+1. Finish T-09 CI; inspect the exact run SHA and Build APK result.
+2. Owner installs the T-09 APK and tests the existing saved token; do not ask for a new token unless a 401 is shown.
+3. If connection succeeds, mark T-09 device-confirmed and proceed to T-03. If not, collect a safe diagnostic that exposes only exception category/status and never token/header/body secrets.
+4. Do not start T-03 until T-09 is green and the owner confirms live GitHub connection.

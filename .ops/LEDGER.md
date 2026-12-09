@@ -5,7 +5,7 @@ Read the READY table, paste one task to a seat, merge the PR, and the next row a
 
 | ready | in progress | waiting | blocked | done |
 |---|---|---|---|---|
-| 2 | 0 | 4 | 0 | 3 |
+| 2 | 1 | 4 | 0 | 3 |
 
 ## READY - next task to run
 
@@ -16,7 +16,9 @@ Read the READY table, paste one task to a seat, merge the PR, and the next row a
 
 ## IN PROGRESS - a seat is on it (resume hint = where it stopped)
 
-_Nothing in progress._
+| Task | Seat | CI | PR | Resume hint |
+|---|---|---|---|---|
+| T-09 | seatA | pending | 4 | أُضيف حقن INTERNET إلى Manifest الرئيسي واختبار ذاتي. ينتظر CI ثم تجربة APK على جهاز المالك. |
 
 ## WAITING - dependencies not done
 
