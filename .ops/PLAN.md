@@ -26,6 +26,7 @@
 | T-06 | الصندوق والتنبيهات: تجميع ما يحتاج تدخل، تنبيه محلي، مزامنة صادقة | T-03, T-05 | lib/features/inbox/**, lib/data/sync/**, test/inbox_*.dart | 2 |
 | T-07 | المستودعات وPRs والنشاط + الصقل النهائي | T-02, T-03 | lib/features/repos/**, lib/features/activity/**, test/repos_*.dart | 2 |
 | T-08 | إصدار: نسخة، بناء APK، تثبيت وتجربة على الجهاز | T-04..T-07 | pubspec.yaml, docs/RELEASE.md | 1 |
+| T-09 | إصلاح صلاحية الإنترنت في APK Android | T-02 | tool/ci_android.sh, tool/ci_android_selftest.sh | 1 |
 
 ## القرارات
 | القرار | السبب | مجمّد؟ |
