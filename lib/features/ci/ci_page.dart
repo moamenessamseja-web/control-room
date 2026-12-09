@@ -529,6 +529,8 @@ class _CiPageState extends State<CiPage> {
         return '';
       case CiErrorKind.noRepository:
         return S.ciNoRepository;
+      case CiErrorKind.noToken:
+        return S.ciNoToken;
       case CiErrorKind.unauthorized:
         return S.githubUnauthorized;
       case CiErrorKind.forbidden:
