@@ -49,4 +49,15 @@ void main() {
     expect(settings.language, 'en');
     expect(find.widgetWithText(AppBar, 'Inbox'), findsOneWidget);
   });
+
+  testWidgets('settings destination opens the GitHub token screen', (tester) async {
+    await pumpApp(tester);
+    tester.state<ScaffoldState>(find.byType(Scaffold).first).openDrawer();
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('الإعدادات').last);
+    await tester.pumpAndSettle();
+    expect(find.text('الوصول إلى GitHub'), findsOneWidget);
+    expect(find.text('اختبر الاتصال'), findsOneWidget);
+    expect(find.text('حفظ التوكن بأمان'), findsOneWidget);
+  });
 }

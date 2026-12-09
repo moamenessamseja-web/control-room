@@ -19,7 +19,7 @@
 |---|---|---|---|---|
 | T-00 | تهيئة التطبيق: الاسم، الـbrief، الخطة، البطاقات | - | كل الملفات (لقطة تأسيس) | 1 |
 | T-01 | الهيكل: الدرج، الثيم، RTL، الإعدادات والتخزين | T-00 | lib/app.dart, lib/main.dart, lib/ui/**, lib/data/settings.dart, test/shell_test.dart | 2 |
-| T-02 | الوصول إلى GitHub: التوكن الآمن، الناقل، GraphQL/REST | T-01 | lib/data/github/**, lib/data/secure_token.dart, lib/domain/github/**, lib/features/settings/**, lib/ui/strings.dart, pubspec.yaml | 2 |
+| T-02 | الوصول إلى GitHub: التوكن الآمن، الناقل، GraphQL/REST | T-01 | lib/data/github/**, lib/data/secure_token.dart, lib/domain/github/**, lib/features/settings/**, lib/ui/strings.dart, lib/ui/shell.dart, lib/data/settings.dart, pubspec.yaml, test/github/**, test/shell_test.dart, test/strings_test.dart | 2 |
 | T-03 | المهام: قراءة البطاقات والدفتر، الحالات المؤكدة والمستنتجة | T-02 | lib/features/tasks/**, lib/domain/ops/**, test/ops_*.dart | 2 |
 | T-04 | المقاعد والـhandoff: خريطة المقعد، نص الاستئناف، النسخ والفتح | T-03 | lib/features/seats/**, lib/domain/handoff/**, test/handoff_*.dart | 2 |
 | T-05 | الـCI والبناءات: التشغيلات، السجلات، الـartifacts والتثبيت | T-02 | lib/features/ci/**, lib/data/actions/**, test/ci_*.dart | 2 |

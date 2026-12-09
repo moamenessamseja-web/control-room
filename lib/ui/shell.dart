@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 
+import '../data/github/github_client.dart';
+import '../data/secure_token.dart';
 import '../data/settings.dart';
+import '../features/settings/settings_page.dart';
 import 'destinations.dart';
 import 'pages/placeholder_page.dart';
 import 'strings.dart';
@@ -17,12 +20,14 @@ class AppShell extends StatefulWidget {
 }
 
 class _AppShellState extends State<AppShell> {
-  /// The three fast destinations; the bottom bar is shown only while one of them is open.
   static const List<AppDestination> _fast = [
     AppDestination.inbox,
     AppDestination.tasks,
     AppDestination.ci,
   ];
+
+  final SecureTokenStore _tokenStore = SecureTokenStore();
+  late final GitHubClient _githubClient = GitHubClient(tokenStore: _tokenStore);
 
   AppDestination _current = AppDestination.inbox;
 
@@ -30,10 +35,14 @@ class _AppShellState extends State<AppShell> {
     if (fromDrawer) {
       Navigator.of(context).pop();
     }
-    if (destination == _current) {
-      return;
-    }
+    if (destination == _current) return;
     setState(() => _current = destination);
+  }
+
+  @override
+  void dispose() {
+    _githubClient.close();
+    super.dispose();
   }
 
   @override
@@ -89,7 +98,9 @@ class _AppShellState extends State<AppShell> {
           ),
         ],
       ),
-      body: PlaceholderPage(destination: _current),
+      body: _current == AppDestination.settings
+          ? SettingsPage(tokenStore: _tokenStore, client: _githubClient)
+          : PlaceholderPage(destination: _current),
       bottomNavigationBar: bottomIndex < 0
           ? null
           : NavigationBar(
