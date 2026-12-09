@@ -62,7 +62,7 @@ void main() {
     );
 
     await tester.pumpWidget(MaterialApp(
-      home: SettingsPage(tokenStore: store, client: client),
+      home: Scaffold(body: SettingsPage(tokenStore: store, client: client)),
     ));
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField), 'github_pat_example_secret');
@@ -93,7 +93,7 @@ void main() {
     );
 
     await tester.pumpWidget(MaterialApp(
-      home: SettingsPage(tokenStore: store, client: client),
+      home: Scaffold(body: SettingsPage(tokenStore: store, client: client)),
     ));
     await tester.pumpAndSettle();
     await tester.tap(find.text('اختبر الاتصال'));
