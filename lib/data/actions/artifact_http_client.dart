@@ -40,7 +40,9 @@ class HttpArtifactHttpClient implements ArtifactHttpClient {
     Uri uri, {
     Map<String, String> headers = const {},
   }) async {
-    final request = http.Request('GET', uri)..headers.addAll(headers);
+    final request = http.Request('GET', uri)
+      ..followRedirects = false
+      ..headers.addAll(headers);
     final streamed = await _client.send(request);
     final response = await http.Response.fromStream(streamed);
     final location = response.headers['location'];
