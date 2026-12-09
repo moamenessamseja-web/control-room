@@ -29,7 +29,7 @@
 - PR #6 implemented local anonymous seat mappings and evidence-only handoff composition, copy/open/manual fallback, task-card opening and local acknowledgement.
 - PR #7 integrated T-04 onto main as `fc851ac8cd99df57237b17263cb63b20e38545dd`.
 - Ops passed; Build APK failed during Analyze due to the unused `_defaultBranch` field. Its intended use is escaped in the task-card URL string, so the bug also affects opening the card.
-- Required next action: separate T-04 fix PR, correcting default-branch interpolation and adding a focused regression test; then require a green APK build. T-04 is not yet CI-verified on main and not device-verified.
+- Follow-up PR #8 is open on `agent/seatD/T-04` to correct default-branch interpolation and add a pure-Dart regression test. Latest card metadata commit: `e5ec84acde83a6d064bf9c058e3c866f985b701c`; CI runs are not yet visible. T-04 remains not CI-verified on main and not device-verified.
 
 ## Active task: T-05 — CI & Build Center
 - Branch: `agent/seatC/T-05`, created from main after T-04 merge.
