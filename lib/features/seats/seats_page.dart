@@ -66,7 +66,7 @@ class _SeatsPageState extends State<SeatsPage> {
     try {
       final store = await PrefsStorage.open();
       if (store == null) {
-        throw StateError('Local preferences are unavailable on this device.');
+        throw StateError(S.seatStorageUnavailable);
       }
       final registry = SeatRegistry(store);
       await registry.load();
@@ -132,7 +132,7 @@ class _SeatsPageState extends State<SeatsPage> {
               controller: link,
               decoration: InputDecoration(
                 labelText: S.seatLaunchUri,
-                helperText: 'https://… أو app-specific://…',
+                helperText: S.seatLaunchUriHelp,
               ),
               keyboardType: TextInputType.url,
               textDirection: TextDirection.ltr,
@@ -318,7 +318,7 @@ class _SeatsPageState extends State<SeatsPage> {
         if (registry == null)
           _registryLoading
               ? const Center(child: CircularProgressIndicator())
-              : Text(_error ?? 'Local seat storage is unavailable.')
+              : Text(_error ?? S.seatStorageUnavailable)
         else
           for (final seat in registry.seats)
             Card(
