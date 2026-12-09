@@ -68,6 +68,7 @@ class S {
   static String get openSeat => _t('openSeat');
   static String get noSeatLink => _t('noSeatLink');
   static String get seatOpenFailed => _t('seatOpenFailed');
+  static String get seatOpened => _t('seatOpened');
   static String get openTaskCard => _t('openTaskCard');
   static String get acknowledgeHandoff => _t('acknowledgeHandoff');
   static String get handoffAcknowledged => _t('handoffAcknowledged');
@@ -170,6 +171,7 @@ class S {
     'openSeat': ['فتح المقعد', 'Open seat'],
     'noSeatLink': ['لا يوجد رابط مسجل لهذا المقعد. انسخ النص ثم افتح التطبيق يدويًا.', 'No launch link is registered for this seat. Copy the prompt, then open the app manually.'],
     'seatOpenFailed': ['تعذر فتح الرابط. يمكنك نسخه وفتحه يدويًا.', 'The link could not be opened. Copy it and open it manually.'],
+    'seatOpened': ['تم فتح وجهة المقعد بواسطة النظام.', 'The system opened the seat destination.'],
     'openTaskCard': ['فتح بطاقة المهمة', 'Open task card'],
     'acknowledgeHandoff': ['تم', 'Done'],
     'handoffAcknowledged': ['تم تأكيد التسليم محليًا على هذا الجهاز.', 'Handoff acknowledged locally on this device.'],
