@@ -101,6 +101,7 @@ class CiController extends ChangeNotifier {
     if (name == null || name.trim().isEmpty) {
       _error = CiErrorKind.noRepository;
       _snapshot = null;
+      _warning = null;
       notifyListeners();
       return;
     }
@@ -130,6 +131,7 @@ class CiController extends ChangeNotifier {
       await _cache.write(_refreshKey(repository), _now().toUtc().toIso8601String());
     } catch (error) {
       _error = CiErrorKind.of(error);
+      _warning = _snapshot == null ? null : 'refresh_failed';
     } finally {
       _loading = false;
       notifyListeners();
