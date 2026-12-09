@@ -1,9 +1,10 @@
+import 'package:control_room/data/storage.dart';
 import 'package:control_room/features/seats/seat_registry.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  test('keeps the canonical anonymous seat ids and persists local mappings', () async {
-    final store = MemorySeatRegistryStore();
+  test('keeps anonymous seat ids and persists local mappings', () async {
+    final store = MemoryStorage();
     final registry = SeatRegistry(store);
     await registry.load();
 
@@ -25,12 +26,15 @@ void main() {
     expect(seatB.label, 'My selected app');
     expect(seatB.launchUri, 'https://example.com/app');
     expect(restored.isAcknowledged('T-04'), isTrue);
-    expect(store.value, contains('"version":1'));
+    expect(store.values[SeatRegistry.storageKey], contains('"version":1'));
   });
 
   test('ignores unknown seats and invalid persisted acknowledgement ids', () async {
-    final store = MemorySeatRegistryStore()
-      ..value = '{"version":1,"seats":[{"id":"seatZ","label":"bad","launchUri":"https://example.com"}],"acknowledgedTasks":["not-a-task"]}';
+    final store = MemoryStorage();
+    await store.write(
+      SeatRegistry.storageKey,
+      '{"version":1,"seats":[{"id":"seatZ","label":"bad","launchUri":"https://example.com"}],"acknowledgedTasks":["not-a-task"]}',
+    );
     final registry = SeatRegistry(store);
     await registry.load();
 
@@ -40,7 +44,7 @@ void main() {
   });
 
   test('rejects an invalid link and never accepts an unknown seat id', () async {
-    final registry = SeatRegistry(MemorySeatRegistryStore());
+    final registry = SeatRegistry(MemoryStorage());
     await registry.load();
 
     await expectLater(
@@ -62,11 +66,11 @@ void main() {
   });
 
   test('does not persist an acknowledgement before validating its task id', () async {
-    final store = MemorySeatRegistryStore();
+    final store = MemoryStorage();
     final registry = SeatRegistry(store);
     await registry.load();
 
     await expectLater(registry.acknowledge('T-4'), throwsArgumentError);
-    expect(store.value, isNull);
+    expect(store.values.containsKey(SeatRegistry.storageKey), isFalse);
   });
 }
