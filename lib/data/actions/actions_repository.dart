@@ -100,7 +100,7 @@ class ActionsRepository {
   /// Permission, rate-limit and not-found answers are never hidden behind old data.
   bool _isRecoverableOffline(Object error) {
     if (error is GitHubApiException) return error.statusCode == 0;
-    return error is FormatException;
+    return false;
   }
 
   Future<CiRunsSnapshot> _fetchRuns(String repository) async {
