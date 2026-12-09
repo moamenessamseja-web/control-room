@@ -75,6 +75,8 @@ class S {
   static String get editSeat => _t('editSeat');
   static String get seatLabel => _t('seatLabel');
   static String get seatLaunchUri => _t('seatLaunchUri');
+  static String get seatLaunchUriHelp => _t('seatLaunchUriHelp');
+  static String get seatStorageUnavailable => _t('seatStorageUnavailable');
   static String get save => _t('save');
   static String get cancel => _t('cancel');
   static String get seatSaved => _t('seatSaved');
@@ -178,6 +180,8 @@ class S {
     'editSeat': ['إعداد المقعد', 'Configure seat'],
     'seatLabel': ['اسم عرض محلي', 'Local display label'],
     'seatLaunchUri': ['رابط التطبيق أو الـdeep link', 'App link or deep link'],
+    'seatLaunchUriHelp': ['رابط https أو رابط فتح خاص بالتطبيق مثل app-name://…', 'An https URL or an app-specific link such as app-name://…'],
+    'seatStorageUnavailable': ['التخزين المحلي للمقاعد غير متاح على هذا الجهاز.', 'Local seat storage is unavailable on this device.'],
     'save': ['حفظ', 'Save'],
     'cancel': ['إلغاء', 'Cancel'],
     'seatSaved': ['تم حفظ إعداد المقعد على هذا الجهاز.', 'Seat settings saved on this device.'],
