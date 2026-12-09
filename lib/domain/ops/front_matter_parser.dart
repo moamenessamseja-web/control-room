@@ -23,7 +23,13 @@ class FrontMatterParser {
       throw const FormatException('Task card requires non-empty id and title.');
     }
     final lines = const LineSplitter().convert(document);
-    final closing = lines.indexWhere((line) => line.trim() == '---', start: 1);
+    var closing = -1;
+    for (var index = 1; index < lines.length; index++) {
+      if (lines[index].trim() == '---') {
+        closing = index;
+        break;
+      }
+    }
     final body = closing < 0 ? '' : lines.skip(closing + 1).join('\n').trim();
     return TaskCard(
       id: id,
