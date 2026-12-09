@@ -43,16 +43,16 @@ void main() {
     final registry = SeatRegistry(MemorySeatRegistryStore());
     await registry.load();
 
-    expect(
-      () => registry.configure(
+    await expectLater(
+      registry.configure(
         seatId: 'seatA',
         label: 'Unsafe',
         launchUri: 'javascript:alert(1)',
       ),
       throwsArgumentError,
     );
-    expect(
-      () => registry.configure(
+    await expectLater(
+      registry.configure(
         seatId: 'seatZ',
         label: 'Unknown',
         launchUri: 'https://example.com',
@@ -66,7 +66,7 @@ void main() {
     final registry = SeatRegistry(store);
     await registry.load();
 
-    expect(() => registry.acknowledge('T-4'), throwsArgumentError);
+    await expectLater(registry.acknowledge('T-4'), throwsArgumentError);
     expect(store.value, isNull);
   });
 }
