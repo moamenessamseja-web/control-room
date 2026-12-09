@@ -99,7 +99,10 @@ class ActionsRepository {
   /// True when the failure is a lost connection and the cached copy is still useful.
   /// Permission, rate-limit and not-found answers are never hidden behind old data.
   bool _isRecoverableOffline(Object error) {
-    if (error is GitHubApiException) return error.statusCode == 0;
+    if (error is GitHubApiException) {
+      return error.statusCode == 0 &&
+          error.message.startsWith('Could not reach GitHub.');
+    }
     return false;
   }
 
