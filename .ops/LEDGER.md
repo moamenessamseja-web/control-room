@@ -5,13 +5,14 @@ Read the READY table, paste one task to a seat, merge the PR, and the next row a
 
 | ready | in progress | waiting | blocked | done |
 |---|---|---|---|---|
-| 1 | 0 | 6 | 0 | 2 |
+| 2 | 0 | 4 | 0 | 3 |
 
 ## READY - next task to run
 
 | Task | Title | Seat | Lane | Depends on |
 |---|---|---|---|---|
-| T-02 | الوصول إلى GitHub — التوكن الآمن، الناقل، GraphQL وREST | any | lib/data/github, lib/data/secure_token.dart, lib/domain/github, lib/features/settings, lib/ui/strings.dart, pubspec.yaml, test/github | T-01 |
+| T-03 | المهام — قراءة البطاقات والدفتر وحالات مؤكدة ومستنتجة | any | lib/features/tasks, lib/domain/ops, test/ops | T-02 |
+| T-05 | الـCI والبناءات — التشغيلات والسجلات والـAPK والتثبيت | any | lib/features/ci, lib/data/actions, test/ci | T-02 |
 
 ## IN PROGRESS - a seat is on it (resume hint = where it stopped)
 
@@ -21,11 +22,9 @@ _Nothing in progress._
 
 | Task | Title | Note |
 |---|---|---|
-| T-03 | المهام — قراءة البطاقات والدفتر وحالات مؤكدة ومستنتجة | waiting on T-02 |
 | T-04 | المقاعد والـhandoff — خريطة المقعد ونص الاستئناف والنسخ والفتح | waiting on T-03 |
-| T-05 | الـCI والبناءات — التشغيلات والسجلات والـAPK والتثبيت | waiting on T-02 |
 | T-06 | الصندوق والتنبيهات — ما يحتاج تدخلًا الآن، ومزامنة صادقة | waiting on T-03, T-05 |
-| T-07 | المستودعات وPRs والنشاط + الصقل | waiting on T-02, T-03 |
+| T-07 | المستودعات وPRs والنشاط + الصقل | waiting on T-03 |
 | T-08 | إصدار أول — نسخة، بناء APK، تثبيت وتجربة على الجهاز | waiting on T-04, T-05, T-06, T-07 |
 
 ## BLOCKED
@@ -38,6 +37,7 @@ _None._
 |---|---|---|---|---|
 | T-00 | تهيئة تطبيق Control Room (الاسم، الـbrief، الخطة، البطاقات) | 1 | green | Ops 48294272268, Build APK 48294272200, Script check 48294271595 — كلها success على e17010d؛ tool self-test 32/32 محليًا؛ نسبة العربية ≥64% في كل ملف نصي |
 | T-01 | الهيكل — الدرج الجانبي، الثيم، RTL، الإعدادات والتخزين | 2 | green | Build APK 48296262909, Ops 48296262210, Script check 48296261591 — كلها success على 88a372b؛ أول محاولة سقطت من مسار استيراد نسبي أُصلح في نفس الـPR؛ الفحوصات المحلية: tool self-test 32/32 |
+| T-02 | الوصول إلى GitHub — التوكن الآمن، الناقل، GraphQL وREST | 3 | 48312716121 (success) | Analyzer + 28 tests + release APK build/upload + Ops + Script check + agent audit passed. app-release.apk 50 MB; SHA-256 6ee7c30feff8ae5939fd66c50058e61d6de4301768b31143de68e2124c770d8e. |
 
 ## SEATS - failover order (anonymous ids)
 
