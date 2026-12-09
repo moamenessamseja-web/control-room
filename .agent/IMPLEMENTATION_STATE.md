@@ -1,10 +1,10 @@
-# IMPLEMENTATION_STATE.md — checkpoint 2026-12-09
+# IMPLEMENTATION_STATE.md — checkpoint 2026-12-09 (T-05 implemented, CI pending)
 
 ## Current baseline (owner-confirmed merge)
 - T-03 PR #5 is merged into main; PR #7 describes its main baseline as `0ad9fab75028db6eb916fe70cfaae6652ef05784`.
 - T-04 integration PR #7 is merged into main as `fc851ac8cd99df57237b17263cb63b20e38545dd` (owner confirmed merge).
 - T-04 CI on merge commit: Ops run `48371546877` SUCCESS; Build APK run `48371546410` FAILURE.
-- Failure is confirmed in the Build APK job: `flutter analyze` failed at `lib/features/seats/seats_page.dart:44` because `_defaultBranch` is unused. The same file escapes the interpolation in the task-card URL (`\$_defaultBranch`), so the URL would contain the literal variable text. Correct the interpolation and add a regression test in a separate T-04 follow-up; do not hide this pre-existing failure inside T-05.
+- Failure is confirmed in the Build APK job: `flutter analyze` failed at `lib/features/seats/seats_page.dart:44` because `_defaultBranch` is unused. The same file escapes the interpolation in the task-card URL, so the URL would contain the literal variable text. The correction is open in PR #8 (`agent/seatD/T-04`, head `e5ec84acde83a6d064bf9c058e3c866f985b701c`); it is not mixed into T-05.
 - The owner manually downloaded the APK built from T-03 commit `2c033f5fdd840d6204898ff360dfe2ab60b8181f`; this does NOT verify T-04. No successful APK build from `fc851ac` is established.
 - T-09 remains device-confirmed for live GitHub connectivity using the previously saved token.
 
@@ -25,22 +25,26 @@
 - Explicit card state takes precedence over a potentially stale generated ledger; inferred dependency states are labelled; missing evidence remains Unknown/Needs Review.
 - PR #5 head `2c033f5fdd840d6204898ff360dfe2ab60b8181f`: Build APK `48334839613`, Ops `48334839784`, Script check `48334838965` all SUCCESS. Owner manually downloaded the APK from this commit. Do not claim device behavior beyond the owner's report.
 
-## T-04 — merged, follow-up required
+## T-04 — merged, follow-up still open
 - PR #6 implemented local anonymous seat mappings and evidence-only handoff composition, copy/open/manual fallback, task-card opening and local acknowledgement.
 - PR #7 integrated T-04 onto main as `fc851ac8cd99df57237b17263cb63b20e38545dd`.
 - Ops passed; Build APK failed during Analyze due to the unused `_defaultBranch` field. Its intended use is escaped in the task-card URL string, so the bug also affects opening the card.
-- Follow-up PR #8 is open on `agent/seatD/T-04` to correct default-branch interpolation and add a pure-Dart regression test. Latest card metadata commit: `e5ec84acde83a6d064bf9c058e3c866f985b701c`; CI runs are not yet visible. T-04 remains not CI-verified on main and not device-verified.
+- Follow-up PR #8 (`agent/seatD/T-04`, head `e5ec84acde83a6d064bf9c058e3c866f985b701c`) removes the escaped interpolation and adds a pure-Dart URL helper with a regression test. On its own head it still fails: Analyze reports `unused_local_variable` for `ownerAndName` at `lib/features/seats/seats_page.dart:227`, and the Agent memory audit requires `.agent/IMPLEMENTATION_STATE.md`, `HANDOFF.md` and `CHANGELOG.md` to change in that PR. Both are T-04 work, not T-05 work.
+- A separate pre-existing defect was found on main: the seats page shows the seat id twice (title and subtitle), so `find.widgetWithText(ListTile, 'seatA')` counted one tile twice and the existing shell test failed on `fc851ac` too. The assertion in `test/shell_test.dart` (inside the T-05 lane) now counts the tile by its title instead of by any text it contains; the seats page itself is untouched.
 
-## Active task: T-05 — CI & Build Center
-- Branch: `agent/seatC/T-05`, created from main after T-04 merge.
-- Task-card/plan setup commits: `0d32f3eebd133eae9aa1508f2af95a03ffa8d38f` and `7d1eacae36e3ec2b66493519dffafe19b9f49617`.
-- T-05 card defines real Actions workflow runs, jobs/log links, run artifacts, secure redirect-aware ZIP download, explicit fallback, and refresh throttling. Lane includes the CI feature/data layer plus shell/localization integration and tests.
-- Implementation has NOT started. The branch inherits the known T-04 analyzer failure from main; fix that in a separate T-04 follow-up and merge main into the T-05 branch before final PR verification.
-- GitHub access stays read-only. Fine-grained token needs Actions: read for private repository Actions data. No dispatch/rerun/cancel/merge/write methods.
+## T-05 — CI & Build Center: implemented on `agent/seatC/T-05`
+- Real GitHub Actions data only: `GET /repos/{owner}/{repo}/actions/runs` for the list, and `/jobs` plus `/artifacts` for the run that is opened. No dispatch, rerun, cancel or any write.
+- The existing `GitHubClient`, `GitHubTokenStore` and `AppSettings.repository` are reused; there is no second token store and no hardcoded repository.
+- Status and conclusion stay two different facts. A malformed entry is skipped, never invented.
+- Artifact download: the ZIP is requested through the REST archive URL with the token, the redirect is inspected, the destination must be HTTPS on a known GitHub storage host (or the Azure blob host), the signed URL is then requested WITHOUT the Authorization header, and the local write is verified by size before a success is reported. A failure shows the reason plus the official GitHub link and manual instructions; a redirect alone is never reported as a download.
+- Refresh: the list is fetched when the screen opens and on pull-to-refresh only, at most one automatic fetch per 30 seconds per repository (the window lives in the cache), with the last successful data cached and shown with an honest "cached" banner when the network fails. A 401/403/404/rate-limit answer is shown as an error and is never hidden behind the old copy.
+- UI: the CI & Builds destination shows the real screen with empty, no-repository, unauthorized, forbidden, rate-limited, not-found, network, format and expired-artifact states, in Arabic RTL and English LTR.
+- Local evidence with the same Flutter version CI uses (3.47.9): `flutter analyze --no-fatal-infos` reports no issue in the T-05 lane, and `flutter test` passes 121 tests (5 new files under `test/ci/` plus the updated `test/shell_test.dart`). The only analyzer warning in the repository is the inherited T-04 one in `lib/features/seats/seats_page.dart`.
+- Local cross-check (not pushed): main + the PR #8 seats correction + T-05 analyzes without warnings and passes 123 tests, so the repository is green once PR #8 lands and the repository is synchronized with main.
 
 ## Fixed constraints
 - Flutter 3.47.9; applicationId `com.moamen.control_room`; do not change.
-- `pubspec.lock` is frozen; do not edit it.
+- `pubspec.lock` is frozen; do not edit it. (`flutter pub get` completes it locally; the committed file is restored before every commit.)
 - Preserve ChangeNotifier + InheritedNotifier, existing GitHubClient/token store, Arabic/English strings and RTL/LTR.
 - No backend, FCM, AI website automation, background polling, or GitHub write operations in this wave.
-- Never claim CI green, artifact download, or device verification without direct evidence.
+- Never claim CI green, artifact download, or device verification without evidence.

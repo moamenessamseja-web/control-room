@@ -12,7 +12,7 @@ Statuses: **Verified complete** · **Implemented, not yet verified** · **Partia
 | APK release build | Verified complete (CI) | PR #4 APK built and installed over prior app; signer continuity allowed update. |
 | Task cards and ledger (T-03) | Implemented, CI verified | PR #5 merged. Head `2c033f5fdd840d6204898ff360dfe2ab60b8181f` passed Build APK/Ops/Script; owner manually downloaded that APK. Device behavior beyond the owner's report is not verified. |
 | Seats and handoff (T-04) | Implemented, integration merged; build blocked | PR #7 merged as `fc851ac8cd99df57237b17263cb63b20e38545dd`; Ops passed, Build APK Analyze failed on unused `_defaultBranch`. Escaped interpolation also breaks task-card URL. Follow-up fix and green APK build required; not device-verified. |
-| CI and APK browser (T-05) | Not started | Task and lane prepared on `agent/seatC/T-05`; implementation not started. Depends on T-02. |
+| CI and APK browser (T-05) | Implemented, not yet verified | Implemented on `agent/seatC/T-05`: real Actions runs/jobs/artifacts, redirect-aware artifact download with a verified local write and an honest manual fallback, 30-second refresh throttle, cached data with a banner, Arabic/English states. Local: analyzer clean in the T-05 lane, 121 tests pass, and main + PR #8 + T-05 passes 123 tests. CI on the pull request and device behaviour on the owner's phone are still outstanding. |
 | Inbox and notifications (T-06) | Not started | Depends on T-03 and T-05. |
 | Repositories and activity (T-07) | Not started | Depends on T-02 and T-03. |
 
@@ -22,3 +22,6 @@ Statuses: **Verified complete** · **Implemented, not yet verified** · **Partia
 - 2026-12-09 — PR #4 squash-merged to main as `a1c26e29fb2c92b12a12e435f4716f48539235cd`.
 - 2026-12-09 — PR #5 T-03 head `2c033f5fdd840d6204898ff360dfe2ab60b8181f`: Build APK, Ops and Script check all SUCCESS (`48334839613` / `48334839784` / `48334838965`); owner manually downloaded the APK.
 - 2026-12-09 — T-04 PR #7 merge commit `fc851ac8cd99df57237b17263cb63b20e38545dd`: Ops `48371546877` SUCCESS; Build APK `48371546410` FAILURE at Analyze due unused field `_defaultBranch`. The escaped URL interpolation is the direct code defect.
+- 2026-12-09 — T-05 local verification with Flutter 3.47.9 (the version CI pins): `flutter analyze --no-fatal-infos` reports no issue in the T-05 lane and `flutter test` passes 121 tests. The only analyzer warning in the repository is the inherited T-04 one in `lib/features/seats/seats_page.dart`.
+- 2026-12-09 — T-05 cross-check (local only, not pushed): main + the PR #8 seats correction + T-05 analyzes without warnings and passes 123 tests, so the repository is expected to turn green once PR #8 lands and main is synchronized.
+- 2026-12-09 — pre-existing main defect confirmed: the shell test `a drawer destination opens its page and closes the drawer` already fails on `fc851ac` because the seats tile shows its id twice; the assertion was made precise inside the T-05 lane instead of the seats page being touched.

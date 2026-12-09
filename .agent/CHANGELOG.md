@@ -1,6 +1,8 @@
-# Changelog — completed implementation only
+# Changelog — implemented changes and the evidence that exists
 
 ## 2026-12-09
+- T-05 implemented on `agent/seatC/T-05` (pull request open, CI runs on the pull request): the CI & Builds destination shows the real GitHub Actions runs of the selected repository, their jobs and artifacts, downloads a non-expired artifact through a redirect-aware flow that never forwards `Authorization` to the storage host, verifies the local write before reporting success, and offers the official GitHub link with manual instructions on failure. Refresh happens on screen entry and on pull-to-refresh only, at most one list fetch per 30 seconds per repository. Local evidence with the CI Flutter version (3.47.9): analyzer clean in the T-05 lane and 121 tests passing; main + the PR #8 T-04 correction + T-05 analyzes without warnings and passes 123 tests. Not device-verified: the owner still has to install the APK and confirm a real run list and a real download.
+- T-04 pre-existing defect found on main: the seats page repeats the seat id in the tile title and subtitle, so the existing shell assertion counted one tile twice and already failed on `fc851ac`. The assertion inside the T-05 lane now counts the tile by its title; the seats page is untouched.
 - T-02 merged in PR #3; secure token storage, GitHub read client, settings and tests passed CI. Device connectivity later confirmed after T-09.
 - T-09 merged in PR #4 as `a1c26e29fb2c92b12a12e435f4716f48539235cd`; INTERNET permission injected into generated Android manifest. CI #18/#22/#23 green; owner confirmed GitHub connection on device.
 - T-03 merged in PR #5. Head `2c033f5fdd840d6204898ff360dfe2ab60b8181f`: Build APK, Ops and Script check all passed; owner manually downloaded the APK.

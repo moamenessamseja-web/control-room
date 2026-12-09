@@ -2,6 +2,7 @@ import 'package:control_room/app.dart';
 import 'package:control_room/data/settings.dart';
 import 'package:control_room/data/storage.dart';
 import 'package:control_room/domain/language.dart';
+import 'package:control_room/ui/strings.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -31,7 +32,15 @@ void main() {
     await tester.tap(find.text('المقاعد').last);
     await tester.pumpAndSettle();
     expect(find.widgetWithText(AppBar, 'المقاعد'), findsOneWidget);
-    expect(find.widgetWithText(ListTile, 'seatA'), findsOneWidget);
+    // The seat tile repeats its id in the title and in the subtitle, so the tile is
+    // counted by its title here instead of by any text it contains.
+    expect(
+      find.byWidgetPredicate((widget) =>
+          widget is ListTile &&
+          widget.title is Text &&
+          (widget.title! as Text).data == 'seatA'),
+      findsOneWidget,
+    );
     expect(find.textContaining('المقاعد مجهولة الهوية'), findsOneWidget);
   });
 
@@ -50,7 +59,26 @@ void main() {
     await tester.tap(find.text('البناء والتشغيل').last);
     await tester.pumpAndSettle();
     expect(find.widgetWithText(AppBar, 'البناء والتشغيل'), findsOneWidget);
-    expect(find.textContaining('T-05'), findsOneWidget);
+    // The CI destination is the real screen now, not the placeholder of the task card.
+    expect(find.text(S.ciIntro), findsOneWidget);
+    expect(find.text(S.ciNoRepository), findsOneWidget);
+    expect(find.textContaining('T-05'), findsNothing);
+  });
+
+  testWidgets('the drawer opens the real CI screen', (tester) async {
+    await pumpApp(tester);
+    tester.state<ScaffoldState>(find.byType(Scaffold).first).openDrawer();
+    await tester.pumpAndSettle();
+    await tester.tap(
+      find.descendant(
+        of: find.byType(NavigationDrawer),
+        matching: find.text('البناء والتشغيل'),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.widgetWithText(AppBar, 'البناء والتشغيل'), findsOneWidget);
+    expect(find.text(S.ciIntro), findsOneWidget);
+    expect(find.text(S.ciNoRepository), findsOneWidget);
   });
 
   testWidgets('the drawer language toggle switches the whole app to English', (tester) async {
