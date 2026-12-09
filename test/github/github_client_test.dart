@@ -186,7 +186,7 @@ void main() {
     test('rejects absolute URLs before transport', () async {
       final transport = FakeTransport(_response(200, '{}'));
       final client = GitHubClient(tokenStore: FakeTokenStore(), transport: transport);
-      expect(() => client.getRest('https://example.com/user'), throwsArgumentError);
+      await expectLater(client.getRest('https://example.com/user'), throwsArgumentError);
       expect(transport.uri, isNull);
     });
   });
