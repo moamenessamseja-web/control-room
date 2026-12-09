@@ -110,7 +110,14 @@ class ArtifactDownloader {
       );
     }
     final archive = artifact.archiveDownloadUrl;
-    if (archive == null || archive.host != 'api.github.com') {
+    final expectedArchivePath =
+        '/repos/' + repository + '/actions/artifacts/' + artifact.id.toString() + '/zip';
+    if (archive == null ||
+        archive.scheme != 'https' ||
+        archive.host != 'api.github.com' ||
+        archive.userInfo.isNotEmpty ||
+        archive.port != 443 ||
+        archive.path != expectedArchivePath) {
       return ArtifactDownloadOutcome(
         success: false,
         failure: 'invalid_url',
@@ -194,8 +201,22 @@ class ArtifactDownloader {
         manualUrl: manualUrl,
       );
     }
+    if (!_looksLikeZip(bytes)) {
+      return ArtifactDownloadOutcome(
+        success: false,
+        failure: 'invalid_archive',
+        manualUrl: manualUrl,
+      );
+    }
+    if (artifact.sizeInBytes > 0 && bytes.length != artifact.sizeInBytes) {
+      return ArtifactDownloadOutcome(
+        success: false,
+        failure: 'size_mismatch',
+        manualUrl: manualUrl,
+      );
+    }
 
-    final fileName = _safeFileName(artifact.name) + '.zip';
+    final fileName = _safeFileName(artifact.name) + '-' + artifact.id.toString() + '.zip';
     String path;
     try {
       path = await _files.save(fileName, bytes);
@@ -222,11 +243,18 @@ class ArtifactDownloader {
     );
   }
 
+  bool _looksLikeZip(List<int> bytes) {
+    if (bytes.length < 4 || bytes[0] != 0x50 || bytes[1] != 0x4b) return false;
+    return (bytes[2] == 0x03 && bytes[3] == 0x04) ||
+        (bytes[2] == 0x05 && bytes[3] == 0x06) ||
+        (bytes[2] == 0x07 && bytes[3] == 0x08);
+  }
+
   /// Only an https URL on a known GitHub storage host is followed.
   bool _isAllowedStorageHost(Uri? target) {
     if (target == null) return false;
     if (target.scheme != 'https') return false;
-    if (target.userInfo.isNotEmpty) return false;
+    if (target.userInfo.isNotEmpty || target.port != 443) return false;
     final host = target.host.toLowerCase();
     if (allowedStorageHosts.contains(host)) return true;
     return host.endsWith(_azureStorageSuffix);
