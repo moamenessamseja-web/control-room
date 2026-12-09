@@ -68,6 +68,7 @@ class TaskCard {
     required this.evidence,
     required this.resumeHint,
     required this.updated,
+    required this.body,
     required this.fields,
   });
 
@@ -85,6 +86,7 @@ class TaskCard {
   final String evidence;
   final String resumeHint;
   final String updated;
+  final String body;
   final Map<String, Object?> fields;
 
   TaskCardState get state => TaskCardState.parse(rawState);
