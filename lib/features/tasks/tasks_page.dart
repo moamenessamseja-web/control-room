@@ -35,7 +35,7 @@ class _TasksPageState extends State<TasksPage> {
   @override
   void initState() {
     super.initState();
-    if (widget.settings.repository != null) _load(forceRefresh: false);
+    if (widget.settings.repository != null) _load(forceRefresh: true);
   }
 
   @override
