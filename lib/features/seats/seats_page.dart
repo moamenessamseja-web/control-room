@@ -227,10 +227,14 @@ class _SeatsPageState extends State<SeatsPage> {
     final task = _selectedTask;
     final registry = _registry;
     if (task == null || registry == null) return;
-    await registry.acknowledge(task.id);
-    if (mounted) {
-      setState(() {});
-      _message(S.handoffAcknowledged);
+    try {
+      await registry.acknowledge(task.id);
+      if (mounted) {
+        setState(() {});
+        _message(S.handoffAcknowledged);
+      }
+    } catch (error) {
+      if (mounted) _message(error.toString());
     }
   }
 
@@ -290,6 +294,7 @@ class _SeatsPageState extends State<SeatsPage> {
                 .toList(),
             onChanged: (task) => setState(() {
               _selectedTask = task;
+              _nextSeat = '';
               _copied = false;
             }),
           ),
@@ -327,6 +332,7 @@ class _SeatsPageState extends State<SeatsPage> {
             value: _nextSeat.isEmpty ? null : _nextSeat,
             hint: Text(S.nextSeat),
             items: (registry?.seats ?? const <SeatConfig>[])
+                .where((seat) => seat.id != _selectedTask?.seat)
                 .map((seat) => DropdownMenuItem<String>(
                       value: seat.id,
                       child: Text('${seat.id} · ${seat.label}'),
