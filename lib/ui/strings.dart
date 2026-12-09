@@ -157,6 +157,8 @@ class S {
   static String get ciDownload => _t('ciDownload');
   static String get ciDownloading => _t('ciDownloading');
   static String get ciDownloadSucceeded => _t('ciDownloadSucceeded');
+  static String get ciShareDownloaded => _t('ciShareDownloaded');
+  static String get ciShareFailed => _t('ciShareFailed');
   static String get ciDownloadFailed => _t('ciDownloadFailed');
   static String get ciDownloadManualHint => _t('ciDownloadManualHint');
   static String get ciDownloadExpired => _t('ciDownloadExpired');
@@ -345,6 +347,8 @@ class S {
     'ciDownload': ['تنزيل', 'Download'],
     'ciDownloading': ['جارٍ التنزيل…', 'Downloading…'],
     'ciDownloadSucceeded': ['تم التنزيل: {path} ({size})', 'Downloaded: {path} ({size})'],
+    'ciShareDownloaded': ['فتح خيارات مشاركة الملف', 'Open sharing options'],
+    'ciShareFailed': ['تعذر فتح الملف للمشاركة. ما زال رابط GitHub الرسمي متاحًا.', 'Could not open the file for sharing. The official GitHub link is still available.'],
     'ciDownloadFailed': ['فشل التنزيل.', 'The download failed.'],
     'ciDownloadManualHint': [
       'افتح رابط GitHub الرسمي لتنزيل الملف يدويًا ثم ثبّته على الجهاز.',
