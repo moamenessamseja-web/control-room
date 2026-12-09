@@ -133,7 +133,7 @@ class S {
     'lane': ['نطاق الملفات', 'File lane'],
     'frozenPaths': ['المسارات المجمّدة', 'Frozen paths'],
     'pullRequest': ['طلب الدمج', 'Pull request'],
-    'commit': ['Commit', 'Commit'],
+    'commit': ['الالتزام', 'Commit'],
     'ciEvidence': ['حالة CI', 'CI status'],
     'evidence': ['الدليل', 'Evidence'],
     'resumeHint': ['نقطة الاستكمال', 'Resume hint'],
