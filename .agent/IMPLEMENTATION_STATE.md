@@ -48,3 +48,8 @@
 - Preserve ChangeNotifier + InheritedNotifier, existing GitHubClient/token store, Arabic/English strings and RTL/LTR.
 - No backend, FCM, AI website automation, background polling, or GitHub write operations in this wave.
 - Never claim device verification without direct owner evidence.
+
+## T-03 task-card / ledger reconciliation
+- T-03 implementation was already merged in PR #5; its task card incorrectly remained `in_progress` with empty evidence fields. PR #10 updates the card to `done` and records the original verified evidence, without changing application code.
+- Evidence: PR #5 merged as `0ad9fab75028db6eb916fe70cfaae6652ef05784`; head `2c033f5fdd840d6204898ff360dfe2ab60b8181f`; Ops `48334839784` SUCCESS; Script check `48334838965` SUCCESS; Build APK `48334839613` SUCCESS including Analyze, tests, APK build and artifact upload.
+- PR #10 task-card correction head `9b1778c81c17d7f8b4156b63f8fce69e60d046d5`. The PR memory audit requires all three handoff documents to be touched whenever a PR updates agent memory; this reconciliation is recorded here, in HANDOFF and CHANGELOG.
