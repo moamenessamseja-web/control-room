@@ -473,6 +473,10 @@ void main() {
         message: 'offline',
       )), CiErrorKind.network);
       expect(CiErrorKind.of(const GitHubApiException(
+        statusCode: 0,
+        message: 'Add a GitHub token before connecting.',
+      )), CiErrorKind.noToken);
+      expect(CiErrorKind.of(const GitHubApiException(
         statusCode: 401,
         message: 'bad token',
       )), CiErrorKind.unauthorized);
