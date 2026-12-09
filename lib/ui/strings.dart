@@ -56,6 +56,7 @@ class S {
   static String get evidence => _t('evidence');
   static String get resumeHint => _t('resumeHint');
   static String get updated => _t('updated');
+  static String get taskDescription => _t('taskDescription');
 
   // honest hints for the pages that arrive in later cards
   static String get hintInbox => _t('hintInbox');
@@ -137,6 +138,7 @@ class S {
     'evidence': ['الدليل', 'Evidence'],
     'resumeHint': ['نقطة الاستكمال', 'Resume hint'],
     'updated': ['آخر تحديث', 'Updated'],
+    'taskDescription': ['وصف المهمة ومعايير القبول', 'Task description and acceptance criteria'],
     'hintInbox': [
       'هنا يظهر ما يحتاج قرارك: تسليم مطلوب، بناء فاشل، أو مهمة بلا مقعد.',
       'Whatever needs your decision lands here: a handoff, a failed build, a card without a seat.',
