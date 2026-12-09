@@ -224,7 +224,6 @@ class _SeatsPageState extends State<SeatsPage> {
     final task = _selectedTask;
     final repository = _snapshot?.repository;
     if (task == null || repository == null) return;
-    final ownerAndName = repository.split('/');
     final path = task.id.replaceAll('/', '');
     final uri = taskCardUri(
       repository: repository,
