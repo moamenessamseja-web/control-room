@@ -7,5 +7,5 @@
 5. Active T-04 branch: `agent/seatB/T-04`, stacked directly on T-03 head `2c033f5fdd840d6204898ff360dfe2ab60b8181f`. Do not rebase it onto main while PR #5 remains open.
 6. T-04 adds local seat mapping, evidence-only handoff composition, copy/open/manual fallback, task-card opening and local acknowledgement. It reuses `KeyValueStorage`; `url_launcher: 6.3.2` is the only new dependency.
 7. T-04 lane includes `lib/features/seats`, `lib/domain/handoff`, `test/handoff`, `lib/ui/shell.dart`, `lib/ui/strings.dart`, `test/shell_test.dart`, `test/strings_test.dart`, and `pubspec.yaml`. Never touch `pubspec.lock`.
-8. T-04 PR #6 is open and ready for review against `agent/seatA/T-03` (head `ecb4109ae71d269ab56b6fd90c88de7516473fae`). No CI runs/statuses are visible yet for this head. Inspect the PR checks after GitHub starts them; do not merge.
+8. T-04 PR #6 is open and ready for review against `agent/seatA/T-03` (current branch head is shown on the PR page). No CI runs/statuses are visible yet for this head. Inspect the PR checks after GitHub starts them; do not merge.
 9. GitHub app access remains read-only; no remote mutation, dispatch or merge methods. Never expose the token.
