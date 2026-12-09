@@ -21,6 +21,17 @@ class _TokenStore implements GitHubTokenStore {
   Future<void> deleteToken() async {}
 }
 
+class _EmptyTokenStore implements GitHubTokenStore {
+  @override
+  Future<String?> readToken() async => null;
+
+  @override
+  Future<void> saveToken(String token) async {}
+
+  @override
+  Future<void> deleteToken() async {}
+}
+
 class _MemoryCache implements ActionsCache {
   final Map<String, String> values = <String, String>{};
 
@@ -290,6 +301,29 @@ void main() {
       await expectLater(
         repository.loadRuns('example/control-room', forceRefresh: true),
         throwsFormatException,
+      );
+    });
+
+    test('a missing token is not treated as an offline cache fallback', () async {
+      final cache = _MemoryCache();
+      final online = _PathTransport(<String, http.Response>{
+        '/actions/runs': _runsResponse(<Map<String, dynamic>>[_run(1)]),
+      });
+      await ActionsRepository(
+        client: GitHubClient(tokenStore: _TokenStore(), transport: online),
+        cache: cache,
+      ).loadRuns('example/control-room');
+
+      final repository = ActionsRepository(
+        client: GitHubClient(tokenStore: _EmptyTokenStore(), transport: _BrokenTransport()),
+        cache: cache,
+      );
+
+      await expectLater(
+        repository.loadRuns('example/control-room', forceRefresh: true),
+        throwsA(isA<GitHubApiException>()
+            .having((e) => e.statusCode, 'status', 0)
+            .having((e) => e.message, 'message', startsWith('Add a GitHub token'))),
       );
     });
 
