@@ -176,6 +176,7 @@ class S {
   static String get activityNoEvents => _t('activityNoEvents');
   static String get activityNoFailures => _t('activityNoFailures');
   static String get activityFailureLogMissing => _t('activityFailureLogMissing');
+  static String get activityStatus => _t('activityStatus');
   static String get activitySeat => _t('activitySeat');
   static String get activityDate => _t('activityDate');
   static String get activityResult => _t('activityResult');
@@ -568,6 +569,7 @@ class S {
     'activityNoEvents': ['لا توجد صفوف مهام في الدفتر.', 'The ledger contains no task rows.'],
     'activityNoFailures': ['لا توجد إخفاقات مسجلة.', 'No seat failures are recorded.'],
     'activityFailureLogMissing': ['ملف سجل الإخفاقات غير موجود على الفرع الافتراضي؛ هذا مصدر اختياري.', 'The failure log is absent from the default branch; this source is optional.'],
+    'activityStatus': ['الحالة', 'Status'],
     'activitySeat': ['المقعد', 'Seat'],
     'activityDate': ['التاريخ', 'Date'],
     'activityResult': ['النتيجة/الدليل', 'Result/evidence'],
