@@ -13,3 +13,9 @@
 - T-03 ledger-state reconciliation prepared in PR #10: corrected the stale task card from `in_progress` to `done`, populated PR/head/CI/evidence from PR #5 and its successful original CI. This is documentation-only; no application code changed. PR #10 head `9b1778c81c17d7f8b4156b63f8fce69e60d046d5`.
 
 - T-05 task-card ledger evidence corrected in `chore/reconcile-T05-ledger-evidence`: final PR #9 CI was green across Ops, Script check, Agent memory audit, Analyze, tests, APK build and artifact upload; post-merge main Ops and Build APK also passed. This removes stale text claiming the final build remained broken.
+
+
+## 2026-12-10
+- Prepared an architect-only contract update on `chore/sequence-T06-T07-contracts`: expanded T-06's lane for notification packages, Android feature injection, app startup and shared navigation/localization integration; strengthened acceptance criteria for silent baseline, durable deduplication and honest sync failures.
+- Serialized T-07 behind T-06 and expanded T-07's lane to include the shared navigation/shell/strings integration and dedicated activity tests.
+- Documentation/coordination only. No application code changed; no analyzer, test, APK, or device verification was performed.
