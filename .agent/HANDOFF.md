@@ -1,13 +1,12 @@
 # HANDOFF.md — 60-second start
 
-1. Read gateway `.agent/README.md`, Engineering in Charge skill, Flutter CI skill, then this repository's `AGENTS.md` and `.agent/README.md`.
-2. Current main includes PR #15 (T-07), merged as `4e254c9c65aed1fde6342831809aad9d62e7588e`; its final PR head was `e06605716485ce14b6bfaeaf3e7460bad842831f`.
-3. T-07 implementation is merged. Final PR-head CI: Ops `48566547531`, Script `48566546671`, Agent audit, Analyze, 197 tests, Release APK and upload all SUCCESS.
-4. Owner manually installed the T-07 APK. Do not assign a seat; owner explicitly deferred seat selection until the app is complete.
-5. T-07 card was stale (`in_progress`) after merge. Branch `chore/reconcile-T07-ledger` corrects it to `done` and records the final PR head, CI, merge SHA and manually installed APK evidence.
-6. The generated `ops-ledger` must not be edited manually. Ops run `48573138057` ran before the reconciliation branch was merged and therefore still showed T-07 IN PROGRESS / T-08 WAITING. After merging the reconciliation PR, wait for the new Ops run, then re-read `.ops/LEDGER.md` from `ops-ledger`.
-7. Do not start or delegate T-08 until the regenerated ledger explicitly lists T-08 as READY. T-08 requires a release version bump (`1.0.0+1` or higher), `docs/RELEASE.md`, successful Build APK artifact, and owner device report; do not claim device installation before the owner's report.
-8. T-07 features: repositories/branches/latest commits/open PRs, fresh PR-state details, activity from the generated ledger and optional seat-failure log, and READY kickoff handoff. App-side GitHub remains read-only; no polling or backend.
-9. Use `.agent/HTTP_ONLY.md` for agent-side GitHub branch/commit/PR delivery. Never expose tokens. Never merge without explicit owner authorization; owner has explicitly authorized merging PR #15 only.
-10. Preserve Flutter 3.47.9, applicationId `com.moamen.control_room`, frozen `pubspec.lock`, generated Android scaffold policy, Arabic/English and RTL/LTR.
-
+1. Read gateway `.agent/README.md`, Engineering in Charge skill, Flutter CI skill, then `AGENTS.md` and this repository's `.agent/README.md`.
+2. Main includes T-07 PR #15 (`4e254c9c65aed1fde6342831809aad9d62e7588e`) and T-07 card reconciliation PR #16 (`426112528f1b4cfab1e177db5c6be1b6e7195d05`).
+3. Verified `ops-ledger` after PR #16: T-07 DONE; T-08 READY. Ops run `48577318000` successfully regenerated/published the ledger.
+4. T-08 is active on `agent/T-08`, with no seat assigned per owner instruction. It bumps `pubspec.yaml` to `1.0.1+2`, adds `docs/RELEASE.md`, and adds a post-ledger release build job to `.github/workflows/ops.yml`.
+5. Important build ordering: PR Build APK is early validation only. The normal Build APK push run can race Ops. The canonical install artifact must be `android-apk-post-ledger`, produced by Ops job `release-apk` only after `needs: [ledger]` succeeds. This new job is not yet verified until a T-08 merge triggers it.
+6. Do not edit `.ops/LEDGER.md` manually. It is generated and published by the Ops reusable workflow.
+7. T-07 functionality is merged: repositories/branches/latest commits/open PRs, fresh PR state details, activity from ledger and optional failure log, and confirmed READY kickoff handoff.
+8. Preserve Flutter 3.47.9, applicationId `com.moamen.control_room`, fixed CI signing key, frozen `pubspec.lock`, generated Android scaffold policy, Arabic/English and RTL/LTR.
+9. App-side GitHub stays read-only; no backend, FCM, or AI website automation. Never expose tokens.
+10. Do not claim device verification. After T-08 merges, wait for Ops ledger success and the `android-apk-post-ledger` artifact; owner will test the merged APK and provide UX feedback.
