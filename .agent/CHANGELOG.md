@@ -1,5 +1,14 @@
 # CHANGELOG.md — implemented changes and evidence
 
+## 2026-12-10 — T-08 merged; post-ledger release artifact verified
+- PR #17 merged as `16af8bc23175da1c1d7b9a978581a9b6c243dfb7`; PR head `c657bb4a0837518abfde17b6bbbcd1802ee3ad4f`.
+- Version `1.0.1+2`; applicationId `com.moamen.control_room`; Flutter `3.47.9`; `pubspec.lock` unchanged.
+- PR CI: Ops Gate `48578995904`, Script `48578995138`, Agent Memory Audit, Analyze, 197 tests, PR APK build/upload all SUCCESS. PR artifact `16422026729` is early validation only.
+- Post-merge Ops run `48580081129`: ledger publication SUCCESS. Dependent `Release APK (after ledger)` job `149271216587` then passed Analyze, 197 tests, build and artifact upload.
+- Canonical artifact `android-apk-post-ledger` ID `16422436633`; archive 25,995,009 bytes; digest `sha256:eb743231e4123dbaac54d5ac11d394d22df5b3a824abf41b26d910fa9b467fc3`.
+- APK `app-release.apk`, 54 MB; SHA-256 `3e16b80b63dc0a88bece093f5035a27f270355c2acdd82113a431541995f8042`; signer SHA-256 `136966601854d1bd1397841d7d5ef10f1145bd8ac71c49f8ac6812857f136233`.
+- Owner device/UX validation remains pending; T-08 is intentionally IN PROGRESS.
+
 ## 2026-12-10 — T-08 release and deterministic post-ledger APK
 - T-07 PR #15 merged as `4e254c9c65aed1fde6342831809aad9d62e7588e`; its task-card reconciliation PR #16 merged as `426112528f1b4cfab1e177db5c6be1b6e7195d05`.
 - Post-merge Ops run `48577318000` published the generated ledger. Verified state: T-07 DONE; T-08 READY.
