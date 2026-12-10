@@ -41,6 +41,7 @@ PUT /repos/moamenessamseja-web/<REPO>/contents/<PATH>
   "sha":     "<sha from step 1 — required only when updating an existing file>"
 }
 ```
+One concern per commit. For several files in one commit, use the Git Data flow in step 4.
 
 ## 4. Write MULTIPLE files in one commit (Git Data API)
 ```
