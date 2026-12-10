@@ -13,14 +13,24 @@ class AppSettings extends ChangeNotifier {
 
   static const String languageKey = 'settings.language';
   static const String repositoryKey = 'settings.repository';
+  static const String notificationsKey = 'settings.notifications';
 
   final KeyValueStorage _storage;
   String _language;
   String? _repository;
+  bool _notificationsEnabled = true;
 
   String get language => _language;
 
   String? get repository => _repository;
+
+  /// The app preference for notifications. It is not the system permission: the app never asks
+  /// for the permission by itself, the owner does it with one tap.
+  bool get notificationsEnabled => _notificationsEnabled;
+
+  /// The storage the app opened at start-up. A feature that keeps something between sessions
+  /// uses this one, so the app never opens a second store.
+  KeyValueStorage get storage => _storage;
 
   bool get isArabic => _language != 'en';
 
@@ -32,6 +42,12 @@ class AppSettings extends ChangeNotifier {
     }
     final repo = await _storage.read(repositoryKey);
     _repository = (repo == null || repo.trim().isEmpty) ? null : repo.trim();
+    final notifications = await _storage.read(notificationsKey);
+    if (notifications == 'true') {
+      _notificationsEnabled = true;
+    } else if (notifications == 'false') {
+      _notificationsEnabled = false;
+    }
     AppLanguage.code = _language;
     notifyListeners();
   }
@@ -44,6 +60,16 @@ class AppSettings extends ChangeNotifier {
     AppLanguage.code = code;
     notifyListeners();
     await _storage.write(languageKey, code);
+  }
+
+  /// Turns the app preference for notifications on or off.
+  Future<void> setNotificationsEnabled(bool value) async {
+    if (value == _notificationsEnabled) {
+      return;
+    }
+    _notificationsEnabled = value;
+    notifyListeners();
+    await _storage.write(notificationsKey, value ? 'true' : 'false');
   }
 
   /// `owner/name`, or null to forget the selection.

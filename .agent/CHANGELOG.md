@@ -19,3 +19,9 @@
 - Prepared an architect-only contract update on `chore/sequence-T06-T07-contracts`: expanded T-06's lane for notification packages, Android feature injection, app startup and shared navigation/localization integration; strengthened acceptance criteria for silent baseline, durable deduplication and honest sync failures.
 - Serialized T-07 behind T-06 and expanded T-07's lane to include the shared navigation/shell/strings integration and dedicated activity tests.
 - Documentation/coordination only. No application code changed; no analyzer, test, APK, or device verification was performed.
+
+- T-06 implemented on `agent/seatA/T-06` from main `99f1c75`: a real Inbox screen wired into the shell, built from the task cards, the ops ledger, the Actions runs and the actual state of the pull requests, ordered by confirmed CI failure, owner decision and ready card without a seat.
+- T-06 notifications: `flutter_local_notifications` 17.2.4 and `timezone` 0.9.4 pinned, `notifications` added to `tool/android_features.txt`, the plugin behind an injectable backend, the app preference separated from the Android permission, and the permission asked for only on a tap.
+- T-06 deduplication: the first sync creates a silent baseline, the identity of every announced event is persisted across restarts, and a failed permission or a failing notification never fails the sync and never loses the event.
+- T-06 honesty: a cached copy is shown with the time of the last sync and never announces anything; 401/403/404/rate-limit and a missing token stay visible errors; the screen says what the app cannot know about a seat, a credit or a missing external update.
+- T-06 local evidence: Flutter 3.47.9 analyzer clean (no warnings or errors), 183 tests green, `tool/ci_android_selftest.sh` 39/39, and the Android injection verified against a real `flutter create` scaffold.

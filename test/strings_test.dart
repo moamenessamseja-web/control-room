@@ -23,6 +23,26 @@ void main() {
     expect(S.tasks, equals('المهام'));
   });
 
+  test('the inbox notification texts keep their placeholder in both languages', () {
+    const keys = <String>[
+      'inboxNotifyCiFailure',
+      'inboxNotifyOwnerDecision',
+      'inboxNotifyUnassignedCard',
+      'inboxCachedWarning',
+      'inboxLastSync',
+    ];
+    for (final key in keys) {
+      expect(S.table.containsKey(key), isTrue, reason: 'missing string: ' + key);
+      final placeholder = key == 'inboxCachedWarning' || key == 'inboxLastSync'
+          ? '{time}'
+          : '{title}';
+      expect(S.table[key]![0].contains(placeholder), isTrue,
+          reason: 'Arabic placeholder missing in ' + key);
+      expect(S.table[key]![1].contains(placeholder), isTrue,
+          reason: 'English placeholder missing in ' + key);
+    }
+  });
+
   test('getter keys and table keys cover each other', () {
     final src = File('lib/ui/strings.dart').readAsStringSync();
     final keys = RegExp(r"_t\('([^']+)'\)")
