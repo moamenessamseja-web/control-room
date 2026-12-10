@@ -1,5 +1,13 @@
 # CHANGELOG.md — implemented changes and evidence
 
+## 2026-12-10 — T-07 merge and task-card reconciliation
+- PR #15 (T-07) merged into main as `4e254c9c65aed1fde6342831809aad9d62e7588e`; final PR head `e06605716485ce14b6bfaeaf3e7460bad842831f`.
+- Final PR-head CI: Ops `48566547531` SUCCESS; Script `48566546671` SUCCESS; Agent memory audit, Flutter Analyze, all 197 tests, Release APK build and artifact upload SUCCESS (Build run `48566547410`).
+- Owner manually installed the T-07 APK. Artifact `android-apk` ID `16415997504`; applicationId `com.moamen.control_room`; app-release.apk 54 MB; SHA-256 `e196a0dd451ae8a8b0d60760e2020747fa4c3a0d9767500ec96f0300ff197298`; signer SHA-256 `136966601854d1bd1397841d7d5ef10f1145bd8ac71c49f8ac6812857f136233`.
+- Post-merge Ops run `48573138057` succeeded before this task-card correction was merged; it therefore correctly left T-07 IN PROGRESS and T-08 WAITING. This PR updates the source task card to `done` and records final evidence. The generated `ops-ledger` is not edited.
+- After this reconciliation PR merges, a fresh Ops run must regenerate the ledger. T-08 must not start until that generated ledger explicitly marks it READY.
+- No application code changed in this reconciliation PR. The owner manually installed the T-07 APK; T-08 still owns the release version bump, release notes, release APK artifact and owner device report.
+
 ## 2026-12-10 — T-07 implementation checkpoint (CI green)
 - Replaced `.agent/HTTP_ONLY.md` with an exact copy of the complete HTTP-only gateway profile supplied in the project sources; its Git blob SHA matches the source file.
 - T-07 adds repository/branch/commit/open-PR browsing, explicit pagination, live PR state details, and activity sourced from the generated ledger and optional seat-failure log.
