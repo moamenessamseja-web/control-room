@@ -25,3 +25,12 @@
 - T-06 deduplication: the first sync creates a silent baseline, the identity of every announced event is persisted across restarts, and a failed permission or a failing notification never fails the sync and never loses the event.
 - T-06 honesty: a cached copy is shown with the time of the last sync and never announces anything; 401/403/404/rate-limit and a missing token stay visible errors; the screen says what the app cannot know about a seat, a credit or a missing external update.
 - T-06 local evidence: Flutter 3.47.9 analyzer clean (no warnings or errors), 183 tests green, `tool/ci_android_selftest.sh` 39/39, and the Android injection verified against a real `flutter create` scaffold.
+
+
+## 2026-12-10 — T-06 merge and ledger reconciliation
+- PR #13 merged into main as `336f74fdfbb4ff34cae2d86b3421e14cbbd6c91b`; implementation head `357d9913823fef19efa6b7d854ee75211faba45d`.
+- PR-head CI: Ops `48533377048`, Script check `48533376248`, Build APK `48533377168` — all SUCCESS on the same head.
+- Post-merge main: Ops `48537040843` and Build APK `48537040761` — both SUCCESS on the merge commit.
+- Corrected T-06 front matter from `in_progress` to `done`, with PR/head/CI evidence. The generated LEDGER is not edited; the post-merge Ops run must regenerate it.
+- Owner confirmed APK download. Device verification of notification permission, delivery and deduplication after restart remains outstanding.
+- This PR is a documentation/state reconciliation only; no application code or tests changed.
