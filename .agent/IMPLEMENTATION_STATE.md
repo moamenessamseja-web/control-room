@@ -2,7 +2,7 @@
 
 ## 2026-12-10 — T-07 execution checkpoint
 - Verified current main baseline: `b874fb62f48c1475ad15245e976485365927e0ff` (PR #14 merged); the `ops-ledger` branch explicitly lists T-07 as READY and T-06 as DONE.
-- Created `agent/T-07` from that exact main commit. Current implementation commit before this checkpoint: `e3fe6ca703f15c7b684e2c364f8b2eb40e76e733`.
+- Created `agent/T-07` from that exact main commit. Current code head before this memory checkpoint: `fc3050cc29d90a718f1033270c044b3fdbe832f4`. The exact HTTP_ONLY file copy matches the supplied project file's Git blob SHA `c9069cce5d339304e6f32ba4ba128d771958268b`.
 - Replaced the abbreviated `.agent/HTTP_ONLY.md` with the complete API-only execution guide from the project source. The app's GitHub integration remains read-only; this guide governs agent-side branch/commit/PR delivery.
 - Implemented kickoff handoff for READY cards using the task body and acceptance criteria verbatim. IN PROGRESS still requires `resume_hint`; WAITING/BLOCKED/DONE cannot be handed off as kickoff.
 - Implemented repository overview (one GraphQL query for repo/default branch/branches/latest commits/open PRs), explicit branch and PR pagination, and a fresh PR-detail query that reports open/closed/merged state.
@@ -17,8 +17,8 @@
 - Post-merge main CI on merge commit `336f74fdfbb4ff34cae2d86b3421e14cbbd6c91b`: Ops `48537040843` SUCCESS; Build APK `48537040761` SUCCESS.
 - The owner confirmed downloading the APK. Do not infer notification behavior after reboot or claim that the permission/notification flow was device-tested.
 - Root cause of the stale ledger: PR #13 merged the T-06 card with `state: in_progress`. Ops correctly regenerated the ledger from that card, so T-07 remained waiting. This PR corrects the card's state and evidence; the ledger itself remains CI-generated and must not be edited.
-- After this reconciliation PR is merged, verify the regenerated `ops-ledger/.ops/LEDGER.md` shows T-06 DONE and T-07 READY. Only then route and start T-07 from the newest main.
-- Current verified main: `336f74fdfbb4ff34cae2d86b3421e14cbbd6c91b`.
+- Superseded: PR #14 is merged and the regenerated ledger now shows T-06 DONE and T-07 READY; T-07 has since started on its own branch.
+- Current verified main at T-07 branch creation: `b874fb62f48c1475ad15245e976485365927e0ff`.
 
 ## 2026-12-10 — T-06 Inbox & Notifications: implemented on `agent/seatA/T-06`
 - Baseline: main at `99f1c75919fc3213b5d82a3915947610e84e41ec` (PR #12 merged: the sequenced T-06/T-07 contracts). The LEDGER on `ops-ledger` lists T-06 as READY; the seat router proposed `seatA`.
@@ -82,7 +82,7 @@
 - Flutter 3.47.9; applicationId `com.moamen.control_room`.
 - `pubspec.lock` is frozen and untouched.
 - Preserve ChangeNotifier + InheritedNotifier, existing GitHubClient/token store, Arabic/English strings and RTL/LTR.
-- No backend, FCM, AI website automation, background polling, or GitHub write operations in this wave.
+- No backend, FCM, AI website automation, background polling, or app-side GitHub write operations in this wave. Agent-side repository delivery follows the HTTP_ONLY guide.
 - Never claim device verification without direct owner evidence.
 
 ## T-03 task-card / ledger reconciliation
@@ -101,4 +101,4 @@
 - Architect contract update is prepared on `chore/sequence-T06-T07-contracts`: T-06 now explicitly owns its notification dependencies/configuration and shared app integration paths; T-07 is serialized after T-06 because both need the shared navigation/shell/strings files.
 - Notification dependency versions are pinned in `pubspec.yaml` per `docs/RECIPES.md` (`flutter_local_notifications` 17.2.4, `timezone` 0.9.4). `pubspec.lock` remains frozen and must not be edited. Android remains generated in CI; enable the existing `notifications` injection through `tool/android_features.txt`.
 - T-06 must establish a silent first-sync baseline, deduplicate notification event IDs across restarts, and never make sync fail because notification permission/plugin delivery failed. No background service, FCM, or GitHub writes.
-- This is a contract/documentation change only. It is not implementation, not CI-verified, and not device-verified. Do not mark either task in progress until an actual coding seat owns the task branch.
+- This was the original contract checkpoint and is superseded by the T-07 execution checkpoint above. T-07 is active without an anonymous seat assignment, per the owner's sequencing decision.
