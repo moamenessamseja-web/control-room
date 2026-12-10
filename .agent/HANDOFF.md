@@ -11,4 +11,4 @@
 9. Local evidence with the CI Flutter version (3.47.9): analyzer without warnings or errors, 183 tests green, `tool/ci_android_selftest.sh` 39/39, and the Android injection checked against a real `flutter create` scaffold.
 10. The app's GitHub integration is read-only. Agent-side delivery uses `.agent/HTTP_ONLY.md` for branch/commit/PR through the authorized GitHub connection. Never expose a token; never merge or dispatch manually.
 11. Remaining device verification: confirm the Android permission prompt, one genuinely new notification, and no duplicate after restart or another sync. APK download is confirmed; these notification behaviors are not.
-12. T-07 is active on `agent/T-07` from main `b874fb62f48c1475ad15245e976485365927e0ff`; current code head before this memory checkpoint is `fc3050cc29d90a718f1033270c044b3fdbe832f4`. No seat has been assigned, by owner decision.
+12. T-07 is active on `agent/T-07` from main `b874fb62f48c1475ad15245e976485365927e0ff`; current code head before this memory checkpoint is `d5a5ccd80ae4d66621c5815b69d432f374c80b30`. No seat has been assigned, by owner decision.

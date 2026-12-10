@@ -145,6 +145,7 @@ class S {
   static String get reposNoRepository => _t('reposNoRepository');
   static String get reposLoad => _t('reposLoad');
   static String get reposDefaultBranch => _t('reposDefaultBranch');
+  static String get reposDescription => _t('reposDescription');
   static String get reposBranches => _t('reposBranches');
   static String get reposNoBranches => _t('reposNoBranches');
   static String get reposLoadMoreBranches => _t('reposLoadMoreBranches');

@@ -17,7 +17,7 @@ Statuses: **Verified complete** · **Implemented, not yet verified** · **Partia
 | Repositories and activity (T-07) | Implemented, not yet verified | Repository/default branch/branches/latest commits/open PRs from one GraphQL query; explicit pagination and fresh PR-state detail; activity from generated ledger + optional seat-failure log; bilingual screens wired into navigation. Fake-transport, kickoff and shell tests added; CI not yet run. |
 
 ## Verification log
-- 2026-12-10 — T-07 branch `agent/T-07`, code head `fc3050cc29d90a718f1033270c044b3fdbe832f4`: source review only; no local analyzer/tests or CI run yet. APK and device behavior not verified.
+- 2026-12-10 — T-07 branch `agent/T-07`, code head `d5a5ccd80ae4d66621c5815b69d432f374c80b30`: source review only; no local analyzer/tests or CI run yet. APK and device behavior not verified.
 - 2026-12-10 — T-06 on `agent/seatA/T-06`: local Flutter 3.47.9 analyzer without warnings or errors, 183 tests green, `tool/ci_android_selftest.sh` 39/39, and the Android injection checked against a real `flutter create` scaffold. The CI gates of the pull request are recorded on the task card.
 - 2026-12-09 — T-02 CI run `48312716121`: analyzer, tests, APK build/upload, Ops, Script and agent memory audit green.
 - 2026-12-09 — T-09 PR #4: Script check, Ops and Build APK green; owner device-confirmed GitHub connection.

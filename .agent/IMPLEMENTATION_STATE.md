@@ -2,7 +2,7 @@
 
 ## 2026-12-10 — T-07 execution checkpoint
 - Verified current main baseline: `b874fb62f48c1475ad15245e976485365927e0ff` (PR #14 merged); the `ops-ledger` branch explicitly lists T-07 as READY and T-06 as DONE.
-- Created `agent/T-07` from that exact main commit. Current code head before this memory checkpoint: `fc3050cc29d90a718f1033270c044b3fdbe832f4`. The exact HTTP_ONLY file copy matches the supplied project file's Git blob SHA `c9069cce5d339304e6f32ba4ba128d771958268b`.
+- Created `agent/T-07` from that exact main commit. Current code head before this memory checkpoint: `d5a5ccd80ae4d66621c5815b69d432f374c80b30`. The exact HTTP_ONLY file copy matches the supplied project file's Git blob SHA `c9069cce5d339304e6f32ba4ba128d771958268b`.
 - Replaced the abbreviated `.agent/HTTP_ONLY.md` with the complete API-only execution guide from the project source. The app's GitHub integration remains read-only; this guide governs agent-side branch/commit/PR delivery.
 - Implemented kickoff handoff for READY cards using the task body and acceptance criteria verbatim. IN PROGRESS still requires `resume_hint`; WAITING/BLOCKED/DONE cannot be handed off as kickoff.
 - Implemented repository overview (one GraphQL query for repo/default branch/branches/latest commits/open PRs), explicit branch and PR pagination, and a fresh PR-detail query that reports open/closed/merged state.
@@ -18,7 +18,7 @@
 - The owner confirmed downloading the APK. Do not infer notification behavior after reboot or claim that the permission/notification flow was device-tested.
 - Root cause of the stale ledger: PR #13 merged the T-06 card with `state: in_progress`. Ops correctly regenerated the ledger from that card, so T-07 remained waiting. This PR corrects the card's state and evidence; the ledger itself remains CI-generated and must not be edited.
 - Superseded: PR #14 is merged and the regenerated ledger now shows T-06 DONE and T-07 READY; T-07 has since started on its own branch.
-- Current verified main at T-07 branch creation: `b874fb62f48c1475ad15245e976485365927e0ff`.
+- Main at T-07 branch creation: `b874fb62f48c1475ad15245e976485365927e0ff`; this supersedes the earlier PR #13 checkpoint.
 
 ## 2026-12-10 — T-06 Inbox & Notifications: implemented on `agent/seatA/T-06`
 - Baseline: main at `99f1c75919fc3213b5d82a3915947610e84e41ec` (PR #12 merged: the sequenced T-06/T-07 contracts). The LEDGER on `ops-ledger` lists T-06 as READY; the seat router proposed `seatA`.
