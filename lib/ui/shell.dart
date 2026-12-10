@@ -13,7 +13,9 @@ import '../data/settings.dart';
 import '../data/sync/inbox_store.dart';
 import '../data/sync/pull_request_reader.dart';
 import '../domain/handoff/seat_launch.dart';
+import '../features/activity/activity_page.dart';
 import '../features/ci/ci_page.dart';
+import '../features/repos/repositories_page.dart';
 import '../features/inbox/inbox_caches.dart';
 import '../features/inbox/inbox_page.dart';
 import '../features/inbox/inbox_repository.dart';
@@ -202,7 +204,19 @@ class _AppShellState extends State<AppShell> {
                             );
                           },
                         )
-                      : PlaceholderPage(destination: _current),
+                      : _current == AppDestination.repositories
+                          ? RepositoriesPage(
+                              settings: widget.settings,
+                              client: _githubClient,
+                              links: _links,
+                            )
+                          : _current == AppDestination.activity
+                              ? ActivityPage(
+                                  settings: widget.settings,
+                                  client: _githubClient,
+                                  links: _links,
+                                )
+                              : PlaceholderPage(destination: _current),
       bottomNavigationBar: bottomIndex < 0
           ? null
           : NavigationBar(

@@ -103,6 +103,38 @@ void main() {
     expect(find.widgetWithText(AppBar, 'Inbox'), findsOneWidget);
   });
 
+  testWidgets('the drawer opens the real repositories screen', (tester) async {
+    await pumpApp(tester);
+    tester.state<ScaffoldState>(find.byType(Scaffold).first).openDrawer();
+    await tester.pumpAndSettle();
+    await tester.tap(
+      find.descendant(
+        of: find.byType(NavigationDrawer),
+        matching: find.text('المستودعات'),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.widgetWithText(AppBar, 'المستودعات'), findsOneWidget);
+    expect(find.text(S.reposIntro), findsOneWidget);
+    expect(find.text(S.reposNoRepository), findsOneWidget);
+  });
+
+  testWidgets('the drawer opens the real activity screen', (tester) async {
+    await pumpApp(tester);
+    tester.state<ScaffoldState>(find.byType(Scaffold).first).openDrawer();
+    await tester.pumpAndSettle();
+    await tester.tap(
+      find.descendant(
+        of: find.byType(NavigationDrawer),
+        matching: find.text('النشاط'),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.widgetWithText(AppBar, 'النشاط'), findsOneWidget);
+    expect(find.text(S.activityIntro), findsOneWidget);
+    expect(find.text(S.activityNoRepository), findsOneWidget);
+  });
+
   testWidgets('settings destination opens the GitHub token screen', (tester) async {
     await pumpApp(tester);
     tester.state<ScaffoldState>(find.byType(Scaffold).first).openDrawer();

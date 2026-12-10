@@ -60,7 +60,7 @@ class ActivityRepository {
 
     final events = <ActivityEvent>[
       ..._parseFailures(name, defaultBranch, contents[1] ?? ''),
-      ..._parseLedger(name, ledger, updated),
+      ..._parseLedger(name, defaultBranch, ledger, updated),
     ];
     return ActivitySnapshot(
       repository: name,
@@ -102,6 +102,7 @@ class ActivityRepository {
 
   List<ActivityEvent> _parseLedger(
     String repository,
+    String defaultBranch,
     String markdown,
     Map<String, String> updated,
   ) {
@@ -150,7 +151,7 @@ class ActivityRepository {
         result: resultParts.join(' · '),
         sourceUrl: Uri.https(
           'github.com',
-          '/$repository/blob/main/.ops/tasks/$taskId.md',
+          '/$repository/blob/$defaultBranch/.ops/tasks/$taskId.md',
         ),
         sourceLabel: source.toString(),
       ));

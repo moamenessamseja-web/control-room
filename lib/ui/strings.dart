@@ -139,6 +139,48 @@ class S {
   static String get hintActivity => _t('hintActivity');
   static String get hintSettings => _t('hintSettings');
 
+
+  // repositories
+  static String get reposIntro => _t('reposIntro');
+  static String get reposNoRepository => _t('reposNoRepository');
+  static String get reposLoad => _t('reposLoad');
+  static String get reposDefaultBranch => _t('reposDefaultBranch');
+  static String get reposBranches => _t('reposBranches');
+  static String get reposNoBranches => _t('reposNoBranches');
+  static String get reposLoadMoreBranches => _t('reposLoadMoreBranches');
+  static String get reposPullRequests => _t('reposPullRequests');
+  static String get reposNoPullRequests => _t('reposNoPullRequests');
+  static String get reposLoadMorePullRequests => _t('reposLoadMorePullRequests');
+  static String get reposBranchCommit => _t('reposBranchCommit');
+  static String get reposOpenOnGithub => _t('reposOpenOnGithub');
+  static String get reposDetailsLoading => _t('reposDetailsLoading');
+  static String get reposDetailsFailed => _t('reposDetailsFailed');
+  static String get reposAuthor => _t('reposAuthor');
+  static String get reposBase => _t('reposBase');
+  static String get reposHead => _t('reposHead');
+  static String get reposUpdated => _t('reposUpdated');
+  static String get reposDraft => _t('reposDraft');
+  static String get reposStateOpen => _t('reposStateOpen');
+  static String get reposStateClosed => _t('reposStateClosed');
+  static String get reposStateMerged => _t('reposStateMerged');
+  static String get reposStateUnknown => _t('reposStateUnknown');
+  static String get reposBadResponse => _t('reposBadResponse');
+  static String get reposUnknownError => _t('reposUnknownError');
+
+  // activity
+  static String get activityIntro => _t('activityIntro');
+  static String get activityNoRepository => _t('activityNoRepository');
+  static String get activityLoad => _t('activityLoad');
+  static String get activityLedger => _t('activityLedger');
+  static String get activitySeatFailures => _t('activitySeatFailures');
+  static String get activityNoEvents => _t('activityNoEvents');
+  static String get activityNoFailures => _t('activityNoFailures');
+  static String get activityFailureLogMissing => _t('activityFailureLogMissing');
+  static String get activitySeat => _t('activitySeat');
+  static String get activityDate => _t('activityDate');
+  static String get activityResult => _t('activityResult');
+  static String get activityOpenSource => _t('activityOpenSource');
+
   // GitHub settings
   static String get githubAccess => _t('githubAccess');
   static String get githubTokenExplanation => _t('githubTokenExplanation');
@@ -309,16 +351,16 @@ class S {
       'The anonymous seats and what each one opens. Added in task T-04.',
     ],
     'hintRepositories': [
-      'المستودعات والفروع والـPRs. تُضاف في المهمة T-07.',
-      'Repositories, branches and pull requests. Added in task T-07.',
+      'بيانات المستودع والفروع وآخر commits وطلبات الدمج المفتوحة.',
+      'Repository details, branches, recent commits and open pull requests.',
     ],
     'hintCi': [
       'تشغيلات البناء الفعلية والمخرجات وتنزيل حزمة الـAPK.',
       'The real build runs, their artifacts and the APK download.',
     ],
     'hintActivity': [
-      'الدفتر وسجل التسليمات. يُضاف في المهمة T-07.',
-      'The ledger and the handoff history. Added in task T-07.',
+      'حالات المهام من الدفتر المولّد وسجل إخفاق المقاعد.',
+      'Task states from the generated ledger and the seat-failure log.',
     ],
     'hintSettings': [
       'توكن GitHub والاتصال الآمن. أُضيف في المهمة T-02.',
@@ -491,5 +533,43 @@ class S {
     'inboxNotifyCiFailure': ['فشل البناء: {title}', 'The build failed: {title}'],
     'inboxNotifyOwnerDecision': ['يحتاج قرارك: {title}', 'It needs your decision: {title}'],
     'inboxNotifyUnassignedCard': ['بطاقة بلا مقعد: {title}', 'A card without a seat: {title}'],
+
+    'reposIntro': ['بيانات المستودع وفروعه وآخر commits وطلبات الدمج المفتوحة. التحميل محدود، والمزيد بطلبك.', 'Repository details, branches, recent commits and open pull requests. Pages are bounded; load more only when requested.'],
+    'reposNoRepository': ['لا يوجد مستودع محدد. أدخل owner/name ثم حمّل البيانات.', 'No repository selected. Enter owner/name and load its data.'],
+    'reposLoad': ['تحميل المستودع', 'Load repository'],
+    'reposDefaultBranch': ['الفرع الافتراضي', 'Default branch'],
+    'reposBranches': ['الفروع وآخر commit', 'Branches and latest commit'],
+    'reposNoBranches': ['لم تُرجع GitHub أي فروع.', 'GitHub returned no branches.'],
+    'reposLoadMoreBranches': ['تحميل فروع إضافية', 'Load more branches'],
+    'reposPullRequests': ['طلبات الدمج المفتوحة', 'Open pull requests'],
+    'reposNoPullRequests': ['لا توجد طلبات دمج مفتوحة.', 'There are no open pull requests.'],
+    'reposLoadMorePullRequests': ['تحميل طلبات إضافية', 'Load more pull requests'],
+    'reposBranchCommit': ['فتح آخر commit', 'Open latest commit'],
+    'reposOpenOnGithub': ['فتح على GitHub', 'Open on GitHub'],
+    'reposDetailsLoading': ['جارٍ قراءة الحالة الفعلية من GitHub…', 'Reading the current state from GitHub…'],
+    'reposDetailsFailed': ['تعذر قراءة تفاصيل طلب الدمج.', 'Could not read pull request details.'],
+    'reposAuthor': ['الكاتب', 'Author'],
+    'reposBase': ['فرع الأساس', 'Base branch'],
+    'reposHead': ['فرع المصدر', 'Head branch'],
+    'reposUpdated': ['آخر تحديث', 'Updated'],
+    'reposDraft': ['مسودة', 'Draft'],
+    'reposStateOpen': ['مفتوح', 'Open'],
+    'reposStateClosed': ['مغلق', 'Closed'],
+    'reposStateMerged': ['مدمج', 'Merged'],
+    'reposStateUnknown': ['حالة غير معروفة', 'Unknown state'],
+    'reposBadResponse': ['استجابة GitHub غير مكتملة أو مشوهة؛ لم تُعرض بيانات مفترضة.', 'GitHub returned incomplete or malformed data; no assumed values were shown.'],
+    'reposUnknownError': ['حدث خطأ غير متوقع أثناء قراءة المستودع.', 'An unexpected error occurred while reading the repository.'],
+    'activityIntro': ['سجل مصدره الدفتر المولّد وسجل إخفاق المقاعد. لا تُستنتج أحداث غير موجودة في المصدر.', 'A source-backed timeline from the generated ledger and seat-failure log. Events are never inferred beyond their source.'],
+    'activityNoRepository': ['لا يوجد مستودع محدد. أدخل owner/name ثم حمّل النشاط.', 'No repository selected. Enter owner/name and load activity.'],
+    'activityLoad': ['تحميل النشاط', 'Load activity'],
+    'activityLedger': ['حالة المهام من الدفتر', 'Task states from the ledger'],
+    'activitySeatFailures': ['سجل إخفاق المقاعد', 'Seat failure log'],
+    'activityNoEvents': ['لا توجد صفوف مهام في الدفتر.', 'The ledger contains no task rows.'],
+    'activityNoFailures': ['لا توجد إخفاقات مسجلة.', 'No seat failures are recorded.'],
+    'activityFailureLogMissing': ['ملف سجل الإخفاقات غير موجود على الفرع الافتراضي؛ هذا مصدر اختياري.', 'The failure log is absent from the default branch; this source is optional.'],
+    'activitySeat': ['المقعد', 'Seat'],
+    'activityDate': ['التاريخ', 'Date'],
+    'activityResult': ['النتيجة/الدليل', 'Result/evidence'],
+    'activityOpenSource': ['فتح المصدر', 'Open source'],
   };
 }
