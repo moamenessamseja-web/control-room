@@ -1,6 +1,7 @@
 # CHANGELOG.md — implemented changes and evidence
 
 ## 2026-12-10 — T-07 merge and task-card reconciliation
+- Ops contract identity for this reconciliation PR: T-07.
 - PR #15 (T-07) merged into main as `4e254c9c65aed1fde6342831809aad9d62e7588e`; final PR head `e06605716485ce14b6bfaeaf3e7460bad842831f`.
 - Final PR-head CI: Ops `48566547531` SUCCESS; Script `48566546671` SUCCESS; Agent memory audit, Flutter Analyze, all 197 tests, Release APK build and artifact upload SUCCESS (Build run `48566547410`).
 - Owner manually installed the T-07 APK. Artifact `android-apk` ID `16415997504`; applicationId `com.moamen.control_room`; app-release.apk 54 MB; SHA-256 `e196a0dd451ae8a8b0d60760e2020747fa4c3a0d9767500ec96f0300ff197298`; signer SHA-256 `136966601854d1bd1397841d7d5ef10f1145bd8ac71c49f8ac6812857f136233`.
