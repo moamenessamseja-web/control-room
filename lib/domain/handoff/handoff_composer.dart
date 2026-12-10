@@ -22,6 +22,7 @@ class HandoffComposer {
     required TaskCard task,
     required String nextSeat,
     TaskStatus? resolvedStatus,
+    bool statusIsInferred = false,
   }) {
     final warnings = <String>[];
     final resumeHint = task.resumeHint.trim();
@@ -35,6 +36,9 @@ class HandoffComposer {
     }
     if (status != TaskStatus.ready && status != TaskStatus.inProgress) {
       warnings.add('لا يمكن إنشاء تسليم قبل أن تكون المهمة READY أو IN PROGRESS.');
+    }
+    if (statusIsInferred) {
+      warnings.add('حالة المهمة مستنتجة وليست مؤكدة في الدفتر؛ لا يمكن إنشاء تسليم قبل تأكيد READY.');
     }
     if (!isKickoff && resumeHint.isEmpty) {
       warnings.add('البطاقة لا تحتوي على resume_hint؛ لا يمكن إنشاء استئناف مكتمل.');
@@ -57,6 +61,9 @@ class HandoffComposer {
       'المقعد التالي المختار: $selectedSeat',
       '',
       if (isKickoff) ...[
+        'المسارات المسموح بها كما وردت في البطاقة:',
+        task.lane.join(', '),
+        '',
         'وصف المهمة ونطاقها كما وردا في البطاقة:',
         task.body.trim(),
       ] else ...[
@@ -78,7 +85,7 @@ class HandoffComposer {
   TaskStatus _cardStatus(TaskCard task) {
     switch (task.state) {
       case TaskCardState.todo:
-        return TaskStatus.ready;
+        return TaskStatus.needsReview;
       case TaskCardState.inProgress:
         return TaskStatus.inProgress;
       case TaskCardState.waiting:

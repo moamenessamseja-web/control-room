@@ -53,7 +53,30 @@ void main() {
     expect(draft.isKickoff, isTrue);
     expect(draft.text, contains('بدء جديد (READY)'));
     expect(draft.text, contains(task.body));
+    expect(draft.text, contains('lib/features/seats'));
     expect(draft.text, contains('1. اختبار أول حرفيًا.\n2. اختبار ثانٍ حرفيًا.'));
+  });
+
+  test('a todo card without a confirmed READY status is not treated as a kickoff', () {
+    final draft = composer.compose(
+      task: card(rawState: 'todo', resumeHint: ''),
+      nextSeat: 'seatB',
+    );
+
+    expect(draft.canCopy, isFalse);
+    expect(draft.warnings.join(' '), contains('READY'));
+  });
+
+  test('an inferred READY status is not enough to create a kickoff', () {
+    final draft = composer.compose(
+      task: card(rawState: 'todo', resumeHint: ''),
+      nextSeat: 'seatB',
+      resolvedStatus: TaskStatus.ready,
+      statusIsInferred: true,
+    );
+
+    expect(draft.canCopy, isFalse);
+    expect(draft.warnings.join(' '), contains('مستنتجة'));
   });
 
   test('an IN PROGRESS card still requires its resume_hint', () {
