@@ -1,5 +1,12 @@
 # CHANGELOG.md — implemented changes and evidence
 
+## 2026-12-10 — T-08 release and deterministic post-ledger APK
+- T-07 PR #15 merged as `4e254c9c65aed1fde6342831809aad9d62e7588e`; its task-card reconciliation PR #16 merged as `426112528f1b4cfab1e177db5c6be1b6e7195d05`.
+- Post-merge Ops run `48577318000` published the generated ledger. Verified state: T-07 DONE; T-08 READY.
+- T-08 release candidate changes: `pubspec.yaml` version `1.0.1+2`; new Arabic `docs/RELEASE.md`; Ops workflow job `release-apk` depends on the `ledger` job and runs only after successful post-merge ledger publication.
+- Canonical release artifact name: `android-apk-post-ledger`. Standard PR Build APK remains early validation; standard main Build APK runs concurrently with Ops and must not be treated as the final install artifact.
+- The new dependent release job is pending verification on the first merged T-08 commit. No device validation is claimed; owner test report remains required.
+
 ## 2026-12-10 — T-07 merge and task-card reconciliation
 - Ops contract identity for this reconciliation PR: T-07.
 - PR #15 (T-07) merged into main as `4e254c9c65aed1fde6342831809aad9d62e7588e`; final PR head `e06605716485ce14b6bfaeaf3e7460bad842831f`.
