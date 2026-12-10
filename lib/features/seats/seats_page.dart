@@ -174,7 +174,15 @@ class _SeatsPageState extends State<SeatsPage> {
   HandoffDraft? get _draft {
     final task = _selectedTask;
     if (task == null) return null;
-    return const HandoffComposer().compose(task: task, nextSeat: _nextSeat);
+    final resolution = task.resolveStatus(
+      ledgerStatus: _snapshot?.ledger[task.id],
+    );
+    return const HandoffComposer().compose(
+      task: task,
+      nextSeat: _nextSeat,
+      resolvedStatus: resolution.status,
+      statusIsInferred: resolution.isInferred,
+    );
   }
 
   SeatConfig? get _nextSeatConfig {
