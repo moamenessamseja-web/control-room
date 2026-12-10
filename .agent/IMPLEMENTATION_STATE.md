@@ -1,4 +1,20 @@
-# IMPLEMENTATION_STATE.md — checkpoint 2026-12-09
+# IMPLEMENTATION_STATE.md — checkpoint 2026-12-10 (T-06 implemented on agent/seatA/T-06)
+
+## 2026-12-10 — T-06 Inbox & Notifications: implemented on `agent/seatA/T-06`
+- Baseline: main at `99f1c75919fc3213b5d82a3915947610e84e41ec` (PR #12 merged: the sequenced T-06/T-07 contracts). The LEDGER on `ops-ledger` lists T-06 as READY; the seat router proposed `seatA`.
+- The inbox is a real screen, not a placeholder: it is wired into `lib/ui/shell.dart` and opens from the drawer and the bottom bar.
+- Items are derived from the real sources only: the task cards and the ops ledger (TaskRepository), the Actions runs (ActionsRepository) and the actual state of the pull requests the cards point at (one GraphQL query that also returns the default branch).
+- Every item carries a type, a stable event identity, a source that can be opened, a priority and a confirmed/inferred marker. The order is: confirmed CI failure, then a delivery or review that waits for the owner, then a ready card without a seat.
+- An open pull request is not an item by itself: its real state is read first (open, closed, merged, draft) and it only counts when the card says the work behind it is finished.
+- Notifications: `flutter_local_notifications` 17.2.4 and `timezone` 0.9.4 pinned in `pubspec.yaml`; `notifications` added to `tool/android_features.txt`; `pubspec.lock` untouched.
+- The plugin sits behind `NotificationBackend`; a fake backend proves the rules without a device. The app preference and the Android permission are separate, and the permission is only asked for when the owner taps.
+- Deduplication: the first sync of a repository creates a silent baseline; the identity of every announced event is persisted; an event is recorded only when the notification really reached the operating system, so a missing permission or a failing plugin never loses the event and never fails the sync.
+- A notification is only possible after a real read from GitHub: a cached copy is shown with the time of the last sync and never announces anything.
+- 401/403/404/rate-limit and a missing token stay visible errors; only a lost connection falls back to the cached copy.
+- The screen states plainly what the app cannot know: a stopped seat, an exhausted credit or the reason for a missing external update are shown as unknown, never as facts.
+- Local verification with the CI Flutter version (3.47.9): analyzer without warnings or errors, 183 tests green (123 before this task), `tool/ci_android_selftest.sh` 39/39, and the Android injection checked against a real `flutter create` scaffold (valid XML, idempotent, desugaring and keep rules injected).
+- Not verified: the CI gates of this pull request (filled in below once green) and the behaviour on the owner's phone (permission prompt, one new notification, no repeat after a restart).
+
 
 ## Current baseline
 - Main includes the T-04 corrective PR #8, squash-merged as `3158bb6b06181820eb684d3a41c2e6f53fb1ccbe`.

@@ -81,6 +81,55 @@ class S {
   static String get cancel => _t('cancel');
   static String get seatSaved => _t('seatSaved');
 
+  // inbox
+  static String get inboxIntro => _t('inboxIntro');
+  static String get inboxEmpty => _t('inboxEmpty');
+  static String get inboxNoRepository => _t('inboxNoRepository');
+  static String get inboxNoToken => _t('inboxNoToken');
+  static String get inboxLoading => _t('inboxLoading');
+  static String get inboxRefresh => _t('inboxRefresh');
+  static String get inboxTypeCiFailure => _t('inboxTypeCiFailure');
+  static String get inboxTypeOwnerDecision => _t('inboxTypeOwnerDecision');
+  static String get inboxTypeUnassignedCard => _t('inboxTypeUnassignedCard');
+  static String get inboxPriorityCritical => _t('inboxPriorityCritical');
+  static String get inboxPriorityHigh => _t('inboxPriorityHigh');
+  static String get inboxPriorityNormal => _t('inboxPriorityNormal');
+  static String get inboxConfidenceConfirmed => _t('inboxConfidenceConfirmed');
+  static String get inboxConfidenceInferred => _t('inboxConfidenceInferred');
+  static String get inboxOpenSource => _t('inboxOpenSource');
+  static String get inboxSource => _t('inboxSource');
+  static String get inboxFactBranch => _t('inboxFactBranch');
+  static String get inboxFactPullRequest => _t('inboxFactPullRequest');
+  static String get inboxFactRunNumber => _t('inboxFactRunNumber');
+  static String get inboxFactStatus => _t('inboxFactStatus');
+  static String get inboxFactCardState => _t('inboxFactCardState');
+  static String get inboxFactSeat => _t('inboxFactSeat');
+  static String get inboxFactAuthor => _t('inboxFactAuthor');
+  static String get inboxFactBaseBranch => _t('inboxFactBaseBranch');
+  static String get inboxFactHeadBranch => _t('inboxFactHeadBranch');
+  static String get inboxFactWorkflow => _t('inboxFactWorkflow');
+  static String get inboxKnowledgeTitle => _t('inboxKnowledgeTitle');
+  static String get inboxKnowledgeBody => _t('inboxKnowledgeBody');
+  static String get inboxNotificationsEnabled => _t('inboxNotificationsEnabled');
+  static String get inboxNotificationsDisabled => _t('inboxNotificationsDisabled');
+  static String get inboxAllowNotifications => _t('inboxAllowNotifications');
+  static String get inboxPermissionGranted => _t('inboxPermissionGranted');
+  static String get inboxPermissionMissing => _t('inboxPermissionMissing');
+  static String get inboxNotificationFailed => _t('inboxNotificationFailed');
+  static String get inboxBaselineCreated => _t('inboxBaselineCreated');
+  static String get inboxOpenFailed => _t('inboxOpenFailed');
+  static String get inboxNotificationTitle => _t('inboxNotificationTitle');
+  static String inboxCachedWarning(String time) =>
+      _t('inboxCachedWarning').replaceAll('{time}', time);
+  static String inboxLastSync(String time) =>
+      _t('inboxLastSync').replaceAll('{time}', time);
+  static String inboxNotifyCiFailure(String title) =>
+      _t('inboxNotifyCiFailure').replaceAll('{title}', title);
+  static String inboxNotifyOwnerDecision(String title) =>
+      _t('inboxNotifyOwnerDecision').replaceAll('{title}', title);
+  static String inboxNotifyUnassignedCard(String title) =>
+      _t('inboxNotifyUnassignedCard').replaceAll('{title}', title);
+
   // honest hints for the pages that arrive in later cards
   static String get hintInbox => _t('hintInbox');
   static String get hintTasks => _t('hintTasks');
@@ -248,8 +297,8 @@ class S {
     'cancel': ['إلغاء', 'Cancel'],
     'seatSaved': ['تم حفظ إعداد المقعد على هذا الجهاز.', 'Seat settings saved on this device.'],
     'hintInbox': [
-      'هنا يظهر ما يحتاج قرارك: تسليم مطلوب، بناء فاشل، أو مهمة بلا مقعد.',
-      'Whatever needs your decision lands here: a handoff, a failed build, a card without a seat.',
+      'ما يحتاج قرارك: فشل بناء مؤكد، أو تسليم ينتظرك، أو بطاقة جاهزة بلا مقعد.',
+      'What needs you: a confirmed failed build, a delivery waiting for you, or a ready card without a seat.',
     ],
     'hintTasks': [
       'بطاقات .ops وحالتها الحقيقية. القراءة من GitHub في المهمة T-03.',
@@ -382,5 +431,65 @@ class S {
       'تعرض بيانات محفوظة؛ آخر تحديث {time}.',
       'Showing cached data; last update {time}.',
     ],
+    'inboxIntro': [
+      'ما يحتاج قرارك الآن: فشل بناء مؤكد، أو تسليم ومراجعة تنتظرانك، أو بطاقة جاهزة بلا مقعد.',
+      'What needs your decision now: a confirmed failed build, a delivery or a review waiting for you, or a ready card without a seat.',
+    ],
+    'inboxEmpty': ['لا شيء يحتاج تدخلك الآن.', 'Nothing needs you right now.'],
+    'inboxNoRepository': [
+      'لم تختر مستودعًا بعد. اختره من الإعدادات أولًا.',
+      'No repository selected yet. Choose one in the settings first.',
+    ],
+    'inboxNoToken': [
+      'لم يُحفظ توكن GitHub بعد. احفظه من الإعدادات أولًا.',
+      'No GitHub token is saved yet. Save it in the settings first.',
+    ],
+    'inboxLoading': ['جارٍ قراءة الصندوق…', 'Reading the inbox…'],
+    'inboxRefresh': ['تحديث', 'Refresh'],
+    'inboxTypeCiFailure': ['فشل بناء', 'Failed build'],
+    'inboxTypeOwnerDecision': ['يحتاج قرارك', 'Needs your decision'],
+    'inboxTypeUnassignedCard': ['بطاقة بلا مقعد', 'Card without a seat'],
+    'inboxPriorityCritical': ['عاجل', 'Critical'],
+    'inboxPriorityHigh': ['مهم', 'High'],
+    'inboxPriorityNormal': ['عادي', 'Normal'],
+    'inboxConfidenceConfirmed': ['مؤكد', 'Confirmed'],
+    'inboxConfidenceInferred': ['مستنتج', 'Inferred'],
+    'inboxOpenSource': ['فتح المصدر', 'Open the source'],
+    'inboxSource': ['المصدر', 'Source'],
+    'inboxFactBranch': ['الفرع', 'Branch'],
+    'inboxFactPullRequest': ['طلب الدمج', 'Pull request'],
+    'inboxFactRunNumber': ['رقم التشغيل', 'Run number'],
+    'inboxFactStatus': ['الحالة', 'Status'],
+    'inboxFactCardState': ['حالة البطاقة', 'Card state'],
+    'inboxFactSeat': ['المقعد', 'Seat'],
+    'inboxFactAuthor': ['الكاتب', 'Author'],
+    'inboxFactBaseBranch': ['فرع الأساس', 'Base branch'],
+    'inboxFactHeadBranch': ['فرع المصدر', 'Head branch'],
+    'inboxFactWorkflow': ['سير العمل', 'Workflow'],
+    'inboxKnowledgeTitle': ['ما لا يعرفه التطبيق', 'What the app cannot know'],
+    'inboxKnowledgeBody': [
+      'التطبيق لا يستطيع تأكيد توقف مقعد الذكاء الاصطناعي، ولا نفاد رصيده، ولا سبب غياب تحديث من وكيل خارجي. هذه احتمالات لا تُعرض كحقائق.',
+      'The app cannot confirm that an AI seat stopped, that its credit ran out, or why an outside agent did not send an update. These are possibilities, not facts.',
+    ],
+    'inboxNotificationsEnabled': ['تنبيه عند عنصر جديد', 'Notify me about new items'],
+    'inboxNotificationsDisabled': ['التنبيهات مغلقة في التطبيق.', 'Notifications are off in the app.'],
+    'inboxAllowNotifications': ['السماح بالإشعارات', 'Allow notifications'],
+    'inboxPermissionGranted': ['إذن الإشعارات ممنوح.', 'The notification permission is granted.'],
+    'inboxPermissionMissing': [
+      'لم يُمنح إذن الإشعارات بعد. التنبيه يعمل بعد الموافقة.',
+      'The notification permission is not granted yet. Alerts work after you allow them.',
+    ],
+    'inboxNotificationFailed': ['فشل الإشعار؛ المزامنة نجحت.', 'The notification failed; the sync succeeded.'],
+    'inboxBaselineCreated': [
+      'هذه أول مزامنة: سُجّل ما هو موجود بلا تنبيهات.',
+      'This is the first sync: what was already there was recorded without alerts.',
+    ],
+    'inboxOpenFailed': ['تعذر فتح المصدر.', 'The source could not be opened.'],
+    'inboxNotificationTitle': ['غرفة العمليات: عناصر جديدة', 'Control Room: new items'],
+    'inboxCachedWarning': ['تعرض بيانات محفوظة؛ آخر مزامنة {time}.', 'Showing cached data; last sync {time}.'],
+    'inboxLastSync': ['آخر مزامنة: {time}', 'Last sync: {time}'],
+    'inboxNotifyCiFailure': ['فشل البناء: {title}', 'The build failed: {title}'],
+    'inboxNotifyOwnerDecision': ['يحتاج قرارك: {title}', 'It needs your decision: {title}'],
+    'inboxNotifyUnassignedCard': ['بطاقة بلا مقعد: {title}', 'A card without a seat: {title}'],
   };
 }

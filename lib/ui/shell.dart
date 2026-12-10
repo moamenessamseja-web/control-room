@@ -1,13 +1,22 @@
 import 'package:flutter/material.dart';
 
 import '../data/actions/actions_cache.dart';
+import '../data/actions/actions_repository.dart';
 import '../data/actions/artifact_downloader.dart';
 import '../data/actions/artifact_http_client.dart';
 import '../data/github/github_client.dart';
+import '../data/notifications/lazy_notification_backend.dart';
+import '../data/notifications/notification_backend.dart';
+import '../data/notifications/plugin_notification_backend.dart';
 import '../data/secure_token.dart';
 import '../data/settings.dart';
+import '../data/sync/inbox_store.dart';
+import '../data/sync/pull_request_reader.dart';
 import '../domain/handoff/seat_launch.dart';
 import '../features/ci/ci_page.dart';
+import '../features/inbox/inbox_caches.dart';
+import '../features/inbox/inbox_page.dart';
+import '../features/inbox/inbox_repository.dart';
 import '../features/seats/seats_page.dart';
 import '../features/seats/url_launcher_adapter.dart';
 import '../features/settings/settings_page.dart';
@@ -49,7 +58,38 @@ class _AppShellState extends State<AppShell> {
   );
   final ExternalLinkLauncher _links = UrlLauncherAdapter();
 
+  // The inbox reuses the same token, the same client and the same storage as the rest of
+  // the app: there is no second secret, no second store and no second source of truth here.
+  late final InboxStore _inboxStore = StorageInboxStore(widget.settings.storage);
+  late final InboxRepository _inboxRepository = InboxRepository(
+    tasks: TaskRepository(
+      client: _githubClient,
+      cache: StorageTaskCache(widget.settings.storage),
+    ),
+    actions: ActionsRepository(
+      client: _githubClient,
+      cache: StorageActionsCache(widget.settings.storage),
+    ),
+    pullRequests: PullRequestReader(client: _githubClient),
+    store: _inboxStore,
+  );
+
+  // The platform plugin is started only when a notification is really needed: an operating
+  // system that never answers must not hold the screen.
+  late final NotificationBackend _notifications =
+      LazyNotificationBackend(_createNotificationBackend);
+
   AppDestination _current = AppDestination.inbox;
+
+  /// The real notifications when the platform plugin starts. A plugin that fails to start must
+  /// not stop the app, so the no-op backend is used instead.
+  Future<NotificationBackend> _createNotificationBackend() async {
+    try {
+      return await PluginNotificationBackend.create();
+    } catch (_) {
+      return const NoopNotificationBackend();
+    }
+  }
 
   void _open(AppDestination destination, {bool fromDrawer = false}) {
     if (fromDrawer) {
@@ -119,7 +159,15 @@ class _AppShellState extends State<AppShell> {
           ),
         ],
       ),
-      body: _current == AppDestination.settings
+      body: _current == AppDestination.inbox
+          ? InboxPage(
+              settings: widget.settings,
+              repository: _inboxRepository,
+              store: _inboxStore,
+              backend: _notifications,
+              links: _links,
+            )
+          : _current == AppDestination.settings
           ? SettingsPage(tokenStore: _tokenStore, client: _githubClient)
           : _current == AppDestination.tasks
               ? FutureBuilder<TaskCache>(
