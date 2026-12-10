@@ -5,24 +5,23 @@ Read the READY table, paste one task to a seat, merge the PR, and the next row a
 
 | ready | in progress | waiting | blocked | done |
 |---|---|---|---|---|
-| 0 | 1 | 2 | 0 | 7 |
+| 1 | 0 | 1 | 0 | 8 |
 
 ## READY - next task to run
 
-_No task is ready. Every remaining task waits on another one._
+| Task | Title | Seat | Lane | Depends on |
+|---|---|---|---|---|
+| T-07 | المستودعات وPRs والنشاط + الصقل | any | lib/features/repos, lib/features/activity, lib/ui/destinations.dart, lib/ui/shell.dart, lib/ui/strings.dart, test/repos, test/activity, test/shell_test.dart, test/strings_test.dart | T-02, T-03, T-06 |
 
 ## IN PROGRESS - a seat is on it (resume hint = where it stopped)
 
-| Task | Seat | CI | PR | Resume hint |
-|---|---|---|---|---|
-| T-06 | seatA | - | - | T-06 مُنفَّذة على agent/seatA/T-06: صندوق حقيقي مربوط في shell، وعناصره من بطاقات المهام والدفتر وتشغيلات Actions وحالة PR الفعلية، وترتيبها فشل CI مؤكد ثم قرار المالك ثم بطاقة جاهزة بلا مقعد؛ وتنبيهات محلية بـflutter_local_notifications 17.2.4 خلف واجهة قابلة للحقن، وbaseline صامت أولًا، ومنع تكرار دائم، وفشل الإذن أو الإشعار لا يفشل المزامنة. الخطوة التالية: قراءة CI على الـPR ثم تجربته على جهاز المالك (طلب الإذن، إشعار جديد واحد، وعدم تكراره بعد إعادة التشغيل). المالك هو من يدمج. |
+_Nothing in progress._
 
 ## WAITING - dependencies not done
 
 | Task | Title | Note |
 |---|---|---|
-| T-07 | المستودعات وPRs والنشاط + الصقل | waiting on T-06 |
-| T-08 | إصدار أول — نسخة، بناء APK، تثبيت وتجربة على الجهاز | waiting on T-06, T-07 |
+| T-08 | إصدار أول — نسخة، بناء APK، تثبيت وتجربة على الجهاز | waiting on T-07 |
 
 ## BLOCKED
 
@@ -38,6 +37,7 @@ _None._
 | T-03 | المهام — قراءة البطاقات والدفتر وحالات مؤكدة ومستنتجة | 5 | Ops 48334839784 SUCCESS; Script check 48334838965 SUCCESS; Build APK 48334839613 SUCCESS (Analyze, Test, APK build and artifact upload passed) | PR #5 merged as 0ad9fab75028db6eb916fe70cfaae6652ef05784; all CI workflows passed on head 2c033f5fdd840d6204898ff360dfe2ab60b8181f. Build APK run includes successful Analyze, Test, release APK build and artifact upload. Owner manually downloaded the APK. |
 | T-04 | المقاعد والـhandoff — خريطة المقعد ونص الاستئناف والنسخ والفتح | 8 | Ops 48385643415 SUCCESS; Script check 48385643049 SUCCESS; Build APK 48385643570 SUCCESS | PR #8 merged as 3158bb6b06181820eb684d3a41c2e6f53fb1ccbe; all CI gates and APK build/upload passed on head e79305856f5e960ea5d13004b346b755ccbb9543. |
 | T-05 | الـCI والبناءات — التشغيلات والسجلات والـAPK والتثبيت | 9 | PR #9 final head: Ops 48388266843 SUCCESS; Script check 48388266379 SUCCESS; Agent memory audit 48388266813 SUCCESS; Build APK 48388266813 SUCCESS (Analyze, Test, APK build and artifact upload). Main post-merge: Ops 48390236769 SUCCESS; Build APK 48390236998 SUCCESS. | PR #9 merged into main as 7614f69435d12b6ab07ceb35f28403bb886d36cd. Final PR head 6ec98b3e4c774bc0ba41a5590b76f4bb3e699f31 passed Ops, Script check, Agent memory audit, Analyze, Tests, APK build and artifact upload. Post-merge main Ops and Build APK also passed. APK artifact 16324804981 belongs to the earlier successful build on PR code head; the owner still must verify the latest merged build on device. |
+| T-06 | الصندوق والتنبيهات — ما يحتاج تدخلًا الآن، ومزامنة صادقة | 13 | Ops 48533377048 SUCCESS; Script check 48533376248 SUCCESS; Build APK 48533377168 SUCCESS; post-merge Ops 48537040843 SUCCESS; post-merge Build APK 48537040761 SUCCESS. | PR #13 merged into main as 336f74fdfbb4ff34cae2d86b3421e14cbbd6c91b. On PR head 357d9913823fef19efa6b7d854ee75211faba45d, Ops, Script check and Build APK all succeeded; post-merge Ops and Build APK also succeeded on the merge commit. Owner confirmed downloading the APK. Local evidence: Flutter 3.47.9 analyzer clean, 183 tests passed, Android injection self-test 39/39. Device notification behavior remains unverified. |
 | T-09 | إصلاح صلاحية الإنترنت في APK Android | 4 | 48324980820 / 48324981819 / 48324982428 — success | Owner installed the APK built from the PR and confirmed GitHub connection succeeded using the token already saved on the older APK. |
 
 ## SEATS - failover order (anonymous ids)
