@@ -112,9 +112,9 @@ class _ActivityPageState extends State<ActivityPage> {
   Widget _eventTile(ActivityEvent event) {
     final isFailure = event.kind == ActivityEventKind.seatFailure;
     final subtitle = <String>[
-      if (event.seat.isNotEmpty) '\${S.activitySeat}: \${event.seat}',
-      if (event.dateLabel.isNotEmpty) '\${S.activityDate}: \${event.dateLabel}',
-      if (event.result.isNotEmpty) '\${S.activityResult}: \${event.result}',
+      if (event.seat.isNotEmpty) '${S.activitySeat}: ${event.seat}',
+      if (event.dateLabel.isNotEmpty) '${S.activityDate}: ${event.dateLabel}',
+      if (event.result.isNotEmpty) '${S.activityResult}: ${event.result}',
     ].join('\n');
     return Card(
       child: ListTile(
@@ -122,7 +122,7 @@ class _ActivityPageState extends State<ActivityPage> {
           isFailure ? Icons.warning_amber_outlined : Icons.history,
         ),
         title: Text(
-          event.taskId.isEmpty ? event.title : '\${event.taskId} · \${event.title}',
+          event.taskId.isEmpty ? event.title : '${event.taskId} · ${event.title}',
         ),
         subtitle: Text(subtitle.isEmpty ? S.notAvailable : subtitle),
         isThreeLine: subtitle.contains('\n'),
@@ -182,12 +182,12 @@ class _ActivityPageState extends State<ActivityPage> {
           if (snapshot != null) ...[
             const SizedBox(height: 16),
             Text(
-              '\${snapshot.repository} · \${snapshot.defaultBranch}',
+              '${snapshot.repository} · ${snapshot.defaultBranch}',
               textDirection: TextDirection.ltr,
               style: Theme.of(context).textTheme.titleSmall,
             ),
             Text(
-              '\${S.updated}: \${snapshot.fetchedAt.toLocal().toIso8601String()}',
+              '${S.updated}: ${snapshot.fetchedAt.toLocal().toIso8601String()}',
               style: Theme.of(context).textTheme.bodySmall,
             ),
             const Divider(height: 28),

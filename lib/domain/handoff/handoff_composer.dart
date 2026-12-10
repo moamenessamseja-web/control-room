@@ -52,7 +52,7 @@ class HandoffComposer {
     }
 
     final text = <String>[
-      'المهمة \${task.id}: \${task.title}',
+      'المهمة ${task.id}: ${task.title}',
       isKickoff ? 'نوع التسليم: بدء جديد (READY)' : 'نوع التسليم: استكمال (IN PROGRESS)',
       'المقعد التالي المختار: $selectedSeat',
       '',

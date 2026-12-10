@@ -538,6 +538,7 @@ class S {
     'reposNoRepository': ['لا يوجد مستودع محدد. أدخل owner/name ثم حمّل البيانات.', 'No repository selected. Enter owner/name and load its data.'],
     'reposLoad': ['تحميل المستودع', 'Load repository'],
     'reposDefaultBranch': ['الفرع الافتراضي', 'Default branch'],
+    'reposDescription': ['الوصف', 'Description'],
     'reposBranches': ['الفروع وآخر commit', 'Branches and latest commit'],
     'reposNoBranches': ['لم تُرجع GitHub أي فروع.', 'GitHub returned no branches.'],
     'reposLoadMoreBranches': ['تحميل فروع إضافية', 'Load more branches'],

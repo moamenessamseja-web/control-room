@@ -183,9 +183,12 @@ class _RepositoriesPageState extends State<RepositoriesPage> {
               );
             }
             if (result.hasError || !result.hasData) {
+              final message = result.error == null
+                  ? S.reposDetailsFailed
+                  : _errorText(result.error!);
               return Padding(
                 padding: const EdgeInsets.all(24),
-                child: Text(S.reposDetailsFailed),
+                child: Text(message),
               );
             }
             final pullRequest = result.data!;
@@ -195,7 +198,7 @@ class _RepositoriesPageState extends State<RepositoriesPage> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    '#\${pullRequest.number} · \${pullRequest.title}',
+                    '#${pullRequest.number} · ${pullRequest.title}',
                     style: Theme.of(context).textTheme.titleLarge,
                   ),
                   const SizedBox(height: 8),
@@ -378,9 +381,9 @@ class _RepositoriesPageState extends State<RepositoriesPage> {
               Card(
                 child: ListTile(
                   onTap: () => _showPullRequest(pullRequest),
-                  title: Text('#\${pullRequest.number} · \${pullRequest.title}'),
+                  title: Text('#${pullRequest.number} · ${pullRequest.title}'),
                   subtitle: Text(
-                    '\${pullRequest.baseBranch} ← \${pullRequest.headBranch} · \${pullRequest.author}',
+                    '${pullRequest.baseBranch} ← ${pullRequest.headBranch} · ${pullRequest.author}',
                     textDirection: TextDirection.ltr,
                   ),
                   trailing: Chip(label: Text(_stateLabel(pullRequest.state))),
