@@ -23,8 +23,8 @@
 | T-03 | المهام: قراءة البطاقات والدفتر، الحالات المؤكدة والمستنتجة | T-02 | lib/features/tasks/**, lib/domain/ops/**, test/ops/**, lib/ui/shell.dart, lib/ui/strings.dart, test/shell_test.dart, test/strings_test.dart | 2 |
 | T-04 | المقاعد والـhandoff: خريطة المقعد، نص الاستئناف، النسخ والفتح | T-03 | lib/features/seats/**, lib/domain/handoff/**, test/handoff/**, lib/ui/shell.dart, lib/ui/strings.dart, test/shell_test.dart, test/strings_test.dart, pubspec.yaml | 2 |
 | T-05 | الـCI والبناءات: التشغيلات والسجلات والـartifacts والتنزيل والمشاركة المحلية | T-02 | lib/features/ci/**, lib/data/actions/**, lib/ui/shell.dart, lib/ui/strings.dart, pubspec.yaml, test/ci/**, test/ci_*.dart, test/shell_test.dart, test/strings_test.dart, tool/ci_android.sh, tool/ci_android_selftest.sh | 2 |
-| T-06 | الصندوق والتنبيهات: تجميع ما يحتاج تدخل، تنبيه محلي، مزامنة صادقة | T-03, T-05 | lib/features/inbox/**, lib/data/sync/**, test/inbox_*.dart | 2 |
-| T-07 | المستودعات وPRs والنشاط + الصقل النهائي | T-02, T-03 | lib/features/repos/**, lib/features/activity/**, test/repos_*.dart | 2 |
+| T-06 | الصندوق والتنبيهات: تجميع ما يحتاج تدخل، تنبيه محلي، مزامنة صادقة | T-03, T-05 | lib/domain/inbox/**, lib/features/inbox/**, lib/data/sync/**, lib/data/notifications/**, lib/main.dart, lib/data/settings.dart, lib/ui/destinations.dart, lib/ui/shell.dart, lib/ui/strings.dart, pubspec.yaml, tool/android_features.txt, test/inbox/**, test/shell_test.dart, test/strings_test.dart | 2 |
+| T-07 | المستودعات وPRs والنشاط + الصقل النهائي | T-02, T-03, T-06 | lib/features/repos/**, lib/features/activity/**, lib/ui/destinations.dart, lib/ui/shell.dart, lib/ui/strings.dart, test/repos/**, test/activity/**, test/shell_test.dart, test/strings_test.dart | 2 |
 | T-08 | إصدار: نسخة، بناء APK، تثبيت وتجربة على الجهاز | T-04..T-07 | pubspec.yaml, docs/RELEASE.md | 1 |
 | T-09 | إصلاح صلاحية الإنترنت في APK Android | T-02 | tool/ci_android.sh, tool/ci_android_selftest.sh | 1 |
 
@@ -43,6 +43,6 @@
 ## قواعد التنسيق
 - بطاقة واحدة = PR واحد = دورتا CI كحد أقصى.
 - المجمّد الوحيد: `pubspec.lock` (يكتبه البوت).
-- `lib/main.dart` و`lib/app.dart` و`lib/ui/strings.dart` و`lib/ui/shell.dart` و`pubspec.yaml` مشتركة وغير مجمّدة: **بطاقة واحدة فقط تلمسها في وقت واحد**، وتُذكر صراحة في الـlane.
+- `lib/main.dart` و`lib/app.dart` و`lib/ui/destinations.dart` و`lib/ui/strings.dart` و`lib/ui/shell.dart` و`lib/data/settings.dart` و`pubspec.yaml` مشتركة وغير مجمّدة: **بطاقة واحدة فقط تلمسها في وقت واحد**، وتُذكر صراحة في الـlane. لذلك T-07 تعتمد الآن على T-06؛ لا تبدأ قبل دمجها وتحديث الدفتر.
 - كل بطاقة تضيف نصوصها في `lib/ui/strings.dart` (القسم الخاص بها) وتحدّث `test/strings_test.dart` عند الحاجة.
 - الـlane لا يتقاطع بين مهمتين متوازيتين؛ التوازي الأقصى كتابتان.

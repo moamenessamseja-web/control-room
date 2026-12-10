@@ -5,14 +5,13 @@ Read the READY table, paste one task to a seat, merge the PR, and the next row a
 
 | ready | in progress | waiting | blocked | done |
 |---|---|---|---|---|
-| 2 | 0 | 1 | 0 | 7 |
+| 1 | 0 | 2 | 0 | 7 |
 
 ## READY - next task to run
 
 | Task | Title | Seat | Lane | Depends on |
 |---|---|---|---|---|
-| T-06 | الصندوق والتنبيهات — ما يحتاج تدخلًا الآن، ومزامنة صادقة | any | lib/features/inbox, lib/data/sync, test/inbox | T-03, T-05 |
-| T-07 | المستودعات وPRs والنشاط + الصقل | any | lib/features/repos, lib/features/activity, test/repos | T-02, T-03 |
+| T-06 | الصندوق والتنبيهات — ما يحتاج تدخلًا الآن، ومزامنة صادقة | any | lib/domain/inbox, lib/features/inbox, lib/data/sync, lib/data/notifications, lib/main.dart, lib/ui/destinations.dart, lib/ui/shell.dart, lib/ui/strings.dart, lib/data/settings.dart, pubspec.yaml, tool/android_features.txt, test/inbox, test/shell_test.dart, test/strings_test.dart | T-03, T-05 |
 
 ## IN PROGRESS - a seat is on it (resume hint = where it stopped)
 
@@ -22,6 +21,7 @@ _Nothing in progress._
 
 | Task | Title | Note |
 |---|---|---|
+| T-07 | المستودعات وPRs والنشاط + الصقل | waiting on T-06 |
 | T-08 | إصدار أول — نسخة، بناء APK، تثبيت وتجربة على الجهاز | waiting on T-06, T-07 |
 
 ## BLOCKED
