@@ -5,6 +5,7 @@ import '../../data/settings.dart';
 import '../../domain/github/github_errors.dart';
 import '../../domain/handoff/seat_launch.dart';
 import '../../ui/strings.dart';
+import '../inbox/inbox_caches.dart';
 import '../tasks/task_repository.dart';
 import 'activity_models.dart';
 import 'activity_repository.dart';

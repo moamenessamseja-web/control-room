@@ -39,3 +39,8 @@
 - Symptom: local native edits are absent from the APK build.
 - Cause: the workflow creates android/ from scratch.
 - Fix/guard: inject FileProvider, Kotlin channel and app-cache path through tool/ci_android.sh; test idempotence and generated files in tool/ci_android_selftest.sh.
+
+## L9. Reuse the adapter from its defining feature, not its interface's feature
+- Symptom: T-07 Analyze failed because `StorageTaskCache` was undefined in ActivityPage.
+- Cause: `TaskCache` and `TaskRepository` live in the tasks feature, but the app's shared `StorageTaskCache` adapter is defined in `features/inbox/inbox_caches.dart`.
+- Fix/guard: import the actual adapter definition and reuse the same `AppSettings.storage`; when reusing an existing adapter, locate its defining file instead of inferring its location from the interface.

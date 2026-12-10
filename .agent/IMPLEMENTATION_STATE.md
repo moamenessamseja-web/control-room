@@ -8,8 +8,8 @@
 - Implemented repository overview (one GraphQL query for repo/default branch/branches/latest commits/open PRs), explicit branch and PR pagination, and a fresh PR-detail query that reports open/closed/merged state.
 - Implemented activity reads from `.ops/LEDGER.md` on `ops-ledger` and optional `.ops/SEAT_FAILURES.log` on the default branch; card update dates are reused when available.
 - Added fake-transport tests for query shape, parsing, pagination, PR merge state, optional failure log and permission errors; added kickoff regression tests and shell navigation tests.
-- Verification: code and tests reviewed through GitHub source. No local Dart/Flutter SDK is available here; analyzer, tests, CI, APK artifact and device behavior are NOT yet verified.
-- Next: open the T-07 PR, verify Ops/Script/Agent audit/Analyze/Tests/Build APK on the exact PR head, then update the card and handoff evidence. Do not assign a seat or merge; owner decides seats later and performs merge.
+- Verification: PR #15 run `48564477354` matched head `2a5ce966b53f9f4671e7772e280a50c63fd1b0ea`. Agent memory audit SUCCESS; Analyze failed on one missing import for `StorageTaskCache`; Test and APK build were skipped. The import is corrected in this branch checkpoint. No local Dart/Flutter SDK is available; tests, CI green, APK artifact and device behavior remain unverified.
+- Next: verify the corrected PR head through Agent audit, Analyze, Tests and Build APK. Do not assign a seat or merge; owner decides seats later and performs merge.
 
 ## 2026-12-10 — correction after PR #13 merge
 - Verified baseline: PR #13 is merged into main as `336f74fdfbb4ff34cae2d86b3421e14cbbd6c91b`; its head was `357d9913823fef19efa6b7d854ee75211faba45d`.
