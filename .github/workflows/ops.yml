@@ -38,3 +38,20 @@ jobs:
       gateway_ref: v1.3.1
       ops_dir: ".ops"
       commit: true
+
+  # Canonical release artifact: never race the ledger publisher.
+  # The regular Build APK workflow still builds PRs (early validation) and main pushes (fast CI).
+  # This second, explicitly named artifact is the one to install: it starts only after the ledger
+  # reusable workflow has published the generated ops-ledger branch successfully.
+  release-apk:
+    name: Release APK (after ledger)
+    if: ${{ github.event_name == 'push' && needs.ledger.result == 'success' }}
+    needs: [ledger]
+    uses: moamenessamseja-web/Flutter-Android-Build/.github/workflows/flutter-android-build.yml@v1.1.1
+    with:
+      flutter_version: "3.47.9"
+      build_mode: release
+      scaffold_args: "--org com.moamen"
+      pre_build_command: "bash tool/ci_android.sh"
+      artifact_name: "android-apk-post-ledger"
+      artifact_retention_days: 14
