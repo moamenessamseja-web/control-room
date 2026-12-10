@@ -1,4 +1,15 @@
-# IMPLEMENTATION_STATE.md — checkpoint 2026-12-10 (T-06 merged; T-07 queued)
+# IMPLEMENTATION_STATE.md — checkpoint 2026-12-10 (T-07 in progress)
+
+## 2026-12-10 — T-07 execution checkpoint
+- Verified current main baseline: `b874fb62f48c1475ad15245e976485365927e0ff` (PR #14 merged); the `ops-ledger` branch explicitly lists T-07 as READY and T-06 as DONE.
+- Created `agent/T-07` from that exact main commit. Current implementation commit before this checkpoint: `e3fe6ca703f15c7b684e2c364f8b2eb40e76e733`.
+- Replaced the abbreviated `.agent/HTTP_ONLY.md` with the complete API-only execution guide from the project source. The app's GitHub integration remains read-only; this guide governs agent-side branch/commit/PR delivery.
+- Implemented kickoff handoff for READY cards using the task body and acceptance criteria verbatim. IN PROGRESS still requires `resume_hint`; WAITING/BLOCKED/DONE cannot be handed off as kickoff.
+- Implemented repository overview (one GraphQL query for repo/default branch/branches/latest commits/open PRs), explicit branch and PR pagination, and a fresh PR-detail query that reports open/closed/merged state.
+- Implemented activity reads from `.ops/LEDGER.md` on `ops-ledger` and optional `.ops/SEAT_FAILURES.log` on the default branch; card update dates are reused when available.
+- Added fake-transport tests for query shape, parsing, pagination, PR merge state, optional failure log and permission errors; added kickoff regression tests and shell navigation tests.
+- Verification: code and tests reviewed through GitHub source. No local Dart/Flutter SDK is available here; analyzer, tests, CI, APK artifact and device behavior are NOT yet verified.
+- Next: open the T-07 PR, verify Ops/Script/Agent audit/Analyze/Tests/Build APK on the exact PR head, then update the card and handoff evidence. Do not assign a seat or merge; owner decides seats later and performs merge.
 
 ## 2026-12-10 — correction after PR #13 merge
 - Verified baseline: PR #13 is merged into main as `336f74fdfbb4ff34cae2d86b3421e14cbbd6c91b`; its head was `357d9913823fef19efa6b7d854ee75211faba45d`.

@@ -1,5 +1,11 @@
 # CHANGELOG.md — implemented changes and evidence
 
+## 2026-12-10 — T-07 implementation checkpoint (CI pending)
+- Expanded `.agent/HTTP_ONLY.md` from the abbreviated copy to the complete HTTP-only gateway profile supplied in the project sources.
+- T-07 adds repository/branch/commit/open-PR browsing, explicit pagination, live PR state details, and activity sourced from the generated ledger and optional seat-failure log.
+- T-07 also corrects kickoff handoff: READY cards build a kickoff from the verbatim task body/acceptance criteria without requiring `resume_hint`; IN PROGRESS still requires it. Waiting/blocked/done cards are not offered as kickoff.
+- Fake-transport, handoff regression and shell navigation tests were added. No analyzer, test, CI, artifact or device verification is claimed at this checkpoint.
+
 ## 2026-12-09
 - T-04 corrective PR #8 merged as `3158bb6b06181820eb684d3a41c2e6f53fb1ccbe`. On head `e79305856f5e960ea5d13004b346b755ccbb9543`, Ops `48385643415`, Script `48385643049` and Build APK `48385643570` all passed, including Analyze, tests, APK build and artifact upload.
 - T-05 PR #9 code commit `d2cde88f786806f46c38f424582f2b38a225aa7d`: Ops `48387178081`, Script `48387177001`, Build APK `48387178167` all SUCCESS. Analyze, tests, APK build/upload and Agent memory audit passed.

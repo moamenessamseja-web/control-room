@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:control_room/data/github/github_client.dart';
 import 'package:control_room/data/github/github_transport.dart';
 import 'package:control_room/data/secure_token.dart';
+import 'package:control_room/domain/github/github_errors.dart';
 import 'package:control_room/features/repos/repository_models.dart';
 import 'package:control_room/features/repos/repository_repository.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -207,6 +208,21 @@ void main() {
     expect(pullRequest.state, PullRequestState.merged);
     expect(pullRequest.author, 'moamen');
     expect(pullRequest.baseBranch, 'main');
+    client.close();
+  });
+
+  test('GitHub permission errors remain explicit and are not converted into empty data', () async {
+    final transport = _QueueTransport([
+      http.Response('{"message":"Forbidden"}', 403),
+    ]);
+    final client = GitHubClient(tokenStore: _TokenStore(), transport: transport);
+
+    await expectLater(
+      RepositoryOverviewRepository(client: client).load('owner/repo'),
+      throwsA(isA<GitHubApiException>()
+          .having((error) => error.statusCode, 'status', 403)
+          .having((error) => error.isRateLimit, 'rate limit', isFalse)),
+    );
     client.close();
   });
 

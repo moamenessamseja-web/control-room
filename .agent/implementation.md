@@ -14,9 +14,10 @@ Statuses: **Verified complete** · **Implemented, not yet verified** · **Partia
 | Seats and handoff (T-04) | Implemented, CI verified | PR #8 merged as `3158bb6b06181820eb684d3a41c2e6f53fb1ccbe`; URL helper regression tests, analyzer, tests, Ops, Script and APK build/upload passed. Device verification remains outstanding. |
 | CI and APK browser (T-05) | Implemented, CI verified | PR #9 code commit `d2cde88f786806f46c38f424582f2b38a225aa7d`: Ops/Script/Build APK all green; real Actions runs/jobs/artifacts, secure redirect-aware ZIP download, verified cache write, Android share sheet, 30-second refresh throttle, explicit cache/error states and bilingual UI. Owner-device behavior remains unverified. |
 | Inbox and notifications (T-06) | Implemented, not yet verified | Real inbox screen wired into the shell; items built from the task cards, the ops ledger, the Actions runs and the real pull request states; local notifications 17.2.4 with a silent baseline and durable event deduplication; local analyzer clean and 183 tests green; the CI gates of the pull request and the owner-device behaviour are still outstanding. |
-| Repositories and activity (T-07) | Not started | Depends on T-02 and T-03. |
+| Repositories and activity (T-07) | Implemented, not yet verified | Repository/default branch/branches/latest commits/open PRs from one GraphQL query; explicit pagination and fresh PR-state detail; activity from generated ledger + optional seat-failure log; bilingual screens wired into navigation. Fake-transport, kickoff and shell tests added; CI not yet run. |
 
 ## Verification log
+- 2026-12-10 — T-07 branch `agent/T-07`, code head `e3fe6ca703f15c7b684e2c364f8b2eb40e76e733`: source review only; no local analyzer/tests or CI run yet. APK and device behavior not verified.
 - 2026-12-10 — T-06 on `agent/seatA/T-06`: local Flutter 3.47.9 analyzer without warnings or errors, 183 tests green, `tool/ci_android_selftest.sh` 39/39, and the Android injection checked against a real `flutter create` scaffold. The CI gates of the pull request are recorded on the task card.
 - 2026-12-09 — T-02 CI run `48312716121`: analyzer, tests, APK build/upload, Ops, Script and agent memory audit green.
 - 2026-12-09 — T-09 PR #4: Script check, Ops and Build APK green; owner device-confirmed GitHub connection.
