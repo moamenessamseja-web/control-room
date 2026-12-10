@@ -2,14 +2,16 @@
 
 ## 2026-12-10 — T-07 execution checkpoint
 - Verified current main baseline: `b874fb62f48c1475ad15245e976485365927e0ff` (PR #14 merged); the `ops-ledger` branch explicitly lists T-07 as READY and T-06 as DONE.
-- Created `agent/T-07` from that exact main commit. Current code head before this memory checkpoint: `d5a5ccd80ae4d66621c5815b69d432f374c80b30`. The exact HTTP_ONLY file copy matches the supplied project file's Git blob SHA `c9069cce5d339304e6f32ba4ba128d771958268b`.
+- Created `agent/T-07` from that exact main commit. Verified code head: `d5d369ea97b78fd7671d5f26eb138e44bd95d8f2` (PR #15). The exact HTTP_ONLY file copy matches the supplied project file's Git blob SHA `c9069cce5d339304e6f32ba4ba128d771958268b`.
 - Replaced the abbreviated `.agent/HTTP_ONLY.md` with the complete API-only execution guide from the project source. The app's GitHub integration remains read-only; this guide governs agent-side branch/commit/PR delivery.
 - Implemented kickoff handoff for READY cards using the task body and acceptance criteria verbatim. IN PROGRESS still requires `resume_hint`; WAITING/BLOCKED/DONE cannot be handed off as kickoff.
 - Implemented repository overview (one GraphQL query for repo/default branch/branches/latest commits/open PRs), explicit branch and PR pagination, and a fresh PR-detail query that reports open/closed/merged state.
 - Implemented activity reads from `.ops/LEDGER.md` on `ops-ledger` and optional `.ops/SEAT_FAILURES.log` on the default branch; card update dates are reused when available.
 - Added fake-transport tests for query shape, parsing, pagination, PR merge state, optional failure log and permission errors; added kickoff regression tests and shell navigation tests.
-- Verification: PR #15 run `48564477354` matched head `2a5ce966b53f9f4671e7772e280a50c63fd1b0ea`. Agent memory audit SUCCESS; Analyze failed on one missing import for `StorageTaskCache`; Test and APK build were skipped. The import is corrected in this branch checkpoint. No local Dart/Flutter SDK is available; tests, CI green, APK artifact and device behavior remain unverified.
-- Next: verify the corrected PR head through Agent audit, Analyze, Tests and Build APK. Do not assign a seat or merge; owner decides seats later and performs merge.
+- Verification: corrected PR #15 head `d5d369ea97b78fd7671d5f26eb138e44bd95d8f2` passed Agent Memory Audit, Ops Gate, Script Check, Flutter Analyze, all 197 Flutter tests, Release APK build and artifact upload. Build run: `48565089082`; Ops run: `48565088580`; Script run: `48565088136`.
+- APK artifact: `android-apk`, ID `16414129345`, 25,995,014-byte archive; APK `app-release.apk`, 54 MB, applicationId `com.moamen.control_room`, SHA-256 `9b0468ea116f1f9770453268fe4648390a298e8b5efc9a29bba686599abfa6b1`, signing SHA-256 `136966601854d1bd1397841d7d5ef10f1145bd8ac71c49f8ac6812857f136233`.
+- The first Analyze failure was caused by a missing import for the existing `StorageTaskCache` adapter; corrected in the same PR. No local Dart/Flutter SDK or physical-device install was available, so device behavior is NOT verified.
+- Next: owner reviews/installs the PR artifact and decides whether to merge. Do not assign a seat or merge on the owner's behalf.
 
 ## 2026-12-10 — correction after PR #13 merge
 - Verified baseline: PR #13 is merged into main as `336f74fdfbb4ff34cae2d86b3421e14cbbd6c91b`; its head was `357d9913823fef19efa6b7d854ee75211faba45d`.
