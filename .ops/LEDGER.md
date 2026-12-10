@@ -5,17 +5,17 @@ Read the READY table, paste one task to a seat, merge the PR, and the next row a
 
 | ready | in progress | waiting | blocked | done |
 |---|---|---|---|---|
-| 1 | 0 | 2 | 0 | 7 |
+| 0 | 1 | 2 | 0 | 7 |
 
 ## READY - next task to run
 
-| Task | Title | Seat | Lane | Depends on |
-|---|---|---|---|---|
-| T-06 | الصندوق والتنبيهات — ما يحتاج تدخلًا الآن، ومزامنة صادقة | any | lib/domain/inbox, lib/features/inbox, lib/data/sync, lib/data/notifications, lib/main.dart, lib/ui/destinations.dart, lib/ui/shell.dart, lib/ui/strings.dart, lib/data/settings.dart, pubspec.yaml, tool/android_features.txt, test/inbox, test/shell_test.dart, test/strings_test.dart | T-03, T-05 |
+_No task is ready. Every remaining task waits on another one._
 
 ## IN PROGRESS - a seat is on it (resume hint = where it stopped)
 
-_Nothing in progress._
+| Task | Seat | CI | PR | Resume hint |
+|---|---|---|---|---|
+| T-06 | seatA | - | - | T-06 مُنفَّذة على agent/seatA/T-06: صندوق حقيقي مربوط في shell، وعناصره من بطاقات المهام والدفتر وتشغيلات Actions وحالة PR الفعلية، وترتيبها فشل CI مؤكد ثم قرار المالك ثم بطاقة جاهزة بلا مقعد؛ وتنبيهات محلية بـflutter_local_notifications 17.2.4 خلف واجهة قابلة للحقن، وbaseline صامت أولًا، ومنع تكرار دائم، وفشل الإذن أو الإشعار لا يفشل المزامنة. الخطوة التالية: قراءة CI على الـPR ثم تجربته على جهاز المالك (طلب الإذن، إشعار جديد واحد، وعدم تكراره بعد إعادة التشغيل). المالك هو من يدمج. |
 
 ## WAITING - dependencies not done
 

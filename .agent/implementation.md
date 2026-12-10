@@ -13,10 +13,11 @@ Statuses: **Verified complete** · **Implemented, not yet verified** · **Partia
 | Task cards and ledger (T-03) | Implemented, CI verified | PR #5 head `2c033f5fdd840d6204898ff360dfe2ab60b8181f` passed Build APK/Ops/Script; owner manually downloaded the APK. |
 | Seats and handoff (T-04) | Implemented, CI verified | PR #8 merged as `3158bb6b06181820eb684d3a41c2e6f53fb1ccbe`; URL helper regression tests, analyzer, tests, Ops, Script and APK build/upload passed. Device verification remains outstanding. |
 | CI and APK browser (T-05) | Implemented, CI verified | PR #9 code commit `d2cde88f786806f46c38f424582f2b38a225aa7d`: Ops/Script/Build APK all green; real Actions runs/jobs/artifacts, secure redirect-aware ZIP download, verified cache write, Android share sheet, 30-second refresh throttle, explicit cache/error states and bilingual UI. Owner-device behavior remains unverified. |
-| Inbox and notifications (T-06) | Not started | Depends on T-03 and T-05. |
+| Inbox and notifications (T-06) | Implemented, not yet verified | Real inbox screen wired into the shell; items built from the task cards, the ops ledger, the Actions runs and the real pull request states; local notifications 17.2.4 with a silent baseline and durable event deduplication; local analyzer clean and 183 tests green; the CI gates of the pull request and the owner-device behaviour are still outstanding. |
 | Repositories and activity (T-07) | Not started | Depends on T-02 and T-03. |
 
 ## Verification log
+- 2026-12-10 — T-06 on `agent/seatA/T-06`: local Flutter 3.47.9 analyzer without warnings or errors, 183 tests green, `tool/ci_android_selftest.sh` 39/39, and the Android injection checked against a real `flutter create` scaffold. The CI gates of the pull request are recorded on the task card.
 - 2026-12-09 — T-02 CI run `48312716121`: analyzer, tests, APK build/upload, Ops, Script and agent memory audit green.
 - 2026-12-09 — T-09 PR #4: Script check, Ops and Build APK green; owner device-confirmed GitHub connection.
 - 2026-12-09 — T-03 PR #5 head `2c033f5fdd840d6204898ff360dfe2ab60b8181f`: Build APK, Ops and Script all SUCCESS; owner manually downloaded the APK.

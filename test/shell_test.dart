@@ -48,6 +48,24 @@ void main() {
     expect(find.text('المستودع (المالك/الاسم)'), findsOneWidget);
   });
 
+  testWidgets('the drawer opens the real inbox screen', (tester) async {
+    await pumpApp(tester);
+    tester.state<ScaffoldState>(find.byType(Scaffold).first).openDrawer();
+    await tester.pumpAndSettle();
+    await tester.tap(
+      find.descendant(
+        of: find.byType(NavigationDrawer),
+        matching: find.text('الصندوق'),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.widgetWithText(AppBar, 'الصندوق'), findsOneWidget);
+    // The inbox is the real screen now, not the placeholder of the task card.
+    expect(find.text(S.inboxIntro), findsOneWidget);
+    expect(find.text(S.inboxKnowledgeTitle), findsOneWidget);
+    expect(find.text(S.inboxNoRepository), findsOneWidget);
+  });
+
   testWidgets('the bottom bar moves between the three fast pages', (tester) async {
     await pumpApp(tester);
     await tester.tap(find.text('البناء والتشغيل').last);
