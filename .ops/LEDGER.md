@@ -5,17 +5,17 @@ Read the READY table, paste one task to a seat, merge the PR, and the next row a
 
 | ready | in progress | waiting | blocked | done |
 |---|---|---|---|---|
-| 1 | 0 | 1 | 0 | 8 |
+| 0 | 1 | 1 | 0 | 8 |
 
 ## READY - next task to run
 
-| Task | Title | Seat | Lane | Depends on |
-|---|---|---|---|---|
-| T-07 | المستودعات وPRs والنشاط + الصقل | any | lib/features/repos, lib/features/activity, lib/ui/destinations.dart, lib/ui/shell.dart, lib/ui/strings.dart, test/repos, test/activity, test/shell_test.dart, test/strings_test.dart | T-02, T-03, T-06 |
+_No task is ready. Every remaining task waits on another one._
 
 ## IN PROGRESS - a seat is on it (resume hint = where it stopped)
 
-_Nothing in progress._
+| Task | Seat | CI | PR | Resume hint |
+|---|---|---|---|---|
+| T-07 | - | green: Ops 48565088580; Script 48565088136; Build APK 48565089082; Agent audit, Analyze, Tests and APK upload SUCCESS. | 15 | CI على PR #15 أخضر. الخطوة التالية مراجعة المالك وتثبيت APK على الجهاز ثم قرار الدمج؛ لا تخصص مقعداً الآن. |
 
 ## WAITING - dependencies not done
 

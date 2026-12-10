@@ -1,5 +1,13 @@
 # CHANGELOG.md — implemented changes and evidence
 
+## 2026-12-10 — T-07 implementation checkpoint (CI green)
+- Replaced `.agent/HTTP_ONLY.md` with an exact copy of the complete HTTP-only gateway profile supplied in the project sources; its Git blob SHA matches the source file.
+- T-07 adds repository/branch/commit/open-PR browsing, explicit pagination, live PR state details, and activity sourced from the generated ledger and optional seat-failure log.
+- T-07 corrects kickoff handoff: confirmed READY cards build a kickoff from the verbatim task body, lane and acceptance criteria without requiring `resume_hint`; IN PROGRESS still requires it. Inferred readiness is not sufficient; WAITING/BLOCKED/DONE cannot be handed off.
+- Fake-transport, handoff regression and shell navigation tests were added; activity rows display source status, seat, date and result.
+- First PR #15 run `48564477354` exposed a missing `StorageTaskCache` import; the correction is included in head `d5d369ea97b78fd7671d5f26eb138e44bd95d8f2`.
+- Corrected head passed Ops, Script, Agent audit, Analyze, all 197 tests, Release APK build and upload. Build run `48565089082`; APK artifact ID `16414129345`. Physical-device installation remains owner verification.
+
 ## 2026-12-09
 - T-04 corrective PR #8 merged as `3158bb6b06181820eb684d3a41c2e6f53fb1ccbe`. On head `e79305856f5e960ea5d13004b346b755ccbb9543`, Ops `48385643415`, Script `48385643049` and Build APK `48385643570` all passed, including Analyze, tests, APK build and artifact upload.
 - T-05 PR #9 code commit `d2cde88f786806f46c38f424582f2b38a225aa7d`: Ops `48387178081`, Script `48387177001`, Build APK `48387178167` all SUCCESS. Analyze, tests, APK build/upload and Agent memory audit passed.
