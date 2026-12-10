@@ -1,4 +1,13 @@
-# IMPLEMENTATION_STATE.md — checkpoint 2026-12-10 (T-06 implemented on agent/seatA/T-06)
+# IMPLEMENTATION_STATE.md — checkpoint 2026-12-10 (T-06 merged; T-07 queued)
+
+## 2026-12-10 — correction after PR #13 merge
+- Verified baseline: PR #13 is merged into main as `336f74fdfbb4ff34cae2d86b3421e14cbbd6c91b`; its head was `357d9913823fef19efa6b7d854ee75211faba45d`.
+- PR #13 CI on that exact head: Ops `48533377048` SUCCESS; Script check `48533376248` SUCCESS; Build APK `48533377168` SUCCESS.
+- Post-merge main CI on merge commit `336f74fdfbb4ff34cae2d86b3421e14cbbd6c91b`: Ops `48537040843` SUCCESS; Build APK `48537040761` SUCCESS.
+- The owner confirmed downloading the APK. Do not infer notification behavior after reboot or claim that the permission/notification flow was device-tested.
+- Root cause of the stale ledger: PR #13 merged the T-06 card with `state: in_progress`. Ops correctly regenerated the ledger from that card, so T-07 remained waiting. This PR corrects the card's state and evidence; the ledger itself remains CI-generated and must not be edited.
+- After this reconciliation PR is merged, verify the regenerated `ops-ledger/.ops/LEDGER.md` shows T-06 DONE and T-07 READY. Only then route and start T-07 from the newest main.
+- Current verified main: `336f74fdfbb4ff34cae2d86b3421e14cbbd6c91b`.
 
 ## 2026-12-10 — T-06 Inbox & Notifications: implemented on `agent/seatA/T-06`
 - Baseline: main at `99f1c75919fc3213b5d82a3915947610e84e41ec` (PR #12 merged: the sequenced T-06/T-07 contracts). The LEDGER on `ops-ledger` lists T-06 as READY; the seat router proposed `seatA`.
