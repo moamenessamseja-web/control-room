@@ -89,6 +89,7 @@ class _ActivityPageState extends State<ActivityPage> {
       }
       if (error.statusCode == 404) return S.githubNotFound;
       if (error.statusCode == 429) return S.githubRateLimited;
+      if (error.statusCode == 200) return S.reposBadResponse;
     }
     if (error is FormatException) return S.reposBadResponse;
     return S.reposUnknownError;
