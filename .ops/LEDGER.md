@@ -15,7 +15,7 @@ _No task is ready. Every remaining task waits on another one._
 
 | Task | Seat | CI | PR | Resume hint |
 |---|---|---|---|---|
-| T-08 | - | - | - | تنفيذ الإصدار الأول وإصلاح ترتيب ما بعد الدمج: لا يُعتمد APK إلا من job يبدأ بعد نجاح Ops ledger على main. اختبار الاستخدام الفعلي ينتظر تقرير المالك. |
+| T-08 | - | PR #17: Ops Gate 48578995904 SUCCESS; Script 48578995138 SUCCESS; Agent Memory Audit SUCCESS; Flutter Analyze SUCCESS; 197 tests passed; PR APK build/upload SUCCESS. Post-merge main: Ops 48580081129 SUCCESS (ledger published); Release APK (after ledger) job 149271216587 SUCCESS (Analyze, 197 tests, APK build and upload). | 17 | نزّل artifact android-apk-post-ledger من Ops run 48580081129، ثبّته كتحديث، افتح Tasks واسحب لأسفل لتحديث الدفتر، ثم أرسل نتيجة تجربة الاستخدام. لا تُحوّل البطاقة إلى DONE قبل تقرير المالك. |
 
 ## WAITING - dependencies not done
 
