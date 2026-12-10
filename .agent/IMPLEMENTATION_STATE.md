@@ -58,3 +58,11 @@
 - The T-05 implementation was merged in PR #9, but its task card retained the first failed Analyze attempt even after the corrective T-04 PR #8 and final green CI cycle. The task card is corrected in `chore/reconcile-T05-ledger-evidence` using the final PR #9 evidence.
 - Final PR #9 head `6ec98b3e4c774bc0ba41a5590b76f4bb3e699f31`: Ops `48388266843` SUCCESS; Script check `48388266379` SUCCESS; Agent memory audit `48388266813` SUCCESS; Build APK `48388266813` SUCCESS including Analyze, tests, APK build and artifact upload.
 - Post-merge main: Ops `48390236769` SUCCESS; Build APK `48390236998` SUCCESS. Merge commit `7614f69435d12b6ab07ceb35f28403bb886d36cd`.
+
+
+## 2026-12-10 — T-06/T-07 execution contract
+- Owner authorized continuing implementation of T-06 and T-07. The current harness has GitHub repository read/write actions but no coding-agent runner, shell-backed checkout, Dart SDK or Flutter SDK; no application code or tests were executed in this session.
+- Architect contract update is prepared on `chore/sequence-T06-T07-contracts`: T-06 now explicitly owns its notification dependencies/configuration and shared app integration paths; T-07 is serialized after T-06 because both need the shared navigation/shell/strings files.
+- Notification dependency versions are pinned in `pubspec.yaml` per `docs/RECIPES.md` (`flutter_local_notifications` 17.2.4, `timezone` 0.9.4). `pubspec.lock` remains frozen and must not be edited. Android remains generated in CI; enable the existing `notifications` injection through `tool/android_features.txt`.
+- T-06 must establish a silent first-sync baseline, deduplicate notification event IDs across restarts, and never make sync fail because notification permission/plugin delivery failed. No background service, FCM, or GitHub writes.
+- This is a contract/documentation change only. It is not implementation, not CI-verified, and not device-verified. Do not mark either task in progress until an actual coding seat owns the task branch.
