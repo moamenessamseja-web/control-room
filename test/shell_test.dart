@@ -119,6 +119,30 @@ void main() {
     expect(find.text(S.reposNoRepository), findsOneWidget);
   });
 
+  testWidgets('the repositories screen follows Arabic RTL and English LTR', (tester) async {
+    final settings = await pumpApp(tester);
+    tester.state<ScaffoldState>(find.byType(Scaffold).first).openDrawer();
+    await tester.pumpAndSettle();
+    await tester.tap(
+      find.descendant(
+        of: find.byType(NavigationDrawer),
+        matching: find.text('المستودعات'),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(
+      Directionality.of(tester.element(find.text(S.reposIntro))),
+      TextDirection.rtl,
+    );
+
+    await settings.setLanguage('en');
+    await tester.pumpAndSettle();
+    expect(
+      Directionality.of(tester.element(find.text(S.reposIntro))),
+      TextDirection.ltr,
+    );
+  });
+
   testWidgets('the drawer opens the real activity screen', (tester) async {
     await pumpApp(tester);
     tester.state<ScaffoldState>(find.byType(Scaffold).first).openDrawer();
