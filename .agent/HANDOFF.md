@@ -14,3 +14,9 @@
 11. PR #10 also updates IMPLEMENTATION_STATE and CHANGELOG as required by the gateway memory audit. No application code changes are included.
 
 12. T-05 is merged in PR #9. Its task card's old evidence incorrectly described the first failed Analyze attempt as the final state. The reconciliation branch updates it to the final green evidence: PR head `6ec98b3e4c774bc0ba41a5590b76f4bb3e699f31`; Ops `48388266843`, Script check `48388266379`, Agent memory audit `48388266813`, Build APK `48388266813` all SUCCESS. Main post-merge Ops `48390236769` and Build APK `48390236998` also SUCCESS.
+
+
+13. **Next implementation: T-06, then T-07 (serialized).** T-06 contract now includes the shared integration paths, notification packages/config, and Android feature flag. Read `.ops/tasks/T-06.md` and `docs/RECIPES.md` before coding. Pin `flutter_local_notifications` 17.2.4 and `timezone` 0.9.4 in `pubspec.yaml`; never edit frozen `pubspec.lock`; add `notifications` to `tool/android_features.txt`; do not commit `android/`.
+14. T-06 first sync must silently seed a baseline (no historical notification flood); stable event IDs must prevent repeats across app restarts; notification errors/permission denial must not fail sync. No FCM/backend/background polling/GitHub writes. Update all agent memory docs in the task PR and wait for green CI.
+15. T-07 now depends on T-06 because both tasks own shared navigation/shell/strings paths. Do not run them in parallel. Start T-07 only after T-06 is merged and the generated ledger shows it READY.
+16. The architect session that prepared this contract had GitHub API write access only, no code execution, git checkout, Flutter or Dart runtime. No application code was changed and no CI/device verification is claimed. Contract branch: `chore/sequence-T06-T07-contracts`.
