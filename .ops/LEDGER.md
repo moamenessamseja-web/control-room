@@ -5,17 +5,17 @@ Read the READY table, paste one task to a seat, merge the PR, and the next row a
 
 | ready | in progress | waiting | blocked | done |
 |---|---|---|---|---|
-| 1 | 0 | 0 | 0 | 9 |
+| 0 | 1 | 0 | 0 | 9 |
 
 ## READY - next task to run
 
-| Task | Title | Seat | Lane | Depends on |
-|---|---|---|---|---|
-| T-08 | إصدار أول — نسخة، بناء APK، تثبيت وتجربة على الجهاز | any | pubspec.yaml, docs/RELEASE.md | T-04, T-05, T-06, T-07 |
+_No task is ready. Every remaining task waits on another one._
 
 ## IN PROGRESS - a seat is on it (resume hint = where it stopped)
 
-_Nothing in progress._
+| Task | Seat | CI | PR | Resume hint |
+|---|---|---|---|---|
+| T-08 | - | - | - | تنفيذ الإصدار الأول وإصلاح ترتيب ما بعد الدمج: لا يُعتمد APK إلا من job يبدأ بعد نجاح Ops ledger على main. اختبار الاستخدام الفعلي ينتظر تقرير المالك. |
 
 ## WAITING - dependencies not done
 

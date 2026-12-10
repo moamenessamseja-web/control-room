@@ -1,13 +1,14 @@
-# IMPLEMENTATION_STATE.md — checkpoint 2026-12-10 (T-07 merged; T-08 awaiting ledger readiness)
+# IMPLEMENTATION_STATE.md — checkpoint 2026-12-10 (T-08 release implementation in progress)
 
-## 2026-12-10 — T-07 merge and owner device confirmation
-- PR #15 merged into main as `4e254c9c65aed1fde6342831809aad9d62e7588e`; PR head was `e06605716485ce14b6bfaeaf3e7460bad842831f`.
-- Final PR-head CI: Ops `48566547531` SUCCESS; Script `48566546671` SUCCESS; Agent memory audit SUCCESS; Flutter Analyze SUCCESS; 197 tests passed; Release APK build and artifact upload SUCCESS (Build run `48566547410`).
-- Owner manually installed the T-07 APK. Artifact `android-apk` ID `16415997504`; applicationId `com.moamen.control_room`; app-release.apk 54 MB; SHA-256 `e196a0dd451ae8a8b0d60760e2020747fa4c3a0d9767500ec96f0300ff197298`; signer SHA-256 `136966601854d1bd1397841d7d5ef10f1145bd8ac71c49f8ac6812857f136233`.
-- T-07's original task card remained `in_progress` after merge, so the first post-merge Ops run correctly left it IN PROGRESS and T-08 WAITING. This branch corrects the task card to `done`; do not edit the generated ledger manually.
-- Post-merge Ops run `48573138057` succeeded but ran before this reconciliation branch is merged. A fresh Ops run must regenerate the ledger after this PR merges. Only then can T-08 be treated as READY.
-- The owner confirmed manual installation of the APK; do not claim that the T-08 release acceptance criteria have been met. T-08 still requires a release version bump, a release note, a post-merge APK build/artifact, and the owner's device report for the release candidate.
-- No seat is assigned. Preserve the owner's instruction to delay seat selection until the app is complete.
+## 2026-12-10 — T-07 reconciliation merged; T-08 READY
+- PR #15 implementation merged as `4e254c9c65aed1fde6342831809aad9d62e7588e`; owner manually installed its APK.
+- PR #16 corrected T-07's source task card to `done`, merged as `426112528f1b4cfab1e177db5c6be1b6e7195d05`. Its Ops contract gate, Script check, Agent memory audit and APK build all passed on PR head `1df93618ec09d8777a9649bf88fad5519482d895`.
+- Post-merge Ops run `48577318000` regenerated and published the ledger. The verified `ops-ledger` now lists T-07 DONE and T-08 READY (one READY, zero IN PROGRESS, zero WAITING).
+- Post-merge standard Build APK run `48577317894` was started concurrently with Ops; it is not the canonical post-ledger artifact.
+- T-08 started on `agent/T-08` from merge commit `426112528f1b4cfab1e177db5c6be1b6e7195d05`.
+- T-08 changes: version `1.0.1+2`; Arabic `docs/RELEASE.md`; Ops workflow now runs a dedicated `release-apk` reusable-workflow job only after `needs: [ledger]` succeeds on a push to main. Its canonical artifact is `android-apk-post-ledger`; PR builds and the parallel standard main build remain early CI artifacts, not the install candidate.
+- The post-ledger workflow job has not yet been exercised by a merged T-08 PR. PR CI can validate YAML and the normal PR build; actual sequencing and artifact identity must be verified after T-08 merges.
+- No app/device testing is claimed for T-08. Owner will test the merged post-ledger APK and report UX defects. No seat is assigned.
 
 ## 2026-12-10 — correction after PR #13 merge
 - Verified baseline: PR #13 is merged into main as `336f74fdfbb4ff34cae2d86b3421e14cbbd6c91b`; its head was `357d9913823fef19efa6b7d854ee75211faba45d`.

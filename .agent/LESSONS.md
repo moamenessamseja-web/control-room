@@ -44,3 +44,8 @@
 - Symptom: T-07 Analyze failed because `StorageTaskCache` was undefined in ActivityPage.
 - Cause: `TaskCache` and `TaskRepository` live in the tasks feature, but the app's shared `StorageTaskCache` adapter is defined in `features/inbox/inbox_caches.dart`.
 - Fix/guard: import the actual adapter definition and reuse the same `AppSettings.storage`; when reusing an existing adapter, locate its defining file instead of inferring its location from the interface.
+
+## L10. A main-branch APK can race the generated Ops ledger
+- Symptom: the Ops ledger job and the standard main-push APK build start as separate workflows. Ops is fast; the APK takes several minutes. The APK artifact can finish before the ledger is published, so an owner installing it immediately may inspect the previous ledger state.
+- Cause: `.github/workflows/ops.yml` and `.github/workflows/build-apk.yml` were independent workflows triggered by the same main push; no dependency connected ledger publication to the final install artifact.
+- Fix/guard: keep PR APK builds for early validation, but add a canonical release APK job to Ops with `needs: [ledger]`. Name its artifact `android-apk-post-ledger`; only that artifact is the post-merge install candidate. Verify the job starts after the ledger job succeeds on every release.
