@@ -72,3 +72,10 @@
 - Corrected T-06 front matter from `in_progress` to `done`, with PR/head/CI evidence. The generated LEDGER is not edited; the post-merge Ops run must regenerate it.
 - Owner confirmed APK download. Device verification of notification permission, delivery and deduplication after restart remains outstanding.
 - This PR is a documentation/state reconciliation only; no application code or tests changed.
+
+
+## 2026-12-11 — Seat and template foundation rollout
+- Closed the owner-accepted Control Room T-08 work and merged the template and gateway foundation PRs (#19, #33, #34).
+- Canonical HTTP_ONLY profile and anonymous seat registry now match byte-for-byte across gateway, Flutter-App-Template and Control Room.
+- Gateway router cooldown/failover and prompt start-gate fixes are merged; 43 Ops tests, gateway drift check and Android smoke/signing checks passed.
+- Template Initialize App workflow is present and the template's post-merge Ops/Build APK succeeded. Live generated-repository initialization remains a first-new-app acceptance step.
