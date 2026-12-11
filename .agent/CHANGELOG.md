@@ -1,3 +1,10 @@
+## 2026-12-11 — Seat governance and template bootstrap hardening merged
+- Gateway PR #33 merged: canonical full HTTP_ONLY profile is now in gateway main and byte-identical to Template and Control Room.
+- Gateway PR #34 merged: anonymous seat registry/order drift guard, longest-active cooldown logic, same-invocation failover, owner-confirmed `--clear`, generated prompt start gate, and HTTP_ONLY provisioning in `init_agent.py`.
+- Gateway CI on exact tested head `45845a4c5fd39c2e042bf12ae217a38087ee4473`: Ops self-test 43/43, drift-check, actionlint, audit fixtures, HTTP_ONLY bootstrap regression, debug/release smoke builds and signing assertions all SUCCESS.
+- Template PR #20 merged: corrects AGENTS.md to rely on gateway-managed HTTP_ONLY copying/indexing and forbids duplicate manual insertion. Script check, Ops gate, agent memory audit and Build APK passed.
+- Not claimed: actual GitHub template repository generation, workflow_dispatch of Initialize App, or live probes of external AI seats; these require owner-only inputs/actions not exposed in this connector session.
+
 # CHANGELOG.md — implemented changes and evidence
 
 ## 2026-12-11 — T-08 owner device acceptance
