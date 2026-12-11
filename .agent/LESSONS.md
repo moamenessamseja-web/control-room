@@ -70,3 +70,9 @@
 - Symptom: registry copies could drift across gateway, template and app, or tempt contributors to store model names/capabilities beside seat IDs.
 - Cause: the gateway asset used a shorter JSON shape than the app copies and no CI check compared all copies and the Dart seat order.
 - Fix/guard: `assets/seats.json` is the canonical anonymous registry; drift-check compares template and Control Room copies plus `SeatRegistry.seatIds`. Owner-to-model mapping and private launch URLs remain outside GitHub.
+
+
+## L15. HTTP_ONLY must be provisioned, not merely referenced, by agent bootstrap
+- Symptom: AGENTS.md and generated handoff instructions could tell a new HTTP-only seat to read `.agent/HTTP_ONLY.md`, while `init_agent.py` copied only the regular memory templates and did not create that file.
+- Cause: HTTP_ONLY lived at the gateway root, outside `assets/agent-templates/*.md`; the README index change alone did not provision the file.
+- Fix/guard: `init_agent.py` now copies the canonical gateway `.agent/HTTP_ONLY.md` into a newly bootstrapped project; the agent README template indexes it. The gateway smoke test bootstraps a clean temporary project and asserts file existence, byte identity, index presence and zero audit errors. Existing target files are never overwritten.

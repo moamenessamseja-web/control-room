@@ -1,11 +1,24 @@
-# IMPLEMENTATION_STATE.md — checkpoint 2026-12-11 (T-08 owner-device accepted; next: seat governance and template onboarding)
+# IMPLEMENTATION_STATE.md — checkpoint 2026-12-11 (T-08 accepted; gateway seat governance and template bootstrap hardening merged)
+
+## 2026-12-11 — Gateway seat governance and template bootstrap completed
+
+- Owner confirmed PR #19 in Control Room and PR #19 in Flutter-App-Template were merged successfully.
+- Gateway PR #33 merged as `eaf231be7719e87f07d6e83885cb2ff9b13a6c26`; it installs the complete HTTP_ONLY profile as the gateway reference.
+- Gateway PR #34 merged as `8454a3b0ab50dfc6a7d419214f9b89ab326fd920`; it hardens anonymous seat routing/cooldowns, generated handoff start gates, registry consistency checks, and HTTP_ONLY bootstrap provisioning.
+- Template PR #20 merged as `dbfc590ae2e904d2efba06117ac60d95010e4b11`; it removes the stale instruction to manually add HTTP_ONLY to the generated README index.
+- Final Gateway smoke run `48798973782` passed on exact tested head `45845a4c5fd39c2e042bf12ae217a38087ee4473`: actionlint, method audit fixtures, HTTP_ONLY bootstrap regression, debug/release APK smoke paths, pre-build hook and signing assertions all green. Ops layer self-test: 43 passed. Drift check: success.
+- The bootstrap regression created a fresh temporary project using `init_agent.py`, then verified `.agent/HTTP_ONLY.md` exists, is byte-identical to the gateway source, is indexed by `.agent/README.md`, and the new .agent folder passes audit with zero errors.
+- Verified HTTP_ONLY blob SHA is identical across Gateway, Flutter-App-Template and Control Room: `2784afa671355eddcf3cce27f57566e727605af5`.
+- Seat registry remains anonymous: `seatA`–`seatL`. The gateway enforces cooldown/failover and registry-order consistency; Control Room's seat labels and launch URLs remain local-only. No model/provider identity or private launch URL was written to GitHub.
+- Not verified: creating a real new repository from the template and dispatching `Initialize App` end-to-end; the available GitHub connector here does not expose repository-generation or workflow-dispatch writes. No external seat probe or owner-to-model mapping was performed. CI verifies the bootstrap script, workflow syntax and build path, not those owner-only operations.
+- Next: when creating the next real app, the owner must choose its package name and launcher label before the first build/install. Use `Initialize App` on a feature branch for HTTP-only seats, verify its commit is the branch HEAD, then start APK work. Configure seat labels/launch URLs locally in Control Room; probe each real seat before assigning production work.
 
 ## 2026-12-11 — T-08 owner device acceptance
 - Owner installed and exercised the canonical post-ledger APK `android-apk-post-ledger` (artifact `16422436633`) from the merged T-08 release.
 - Owner confirmed: app opens and works; `IN PROGRESS` is visible; pull-to-refresh updates the task list; all main sections are present; selecting other repositories loads their data and works.
 - T-08 is therefore owner-device accepted and its task card is changed to `done` in this reconciliation PR. This is direct owner report, not a claim that every feature edge case was tested.
 - Verified on device at the level reported: basic app startup/navigation, task status rendering, manual refresh, and repository switching. Not separately verified: notification permission/delivery/deduplication, all CI failure cases, and every artifact-download path.
-- Next architectural work: audit the anonymous seat lifecycle and failover process in the gateway, then harden template onboarding so clones consistently load HTTP_ONLY, Engineering in Charge, Flutter CI, Design and OPS instructions. Seat-to-model identity remains private to the owner and must not be written to GitHub.
+- Follow-up scope is now merged in the gateway and template; see the 2026-12-11 session section above. Seat-to-model identity remains private to the owner and must not be written to GitHub.
 
 
 ## 2026-12-10 — T-08 merged and canonical post-ledger APK built
