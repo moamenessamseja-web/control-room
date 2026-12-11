@@ -1,4 +1,12 @@
-# IMPLEMENTATION_STATE.md — checkpoint 2026-12-10 (T-08 merged; device validation pending)
+# IMPLEMENTATION_STATE.md — checkpoint 2026-12-11 (T-08 owner-device accepted; next: seat governance and template onboarding)
+
+## 2026-12-11 — T-08 owner device acceptance
+- Owner installed and exercised the canonical post-ledger APK `android-apk-post-ledger` (artifact `16422436633`) from the merged T-08 release.
+- Owner confirmed: app opens and works; `IN PROGRESS` is visible; pull-to-refresh updates the task list; all main sections are present; selecting other repositories loads their data and works.
+- T-08 is therefore owner-device accepted and its task card is changed to `done` in this reconciliation PR. This is direct owner report, not a claim that every feature edge case was tested.
+- Verified on device at the level reported: basic app startup/navigation, task status rendering, manual refresh, and repository switching. Not separately verified: notification permission/delivery/deduplication, all CI failure cases, and every artifact-download path.
+- Next architectural work: audit the anonymous seat lifecycle and failover process in the gateway, then harden template onboarding so clones consistently load HTTP_ONLY, Engineering in Charge, Flutter CI, Design and OPS instructions. Seat-to-model identity remains private to the owner and must not be written to GitHub.
+
 
 ## 2026-12-10 — T-08 merged and canonical post-ledger APK built
 - PR #17 merged into main as `16af8bc23175da1c1d7b9a978581a9b6c243dfb7`; PR head `c657bb4a0837518abfde17b6bbbcd1802ee3ad4f`.
