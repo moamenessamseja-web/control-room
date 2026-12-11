@@ -111,3 +111,13 @@
 - Notification dependency versions are pinned in `pubspec.yaml` per `docs/RECIPES.md` (`flutter_local_notifications` 17.2.4, `timezone` 0.9.4). `pubspec.lock` remains frozen and must not be edited. Android remains generated in CI; enable the existing `notifications` injection through `tool/android_features.txt`.
 - T-06 must establish a silent first-sync baseline, deduplicate notification event IDs across restarts, and never make sync fail because notification permission/plugin delivery failed. No background service, FCM, or GitHub writes.
 - This was the original contract checkpoint and is superseded by the T-07 execution checkpoint above. T-07 is active without an anonymous seat assignment, per the owner's sequencing decision.
+
+
+## 2026-12-11 — Seat orchestration and template bootstrap rollout closed
+- Owner confirmed the Control Room APK works on device: IN PROGRESS state visible, Tasks pull-to-refresh updates, all main sections present, and switching to other repositories works. T-08 acceptance is complete; PR #19 merged by owner.
+- Flutter-App-Template PR #19 merged by owner. Post-merge main commit `dbfc590ae2e904d2efba06117ac60d95010e4b11`: Ops and Build APK SUCCESS.
+- Flutter-Android-Build PR #33 merged as `eaf231be7719e87f07d6e83885cb2ff9b13a6c26`; PR #34 merged as `8454a3b0ab50dfc6a7d419214f9b89ab326fd920`.
+- PR #34 head `45845a4c5fd39c2e042bf12ae217a38087ee4473` passed Gateway vs template copies, 43 Ops self-tests, Android smoke workflow and signing assertions.
+- Verified byte-identical SHA for `.agent/HTTP_ONLY.md` across gateway/template/Control Room: `2784afa671355eddcf3cce27f57566e727605af5`. Verified byte-identical anonymous seat registry SHA across all three: `f7a48aaa5f32b511ad41f01d2cdbd5c8da1a57c9`.
+- Gateway seat prompts now enforce Engineering in Charge first, Flutter CI/Design/Agent Orchestration by task, and HTTP_ONLY when shell/git are unavailable. `init_agent.py` copies HTTP_ONLY into each new app; gateway README indexes the HTTP_ONLY path.
+- Verification boundary: CI proves template and reusable workflow builds; the new-app `Initialize App` workflow has not yet been dispatched against a throwaway generated repository. Do that on the first real new app after the owner supplies package_name and launcher_label, before any APK build/install.
