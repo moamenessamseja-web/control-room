@@ -5,7 +5,7 @@ Read the READY table, paste one task to a seat, merge the PR, and the next row a
 
 | ready | in progress | waiting | blocked | done |
 |---|---|---|---|---|
-| 0 | 1 | 0 | 0 | 9 |
+| 0 | 0 | 0 | 0 | 10 |
 
 ## READY - next task to run
 
@@ -13,9 +13,7 @@ _No task is ready. Every remaining task waits on another one._
 
 ## IN PROGRESS - a seat is on it (resume hint = where it stopped)
 
-| Task | Seat | CI | PR | Resume hint |
-|---|---|---|---|---|
-| T-08 | - | PR #17: Ops Gate 48578995904 SUCCESS; Script 48578995138 SUCCESS; Agent Memory Audit SUCCESS; Flutter Analyze SUCCESS; 197 tests passed; PR APK build/upload SUCCESS. Post-merge main: Ops 48580081129 SUCCESS (ledger published); Release APK (after ledger) job 149271216587 SUCCESS (Analyze, 197 tests, APK build and upload). | 17 | نزّل artifact android-apk-post-ledger من Ops run 48580081129، ثبّته كتحديث، افتح Tasks واسحب لأسفل لتحديث الدفتر، ثم أرسل نتيجة تجربة الاستخدام. لا تُحوّل البطاقة إلى DONE قبل تقرير المالك. |
+_Nothing in progress._
 
 ## WAITING - dependencies not done
 
@@ -37,6 +35,7 @@ _None._
 | T-05 | الـCI والبناءات — التشغيلات والسجلات والـAPK والتثبيت | 9 | PR #9 final head: Ops 48388266843 SUCCESS; Script check 48388266379 SUCCESS; Agent memory audit 48388266813 SUCCESS; Build APK 48388266813 SUCCESS (Analyze, Test, APK build and artifact upload). Main post-merge: Ops 48390236769 SUCCESS; Build APK 48390236998 SUCCESS. | PR #9 merged into main as 7614f69435d12b6ab07ceb35f28403bb886d36cd. Final PR head 6ec98b3e4c774bc0ba41a5590b76f4bb3e699f31 passed Ops, Script check, Agent memory audit, Analyze, Tests, APK build and artifact upload. Post-merge main Ops and Build APK also passed. APK artifact 16324804981 belongs to the earlier successful build on PR code head; the owner still must verify the latest merged build on device. |
 | T-06 | الصندوق والتنبيهات — ما يحتاج تدخلًا الآن، ومزامنة صادقة | 13 | Ops 48533377048 SUCCESS; Script check 48533376248 SUCCESS; Build APK 48533377168 SUCCESS; post-merge Ops 48537040843 SUCCESS; post-merge Build APK 48537040761 SUCCESS. | PR #13 merged into main as 336f74fdfbb4ff34cae2d86b3421e14cbbd6c91b. On PR head 357d9913823fef19efa6b7d854ee75211faba45d, Ops, Script check and Build APK all succeeded; post-merge Ops and Build APK also succeeded on the merge commit. Owner confirmed downloading the APK. Local evidence: Flutter 3.47.9 analyzer clean, 183 tests passed, Android injection self-test 39/39. Device notification behavior remains unverified. |
 | T-07 | المستودعات وPRs والنشاط + الصقل | 15 | green: PR #15 head e06605716485ce14b6bfaeaf3e7460bad842831f; Ops 48566547531 SUCCESS; Script 48566546671 SUCCESS; Agent memory audit, Flutter Analyze, 197 tests, Release APK build and artifact upload SUCCESS. | PR #15 merged into main as 4e254c9c65aed1fde6342831809aad9d62e7588e. Owner manually installed the APK. CI artifact android-apk ID 16415997504; app-release.apk 54 MB; applicationId com.moamen.control_room; APK SHA-256 e196a0dd451ae8a8b0d60760e2020747fa4c3a0d9767500ec96f0300ff197298; signer SHA-256 136966601854d1bd1397841d7d5ef10f1145bd8ac71c49f8ac6812857f136233. |
+| T-08 | إصدار أول — نسخة، بناء APK، مزامنة الدفتر وتسليم للاختبار | 17 | green | PR #17 merged as 16af8bc23175da1c1d7b9a978581a9b6c243dfb7. PR CI: Ops Gate 48578995904 SUCCESS; Script 48578995138 SUCCESS; Agent Memory Audit SUCCESS; Flutter Analyze SUCCESS; 197 tests passed; PR APK build/upload SUCCESS. Post-merge Ops 48580081129 and dependent Release APK job 149271216587 SUCCESS. Canonical post-ledger artifact android-apk-post-ledger ID 16422436633; APK SHA-256 3e16b80b63dc0a88bece093f5035a27f270355c2acdd82113a431541995f8042; signer SHA-256 136966601854d1bd1397841d7d5ef10f1145bd8ac71c49f8ac6812857f136233. Owner device acceptance 2026-12-11: app opens and works; IN PROGRESS status is visible; pull-to-refresh updates the task list; all main sections are present; switching to other repositories loads and works. This is owner-reported device verification, not a claim that every notification/CI/artifact edge case was tested. |
 | T-09 | إصلاح صلاحية الإنترنت في APK Android | 4 | 48324980820 / 48324981819 / 48324982428 — success | Owner installed the APK built from the PR and confirmed GitHub connection succeeded using the token already saved on the older APK. |
 
 ## SEATS - failover order (anonymous ids)
