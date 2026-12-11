@@ -1,5 +1,10 @@
 # CHANGELOG.md — implemented changes and evidence
 
+## 2026-12-11 — T-08 owner device acceptance
+- Owner confirmed the installed canonical post-ledger APK works on device: app opens, `IN PROGRESS` appears, pull-to-refresh updates Tasks, all main sections are present, and other repositories load and work.
+- T-08 is reconciled to `done` in its task card. This records only the owner-reported checks; notification delivery/deduplication and every CI/artifact edge case remain unclaimed.
+- Next work is documented in HANDOFF: gateway seat lifecycle governance, then template clone/onboarding hardening for HTTP_ONLY and the required skills.
+
 ## 2026-12-10 — T-08 merged; post-ledger release artifact verified
 - PR #17 merged as `16af8bc23175da1c1d7b9a978581a9b6c243dfb7`; PR head `c657bb4a0837518abfde17b6bbbcd1802ee3ad4f`.
 - Version `1.0.1+2`; applicationId `com.moamen.control_room`; Flutter `3.47.9`; `pubspec.lock` unchanged.
